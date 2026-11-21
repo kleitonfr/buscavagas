@@ -1,0 +1,18 @@
+[
+  {"id": 12903326, "companyId": 30938, "name": "Marketing - Analista Junior de Dados & IA",
+   "description": "Esta é uma vaga de entrada real. Trecho truncado para o fixture; o teste não usa a descrição.",
+   "careerPageName": "Finx", "type": "vacancy_type_effective", "publishedDate": "2026-11-17T12:56:40.091Z",
+   "applicationDeadline": "2027-01-16", "city": "Ribeirão Preto", "state": "São Paulo", "country": "Brasil",
+   "jobUrl": "https://finx.gupy.io/job/eyJqb2JJZCI6MTI5MDMzMjYsInNvdXJjZSI6Im1jcF9jYW5kaWRhdGUifQ==?jobBoardSource=mcp_candidate",
+   "workplaceType": "on-site", "disabilities": true, "isConfidentialCareerPage": false,
+   "salary": {"status": "range", "label": "Faixa salarial: R$ 2.500,00 a R$ 3.500,00/mês", "currency": "BRL",
+              "min": 2500, "max": 3500, "period": "monthly", "rawExcerpt": "R$ 2.500 a R$ 3.500",
+              "source": "description", "confidence": "high"}},
+  {"id": 12848395, "companyId": 68645, "name": "ANALISTA DE DADOS JUNIOR",
+   "description": "Vaga da Bancorbrás. Trecho truncado para o fixture; o teste não usa a descrição.",
+   "careerPageName": "Oportunidades", "type": "vacancy_type_effective", "publishedDate": "2026-11-06T17:14:56.850Z",
+   "applicationDeadline": "2026-12-04", "country": "Brasil",
+   "jobUrl": "https://bancorbras.gupy.io/job/eyJqb2JJZCI6MTI4NDgzOTUsInNvdXJjZSI6Im1jcF9jYW5kaWRhdGUifQ==?jobBoardSource=mcp_candidate",
+   "workplaceType": "remote", "disabilities": true, "isConfidentialCareerPage": false,
+   "salary": {"status": "not_disclosed", "label": "Esta vaga não possui faixa salarial informada.", "confidence": "high"}}
+]
