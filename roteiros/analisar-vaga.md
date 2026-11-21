@@ -1,0 +1,60 @@
+# Analisar uma vaga
+
+Para cada vaga em `trabalho/novas.json`, escreva **um** arquivo `trabalho/analises/<nome_arquivo>.json`,
+onde `<nome_arquivo>` é o campo `chave` da vaga passado por `nome_arquivo(chave)` (16 caracteres hex; o
+ciclo calcula com `python -c "from agente.vaga import nome_arquivo; print(nome_arquivo('CHAVE'))"`).
+
+Leia antes:
+- a vaga (título, empresa, descrição, modalidade, cidade, salário);
+- `config/perfil.yaml` — o **único** inventário de habilidades que você pode usar.
+
+## Como preencher
+
+1. **Requisitos**: liste cada requisito da vaga como item de `requisitos`, com `obrigatorio` = `true`
+   para o que é exigido e `false` para o que é desejável. Desejável = aparece como "diferencial",
+   "desejável", "será um plus", "será um diferencial", "muito valorizado" ou está em seção equivalente.
+   Na dúvida entre obrigatório e desejável, marque como obrigatório.
+2. **Cobertura** de cada requisito pelo perfil:
+   - `sim`: uma habilidade do perfil cobre o requisito (pelo nome, por um sinônimo listado no perfil, ou
+     por equivalente claro — ex.: "PostgreSQL" ↔ `sql`). Preencha `habilidade_id`.
+   - `parcial`: há relação com uma habilidade do perfil, mas mais fraca (ex.: requisito "Power BI avançado"
+     e perfil tem Power BI em nível básico). Preencha `habilidade_id`.
+   - `nao`: qualquer dúvida. `habilidade_id` = `null`.
+3. **Nunca** crie um `habilidade_id` que não esteja em `config/perfil.yaml`. Se o requisito não tem
+   correspondência, é `nao` com `habilidade_id: null`. Um id inventado faz a vaga virar "Erro na análise".
+4. **frente**: `dados` (análise, BI, dados, engenharia de dados junto a analytics), `dev` (desenvolvimento
+   de software), `outra_tech` (tecnologia que não é dados nem desenvolvimento: suporte, infra, QA…),
+   `fora` (não é tecnologia).
+5. **nivel**: `estagio`, `trainee`, `junior`, `pleno`, `senior`, `especialista`, `lideranca`, ou
+   `nao_informado` quando a vaga não diz. Use pistas explícitas ("júnior", "pleno", "sênior", "liderança"
+   de equipe, "estágio" etc.), não a sua impressão.
+6. **sinais_carreira**: trechos curtos (até ~8 palavras) da vaga que indicam crescimento interno:
+   "plano de carreira", "PDI", "trilha de carreira", "mentoria", "promoção interna", "auxílio educação",
+   "crescimento". Lista vazia se não houver.
+7. **modalidade**: `remote`, `hybrid` ou `on-site`, **só se a vaga disser**; senão `null`.
+8. **cidade**: só se a vaga disser (cidade de trabalho); senão `null`.
+9. **salario_min / salario_max**: números em reais por mês, **só se a vaga informar**; senão `null`.
+   "A combinar", "a definir" ou ausente = `null`. Não deduza.
+
+## Formato
+
+Exatamente as chaves de `tests/fixtures/analise_valida.json`:
+
+```json
+{
+  "frente": "dados",
+  "nivel": "junior",
+  "requisitos": [
+    {"texto": "SQL", "obrigatorio": true, "cobertura": "sim", "habilidade_id": "sql"},
+    {"texto": "Delta Lake", "obrigatorio": true, "cobertura": "nao", "habilidade_id": null}
+  ],
+  "sinais_carreira": ["Auxílio Educação"],
+  "modalidade": "remote",
+  "cidade": null,
+  "salario_min": null,
+  "salario_max": null
+}
+```
+
+Escreva apenas o JSON, em UTF-8, sem comentários. Se a vaga não tiver nenhum requisito claro, use
+`"requisitos": []` — não invente requisitos para preencher a lista.

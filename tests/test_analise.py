@@ -1,0 +1,54 @@
+import json
+from pathlib import Path
+
+import pytest
+
+from agente.analise import ErroAnalise, carregar_analise, validar_analise
+from agente.config import carregar_perfil
+
+FIX = Path(__file__).parent / "fixtures"
+PERFIL = carregar_perfil(FIX / "perfil.yaml")
+
+
+def _valida() -> dict:
+    return json.loads((FIX / "analise_valida.json").read_text(encoding="utf-8"))
+
+
+def test_analise_valida():
+    a = carregar_analise(FIX / "analise_valida.json", PERFIL)
+    assert a.frente == "dados" and len(a.requisitos) == 5
+
+
+def test_rejeita_habilidade_inexistente():
+    d = _valida()
+    d["requisitos"][0]["habilidade_id"] = "kubernetes"
+    with pytest.raises(ErroAnalise, match="kubernetes"):
+        validar_analise(d, PERFIL)
+
+
+def test_rejeita_cobertura_sem_habilidade():
+    d = _valida()
+    d["requisitos"][3]["habilidade_id"] = None  # cobertura "parcial" exige habilidade
+    with pytest.raises(ErroAnalise):
+        validar_analise(d, PERFIL)
+
+
+def test_rejeita_frente_invalida():
+    d = _valida()
+    d["frente"] = "marketing"
+    with pytest.raises(ErroAnalise):
+        validar_analise(d, PERFIL)
+
+
+def test_rejeita_nivel_invalido():
+    d = _valida()
+    d["nivel"] = "senior2"
+    with pytest.raises(ErroAnalise):
+        validar_analise(d, PERFIL)
+
+
+def test_json_quebrado(tmp_path):
+    f = tmp_path / "analise.json"
+    f.write_text("{nao é json", encoding="utf-8")
+    with pytest.raises(ErroAnalise):
+        carregar_analise(f, PERFIL)
