@@ -1,0 +1,16 @@
+{
+  "frente": "dados",
+  "nivel": "junior",
+  "requisitos": [
+    {"texto": "SQL", "obrigatorio": true, "cobertura": "sim", "habilidade_id": "sql"},
+    {"texto": "Excel avançado", "obrigatorio": true, "cobertura": "sim", "habilidade_id": "excel"},
+    {"texto": "Delta Lake", "obrigatorio": true, "cobertura": "nao", "habilidade_id": null},
+    {"texto": "Python", "obrigatorio": false, "cobertura": "parcial", "habilidade_id": "python"},
+    {"texto": "Azure DevOps", "obrigatorio": false, "cobertura": "nao", "habilidade_id": null}
+  ],
+  "sinais_carreira": ["Auxílio Educação"],
+  "modalidade": "remote",
+  "cidade": null,
+  "salario_min": null,
+  "salario_max": null
+}
