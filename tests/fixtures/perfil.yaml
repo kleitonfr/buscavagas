@@ -1,0 +1,27 @@
+nome: Pessoa Teste
+cidade: Caraguatatuba
+resumo: Perfil de teste.
+habilidades:
+  - id: sql
+    nome: SQL
+    sinonimos: [PostgreSQL, MySQL]
+    nivel: intermediario
+    evidencia: Projeto de análise de vendas
+  - id: python
+    nome: Python
+    sinonimos: [pandas]
+    nivel: basico
+    evidencia: Curso de Python
+  - id: power_bi
+    nome: Power BI
+    sinonimos: [dashboards, DAX]
+    nivel: intermediario
+    evidencia: Emprego em 2025
+  - id: excel
+    nome: Excel
+    sinonimos: []
+    nivel: avancado
+    evidencia: Emprego em 2024
+experiencias: []
+projetos: []
+formacao: []

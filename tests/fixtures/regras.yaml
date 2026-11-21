@@ -1,0 +1,18 @@
+corte: 65
+salario_minimo: 3000
+modalidades: [remote, hybrid, on-site]
+cidades: ["São Paulo"]
+niveis_aceitos: [junior, pleno]
+niveis_rejeitados: [senior, especialista, lideranca]
+termos_busca:
+  dados: ["analista de dados"]
+  dev: ["desenvolvedor junior"]
+pesos:
+  obrigatorios: 55
+  desejaveis: 15
+  nivel: 15
+  frente: 15
+  bonus_carreira_por_sinal: 5
+  bonus_carreira_max: 10
+notion:
+  data_source_id: ""
