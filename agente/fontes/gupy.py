@@ -18,6 +18,8 @@ def de_gupy(item: dict) -> Vaga:
     if normalizar(career) in NOMES_GENERICOS:
         host = (urlparse(job_url).hostname or "").split(".")[0]
         empresa = host or career
+    if item.get("isConfidentialCareerPage"):
+        empresa = "Confidencial"
     salario = item.get("salary") or {}
     if salario.get("status") in ("disclosed", "range"):
         salario_min, salario_max = salario.get("min"), salario.get("max")

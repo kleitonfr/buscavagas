@@ -17,11 +17,16 @@ Leia antes:
 2. **Cobertura** de cada requisito pelo perfil:
    - `sim`: uma habilidade do perfil cobre o requisito (pelo nome, por um sinônimo listado no perfil, ou
      por equivalente claro — ex.: "PostgreSQL" ↔ `sql`). Preencha `habilidade_id`.
-   - `parcial`: há relação com uma habilidade do perfil, mas mais fraca (ex.: requisito "Power BI avançado"
-     e perfil tem Power BI em nível básico). Preencha `habilidade_id`.
+   - `parcial`: o requisito é relacionado a uma habilidade do perfil, mas não é a mesma coisa (ex.: requisito
+     "MongoDB" e o perfil tem `sql`; requisito "React" e o perfil tem `javascript`). Preencha `habilidade_id`.
+   - O perfil **não tem nível** de habilidade. Não julgue cobertura por "básico/avançado"; só pelo que a
+     habilidade é e pela evidência registrada.
    - `nao`: qualquer dúvida. `habilidade_id` = `null`.
 3. **Nunca** crie um `habilidade_id` que não esteja em `config/perfil.yaml`. Se o requisito não tem
    correspondência, é `nao` com `habilidade_id: null`. Um id inventado faz a vaga virar "Erro na análise".
+   **Estágio:** se a vaga exigir conclusão do curso antes de 07/2027, ou não aceitar quem está cursando
+   a graduação até lá, acrescente um requisito obrigatório "conclusão do curso até 07/2027" com `cobertura: "nao"`
+   e `habilidade_id: null`. Isso derruba a nota; não é motivo para descartar à mão.
 4. **frente**: `dados` (análise, BI, dados, engenharia de dados junto a analytics), `dev` (desenvolvimento
    de software), `outra_tech` (tecnologia que não é dados nem desenvolvimento: suporte, infra, QA…),
    `fora` (não é tecnologia).

@@ -57,3 +57,27 @@ def test_padroes_quando_ausentes(tmp_path):
     assert r.corte == 65 and r.max_analises_por_ciclo == 40 and r.envios_por_ciclo == 5
     assert r.pesos.obrigatorios == 55 and r.pesos.bonus_carreira_max == 10
     assert r.linkedin_local == "Brasil" and r.max_dias_publicacao == 7
+
+
+def test_aceita_habilidade_sem_nivel(tmp_path):
+    f = _escrever(tmp_path, "perfil.yaml", "habilidades:\n  - {id: sql, nome: SQL, evidencia: x}\n")
+    assert carregar_perfil(f).habilidade("sql").nivel is None
+
+
+def test_salario_com_excecao(tmp_path):
+    f = _escrever(tmp_path, "regras.yaml",
+                  "termos_busca: {}\nsalario_minimo: 4500\nsalario_minimo_excecao: 3000\n"
+                  "nota_minima_excecao_salario: 80\n")
+    r = carregar_regras(f)
+    assert (r.salario_minimo, r.salario_minimo_excecao, r.nota_minima_excecao_salario) == (4500, 3000, 80)
+
+
+def test_salario_excecao_padrao_desligada(tmp_path):
+    r = carregar_regras(_escrever(tmp_path, "regras.yaml", "termos_busca: {}\n"))
+    assert r.salario_minimo_excecao is None and r.nota_minima_excecao_salario == 80
+
+
+def test_rejeita_excecao_maior_que_minimo(tmp_path):
+    f = _escrever(tmp_path, "regras.yaml", "termos_busca: {}\nsalario_minimo: 3000\nsalario_minimo_excecao: 4500\n")
+    with pytest.raises(ErroConfig, match="excecao"):
+        carregar_regras(f)

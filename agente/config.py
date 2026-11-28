@@ -22,7 +22,7 @@ class Habilidade:
     id: str
     nome: str
     sinonimos: list[str]
-    nivel: str
+    nivel: str | None  # opcional; não entra na nota
     evidencia: str
 
 
@@ -62,6 +62,9 @@ class Regras:
     niveis_aceitos: list[str] = field(default_factory=list)
     niveis_rejeitados: list[str] = field(default_factory=list)
     salario_minimo: int | None = None
+    # Faixa de exceção: salário entre salario_minimo_excecao e salario_minimo só passa com nota alta.
+    salario_minimo_excecao: int | None = None
+    nota_minima_excecao_salario: int = 80
     # Padrão: sem restrição de modalidade (o plano fixa remote+hybrid em config/regras.yaml).
     modalidades: list[str] = field(default_factory=lambda: ["remote", "hybrid", "on-site"])
     cidades: list[str] = field(default_factory=list)
@@ -102,7 +105,7 @@ def carregar_perfil(caminho: Path) -> Perfil:
             raise ErroConfig(f"id de habilidade duplicado: {hid}")
         ids_vistos.add(hid)
         nivel = item.get("nivel")
-        if nivel not in NIVEIS_HABILIDADE:
+        if nivel is not None and nivel not in NIVEIS_HABILIDADE:
             raise ErroConfig(f"habilidade {hid}: nivel inválido ({nivel!r}); use um de {NIVEIS_HABILIDADE}")
         evidencia = str(item.get("evidencia") or "").strip()
         if not evidencia:
@@ -141,11 +144,16 @@ def carregar_regras(caminho: Path) -> Regras:
         raise ErroConfig(f"pesos principais devem somar 100 (somam {principais})")
     notion = d.get("notion") or {}
     salario = d.get("salario_minimo")
+    excecao = d.get("salario_minimo_excecao")
+    if salario is not None and excecao is not None and int(excecao) > int(salario):
+        raise ErroConfig(f"salario_minimo_excecao ({excecao}) deve ser menor ou igual a salario_minimo ({salario})")
     return Regras(
         corte=int(d.get("corte", 65)),
         niveis_aceitos=list(d.get("niveis_aceitos") or []),
         niveis_rejeitados=list(d.get("niveis_rejeitados") or []),
         salario_minimo=int(salario) if salario is not None else None,
+        salario_minimo_excecao=int(excecao) if excecao is not None else None,
+        nota_minima_excecao_salario=int(d.get("nota_minima_excecao_salario", 80)),
         modalidades=list(d.get("modalidades") or ["remote", "hybrid", "on-site"]),
         cidades=[str(c) for c in (d.get("cidades") or [])],
         termos_busca={str(k): [str(t) for t in v] for k, v in (d.get("termos_busca") or {}).items()},

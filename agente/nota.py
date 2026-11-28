@@ -12,6 +12,10 @@ NIVEL_LEGIVEL = {
     "senior": "sênior", "especialista": "especialista", "lideranca": "liderança",
     "nao_informado": "nível não informado",
 }
+EMPRESAS_NAO_IDENTIFICADAS = {
+    "", "confidencial", "empresa confidencial", "confidential", "sigilosa", "empresa sigilosa",
+    "nao informada", "nao informado",
+}
 FRENTE_LEGIVEL = {"dados": "dados", "dev": "dev", "outra_tech": "outra área tech", "fora": "fora"}
 
 
@@ -49,12 +53,16 @@ def pontuar(vaga: Vaga, analise: Analise, regras: Regras) -> Resultado:
     smax = vaga.salario_max if vaga.salario_max is not None else analise.salario_max
 
     # 1. Filtros duros, nesta ordem.
+    if normalizar(vaga.empresa) in EMPRESAS_NAO_IDENTIFICADAS:
+        return _descartar("empresa não identificada")
     if analise.nivel in regras.niveis_rejeitados:
         return _descartar(f"nível {analise.nivel} rejeitado")
     if analise.frente == "fora":
         return _descartar("fora das frentes")
-    if regras.salario_minimo is not None and smax is not None and smax < regras.salario_minimo:
-        return _descartar(f"salário até R$ {smax:.0f} < mínimo R$ {regras.salario_minimo}")
+    # Piso absoluto: a faixa de exceção (se houver) ou o mínimo.
+    piso = regras.salario_minimo_excecao if regras.salario_minimo_excecao is not None else regras.salario_minimo
+    if piso is not None and smax is not None and smax < piso:
+        return _descartar(f"salário até R$ {smax:.0f} < mínimo R$ {piso}")
     if modalidade is not None and modalidade not in regras.modalidades:
         return _descartar(f"modalidade {modalidade} não aceita")
     if modalidade in ("on-site", "hybrid") and regras.cidades and cidade is not None:
@@ -93,6 +101,15 @@ def pontuar(vaga: Vaga, analise: Analise, regras: Regras) -> Resultado:
     if sinais:
         partes.append("+carreira")
     motivo = ", ".join(partes)
+
+    # Faixa de exceção do salário: entre o piso e o mínimo, só passa com nota alta.
+    if (regras.salario_minimo_excecao is not None and regras.salario_minimo is not None
+            and smax is not None and smax < regras.salario_minimo):
+        if nota < regras.nota_minima_excecao_salario:
+            return Resultado(nota, "descartar",
+                             f"salário até R$ {smax:.0f} < mínimo R$ {regras.salario_minimo} "
+                             f"(nota {nota} < {regras.nota_minima_excecao_salario} para exceção)")
+        motivo += f", salário até R$ {smax:.0f} aceito pela nota"
 
     # 4. Decisão.
     if nota < regras.corte:

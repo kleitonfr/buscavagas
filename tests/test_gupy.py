@@ -16,3 +16,11 @@ def test_item_sem_salario_sem_cidade_pagina_generica():
     v = carregar_gupy(FIX / "gupy_busca.json")[1]
     assert v.empresa == "bancorbras" and v.cidade is None and v.modalidade == "remote"
     assert v.salario_min is None and v.salario_max is None
+
+
+def test_pagina_confidencial_vira_empresa_confidencial():
+    import json
+    from agente.fontes.gupy import de_gupy
+    item = json.loads((FIX / "gupy_busca.json").read_text(encoding="utf-8"))[0]
+    item["isConfidentialCareerPage"] = True
+    assert de_gupy(item).empresa == "Confidencial"

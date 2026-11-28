@@ -99,3 +99,35 @@ def test_outra_tech_e_trainee():
 def test_destino_desconhecido_vai_para_voce():
     r = pontuar(vaga(destino="desconhecido"), completo(), REGRAS)
     assert r.decisao == "envie_voce"
+
+
+from dataclasses import replace  # noqa: E402
+
+REGRAS_EXC = replace(REGRAS, salario_minimo=4500, salario_minimo_excecao=3000, nota_minima_excecao_salario=80)
+
+
+def test_salario_na_faixa_de_excecao_com_nota_alta_passa():
+    r = pontuar(vaga(salario_max=3500), completo(), REGRAS_EXC)
+    assert (r.nota, r.decisao) == (84, "fila_automatica")
+    assert r.motivo.endswith(", salário até R$ 3500 aceito pela nota")
+
+
+def test_salario_na_faixa_de_excecao_com_nota_baixa_descarta():
+    a = analise(obr=[req(True, "sim", "sql"), req(True, "parcial", "python")], nivel="pleno", frente="dev")
+    r = pontuar(vaga(salario_max=3500), a, REGRAS_EXC)
+    assert r == Resultado(79, "descartar", "salário até R$ 3500 < mínimo R$ 4500 (nota 79 < 80 para exceção)")
+
+
+def test_salario_abaixo_do_piso_de_excecao_descarta_sempre():
+    r = pontuar(vaga(salario_max=2500), completo(), REGRAS_EXC)
+    assert r == Resultado(0, "descartar", "salário até R$ 2500 < mínimo R$ 3000")
+
+
+def test_salario_acima_do_minimo_sem_observacao():
+    r = pontuar(vaga(salario_max=5000), completo(), REGRAS_EXC)
+    assert r.decisao == "fila_automatica" and "aceito pela nota" not in r.motivo
+
+
+def test_empresa_nao_identificada_descarta():
+    for nome in ["", "Empresa Confidencial", "Confidential"]:
+        assert pontuar(vaga(empresa=nome), completo(), REGRAS) == Resultado(0, "descartar", "empresa não identificada")
