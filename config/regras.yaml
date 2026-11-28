@@ -1,0 +1,73 @@
+# Regras do agente. Valores padrão do plano; ajustes do usuário registrados aqui.
+corte: 65                 # nota mínima para entrar na fila
+
+# Salário (decisão do usuário, nov/2026): mínimo R$ 4.500; entre R$ 3.000 e R$ 4.500 só passa se a vaga
+# for muito adequada (nota >= nota_minima_excecao_salario); abaixo de R$ 3.000 é sempre descartada.
+# Vaga sem salário informado nunca é descartada por salário.
+# Referência: júnior de dados ~R$ 3.000–5.000 (pesquisa nov/2026).
+salario_minimo: 4500
+salario_minimo_excecao: 3000
+nota_minima_excecao_salario: 80
+
+max_dias_publicacao: 7
+max_analises_por_ciclo: 40
+envios_por_ciclo: 5
+
+# Localização: remota em qualquer lugar; semipresencial só nas cidades abaixo; presencial descartada.
+modalidades: [remote, hybrid]
+cidades: [Caraguatatuba, São Paulo, Taubaté, São José dos Campos]
+linkedin_local: Brasil
+
+# Níveis da vaga. Estágio e trainee não rejeitados (encaixe 0,5). Estágio só passa se a vaga permitir
+# formatura até 07/2027 (regra aplicada em roteiros/analisar-vaga.md).
+niveis_aceitos: [junior, pleno]
+niveis_rejeitados: [senior, especialista, lideranca]
+
+# Tipos da Gupy: efetivo, trainee e estágio.
+gupy_tipos: [vacancy_type_effective, vacancy_type_trainee, vacancy_type_internship]
+
+# A busca principal é por termos, em qualquer empresa. Vagas de empresa não identificada
+# (vazia ou confidencial) são descartadas.
+termos_busca:
+  dados:
+    - analista de dados
+    - analista de dados júnior
+    - dados júnior
+    - analista de BI júnior
+    - engenharia de dados júnior
+    - analista de automação
+  dev:
+    - desenvolvedor PHP
+    - desenvolvedor Laravel
+    - desenvolvedor júnior
+    - desenvolvedor full stack júnior
+    - desenvolvedor de software júnior
+    - software engineer júnior
+
+# Busca extra por empresa (careerPageName na Gupy; confirmar na primeira busca real).
+empresas_alvo:
+  - iFood
+  - Itaú
+  - Nubank
+  - Cognizant
+  - Caju
+  - Uber
+  - 99
+  - Santander
+  - Johnson & Johnson
+  - Mercado Livre
+  - PicPay
+  - Stone
+  - XP Inc.
+  - TOTVS
+
+pesos:
+  obrigatorios: 55
+  desejaveis: 15
+  nivel: 15
+  frente: 15
+  bonus_carreira_por_sinal: 5
+  bonus_carreira_max: 10
+
+notion:
+  data_source_id: 4264e85b-86b3-81a2-907f-000bb6fcb549

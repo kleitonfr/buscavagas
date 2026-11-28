@@ -1,0 +1,240 @@
+# Perfil real: única fonte de verdade para a nota e para os currículos.
+# Sem nível por habilidade (decisão do usuário): a cobertura de um requisito depende só do que a habilidade é
+# e da evidência. Fontes: dossiê profissional e currículos do usuário (nov/2026).
+nome: Kleiton Ferreira
+cidade: Caraguatatuba
+resumo: >
+  Desenvolvedor Full Stack na Prefeitura de Caraguatatuba (STII) com sistemas institucionais em produção em
+  PHP/Laravel e SQL (MySQL, PostgreSQL). Em especialização em Análise de Dados e IA agêntica.
+  Graduando em ADS (IFSP, previsão 07/2027).
+
+habilidades:
+  # --- Desenvolvimento ---
+  - id: php
+    nome: PHP
+    sinonimos: [PHP 8, PhpSpreadsheet]
+    evidencia: "Desenvolvedor Full Stack, STII (08/2025 – atual): sistemas institucionais em produção"
+  - id: laravel
+    nome: Laravel
+    sinonimos: [Eloquent, Blade, Laravel 12, MVC, Laravel Pint]
+    evidencia: "Portal LGPD360 e Sistema de Mapeamento LGPD (PHP 8.2 / Laravel 12, em produção)"
+  - id: javascript
+    nome: JavaScript
+    sinonimos: [front-end, Vite]
+    evidencia: "Front-end em produção na STII (JavaScript, Vite); Formação JavaScript Developer (DIO, 39h)"
+  - id: typescript_nestjs
+    nome: TypeScript e NestJS
+    sinonimos: [TypeScript, NestJS, Prisma, Node.js, bcrypt]
+    evidencia: "Nest Florestal (projeto de extensão IFSP): API de fiscalização ambiental com rotas REST, guards, JWT, Passport, Prisma e MySQL"
+  - id: tailwind
+    nome: Tailwind CSS
+    sinonimos: [CSS, HTML, Bootstrap, responsivo, mobile-first]
+    evidencia: "LGPD360 e Estratégia Digital (produção); Diário Oficial (front-end)"
+  - id: wordpress
+    nome: WordPress
+    sinonimos: [tema WordPress, CMS]
+    evidencia: "Novo tema WordPress para o portal da Prefeitura (repositório new-theme-wordpress)"
+  - id: livewire
+    nome: Livewire
+    sinonimos: [componentes reativos]
+    evidencia: "Sistemas institucionais da STII (produção)"
+  - id: apis_rest
+    nome: APIs REST
+    sinonimos: [integração de sistemas, API REST, JSON, consumo de API]
+    evidencia: "LGPD360: consulta integrada a 4 sistemas; Nest Florestal: rotas de API REST; laravel_cep_register: consumo de API externa de CEP"
+  - id: oauth
+    nome: Autenticação (OAuth 2.0, OIDC, JWT)
+    sinonimos: [OAuth 2.0, PKCE, OIDC, gov.br, JWT, Passport, autenticação]
+    evidencia: "LGPD360: login gov.br com OAuth 2.0 + PKCE; Nest Florestal: autenticação JWT"
+  - id: boas_praticas
+    nome: Boas práticas de código
+    sinonimos: [Clean Code, SOLID, Services, DTO, Enums, code review, documentação técnica]
+    evidencia: "Camada de Services, DTO e Enums no sistema de agendamento; 14 documentos técnicos do Mapeamento LGPD"
+  - id: testes_automatizados
+    nome: Testes automatizados
+    sinonimos: [Pest, PHPUnit, Jest, testes unitários, factories]
+    evidencia: "Pest no sistema de agendamento (relatórios gerenciais cobertos por testes); Jest no Nest Florestal"
+  - id: lgpd
+    nome: LGPD (desenvolvimento de sistemas)
+    sinonimos: [ROPA, RIPD, privacidade de dados, proteção de dados, mascaramento de dados]
+    evidencia: "Sistema de Mapeamento LGPD (ROPA/RIPD) em produção; atuou como desenvolvedor, não como DPO"
+  - id: figma_design_system
+    nome: Figma e Design System
+    sinonimos: [Figma, Atomic Design, design system, design tokens, WCAG, acessibilidade, e-MAG, ARIA, VLibras]
+    evidencia: "Design System da STII no Figma com biblioteca de tokens CSS (repo design-system-stii); LGPD360 com VLibras, alto contraste e ARIA"
+
+  # --- Banco de dados ---
+  - id: sql
+    nome: SQL
+    sinonimos: [banco de dados relacional, modelagem relacional, migrations, consultas, SQLite]
+    evidencia: "STII: SQL direto, modelagem e migrations (LGPD360, ~22 migrations no Mapeamento LGPD)"
+  - id: mysql
+    nome: MySQL
+    sinonimos: [MariaDB]
+    evidencia: "LGPD360 e Mapeamento LGPD (produção): MySQL principal e MySQL externo de ROPA/RIPD"
+  - id: postgresql
+    nome: PostgreSQL
+    sinonimos: [Postgres]
+    evidencia: "LGPD360 (produção): conexão PostgreSQL entre as 3 conexões de banco"
+
+  # --- Dados ---
+  - id: python
+    nome: Python
+    sinonimos: [Pandas, Plotly, Dash, Jupyter, asyncio]
+    evidencia: "Curso de Análise de Dados (EBAC, em andamento), projeto de e-commerce do curso e agentes de IA em Python (estudo)"
+  - id: excel
+    nome: Excel avançado
+    sinonimos: [Tabelas Dinâmicas, macros, PROCV, planilhas, filtros avançados, dashboard em Excel]
+    evidencia: "Agente Administrativo (07/2022 – 02/2024): automação de relatório mensal com macros e dashboard; Excel Avançado (Bradesco, 30h)"
+  - id: analise_dados
+    nome: Análise de dados
+    sinonimos: [análise exploratória, EDA, KPIs, indicadores, dashboards, visualização, tratamento de dados, qualidade de dados]
+    evidencia: "Dashboard de e-commerce (projeto do curso EBAC); base unificada e dashboard de indicadores na Secretaria de Serviço Público"
+  - id: estatistica
+    nome: Estatística
+    sinonimos: [correlação, regressão, matemática financeira]
+    evidencia: "Processos Gerenciais (IFSP, concluído) e curso EBAC: estatística e regressão; correlação de Pearson no projeto de e-commerce"
+  - id: spark
+    nome: Apache Spark
+    sinonimos: [PySpark, RDD]
+    evidencia: "Estudo: repositório apache-spark-rdd e curso EBAC"
+
+  # --- Automação e IA ---
+  - id: n8n
+    nome: n8n
+    sinonimos: [automação de workflows, workflows, n8n self-hosted]
+    evidencia: "Workflows de automação em n8n (self-hosted); curso N8N101 (n8n, 09/2026)"
+  - id: automacao
+    nome: Automação de processos
+    sinonimos: [scripts, CronJob, rotinas agendadas, automação]
+    evidencia: "CronJob diário no Mapeamento LGPD; script PHP que converte retorno bancário CNAB/.RET em .xlsx; macros em Excel"
+  - id: agentes_ia
+    nome: IA, LLMs e agentes
+    sinonimos: [MCP, Model Context Protocol, FastMCP, LangChain, LangGraph, IA agêntica, LLM, Claude]
+    evidencia: "MCP no fluxo de trabalho (Claude com Figma, Notion e arquivos); agentes de estudo com servidor MCP próprio; certificação Oracle Agentic AI (2026)"
+
+  # --- Infra e ferramentas ---
+  - id: git
+    nome: Git e GitHub
+    sinonimos: [versionamento, GitHub]
+    evidencia: "Uso diário no trabalho e em projetos pessoais"
+  - id: docker
+    nome: Docker
+    sinonimos: [container, Dockerfile, multi-stage]
+    evidencia: "Dockerfile multi-stage no projeto portfolio (pessoal)"
+  - id: ci_cd
+    nome: CI/CD
+    sinonimos: [GitHub Actions, pipeline, deploy]
+    evidencia: "Pipeline no GitHub Actions (build, verificação e deploy) no projeto portfolio (pessoal)"
+  - id: linux
+    nome: Linux
+    sinonimos: [terminal, shell, shell script, Ubuntu, Debian]
+    evidencia: "Linux Fundamentos (FIAP, 40h); shell script que executa Python em Ubuntu/Debian e Windows (repo calculadora_shellscript)"
+  - id: cloud
+    nome: Cloud
+    sinonimos: [AWS, Azure, GCP, OCI]
+    evidencia: "Imersão Cloud na Prática (The Cloud Bootcamp, 15h, 2023)"
+  - id: suporte_tecnico
+    nome: Suporte técnico
+    sinonimos: [Service Desk, Helpdesk, N1, N2, ticketing, SLA, troubleshooting, ERP]
+    evidencia: "Analista de Suporte Helpdesk / Service Desk (02/2024 – 08/2025)"
+
+  # --- Soft skills ---
+  - id: comunicacao
+    nome: Comunicação clara
+    sinonimos: [comunicação com áreas não técnicas, comunicação de resultados, documentação]
+    evidencia: "Service Desk: atendimento a usuários não técnicos; levantamento de requisitos com áreas demandantes (STII)"
+  - id: resolucao_problemas
+    nome: Resolução de problemas e causa raiz
+    sinonimos: [análise de causa raiz, troubleshooting, investigação]
+    evidencia: "Service Desk: investigação de causa raiz; reconhecido 3 vezes como colaborador com mais chamados atendidos no mês"
+  - id: proatividade
+    nome: Proatividade e iniciativa
+    sinonimos: [iniciativa, melhoria de processos]
+    evidencia: "Agente Administrativo: automatizou por iniciativa própria o relatório mensal manual"
+  - id: autonomia
+    nome: Autonomia
+    sinonimos: [independência, ownership]
+    evidencia: "Desenvolveu o Portal LGPD360 integralmente, da arquitetura ao deploy"
+  - id: organizacao
+    nome: Organização e atenção a detalhes
+    sinonimos: [atenção a detalhes, priorização, gestão do tempo]
+    evidencia: "Reorganização de estoque adotada por outras lojas (Rensz); conferência de frequência que corrigiu descontos indevidos"
+  - id: pensamento_analitico
+    nome: Pensamento analítico
+    sinonimos: [raciocínio lógico, capacidade analítica]
+    evidencia: "Iniciação científica (CNPq): análise de dados com 150+ participantes; dashboards de indicadores"
+  - id: aprendizado_continuo
+    nome: Aprendizado contínuo
+    sinonimos: [aprendizado rápido, adaptabilidade]
+    evidencia: "Graduação ADS e curso EBAC em paralelo ao trabalho; certificação Oracle Agentic AI (2026)"
+  - id: trabalho_equipe
+    nome: Trabalho em equipe
+    sinonimos: [colaboração, times multidisciplinares]
+    evidencia: "STII: une design, produto e engenharia com as áreas demandantes; Vaga Fácil, desenvolvido em equipe no Hackathon 2026 (IFSP)"
+
+experiencias:
+  - titulo: Desenvolvedor Full Stack
+    onde: STII, Prefeitura de Caraguatatuba
+    periodo: 08/2025 – atual
+    descricao: "Sistemas institucionais em PHP/Laravel, da modelagem ao deploy; Portal LGPD360 (premiado no InovaCidade); Mapeamento LGPD; script CNAB/.RET → .xlsx; Design System no Figma."
+  - titulo: Analista de Suporte Helpdesk (Service Desk)
+    onde: Prefeitura de Caraguatatuba
+    periodo: 02/2024 – 08/2025
+    descricao: "Suporte N1/N2, gestão de chamados e SLAs, causa raiz; reconhecido 3 vezes como colaborador com mais chamados atendidos no mês."
+  - titulo: Agente Administrativo
+    onde: Secretaria de Serviço Público, Prefeitura de Caraguatatuba
+    periodo: 07/2022 – 02/2024
+    descricao: "Automação do relatório mensal em Excel (macros, Tabelas Dinâmicas, dashboard), reduzindo a geração para minutos."
+  - titulo: Assistente de Loja
+    onde: Rensz Calçados
+    periodo: 10/2021 – 06/2022
+    descricao: "Conferência de mercadorias, DANFE em ERP; modelo de organização de estoque adotado por outras lojas."
+  - titulo: Estagiário em Administração
+    onde: Prefeitura de Caraguatatuba
+    periodo: 05/2019 – 05/2021
+    descricao: "Análise de documentos, registro em Excel e alimentação de banco de dados."
+
+projetos:
+  - titulo: Portal LGPD360
+    onde: Prefeitura de Caraguatatuba (produção)
+    periodo: 2025 – atual
+    descricao: "OAuth 2.0 + PKCE (gov.br), 4 sistemas integrados em 3 conexões de banco (MySQL e PostgreSQL). PHP 8.2, Laravel 12. Premiado no InovaCidade."
+  - titulo: Sistema de Mapeamento LGPD (ROPA/RIPD)
+    onde: Prefeitura de Caraguatatuba (produção)
+    periodo: 2025 – atual
+    descricao: "~22 migrations, 3 perfis de acesso, versionamento, auditoria, CronJob e 14 documentos técnicos."
+  - titulo: Sistema de agendamento
+    onde: Projeto pessoal
+    periodo: 2025 – 2026
+    descricao: "Laravel com Services, DTO e Enums; lembretes automáticos, WhatsApp, auditoria; relatórios cobertos por testes em Pest."
+  - titulo: Nest Florestal
+    onde: Projeto de extensão (IFSP)
+    periodo: 2026
+    descricao: "NestJS, TypeScript, Prisma: rotas de API REST, guards, autenticação JWT e reset de senha."
+  - titulo: Agentes de IA com LangChain e MCP
+    onde: Projetos de estudo
+    periodo: 2026
+    descricao: "Agente em Python que carrega ferramentas de um servidor MCP próprio; agente com LangChain e Claude."
+  - titulo: Dashboard de análise de e-commerce
+    onde: Curso de Análise de Dados (EBAC)
+    periodo: 2025 – 2026
+    descricao: "Python, Pandas, Plotly e Dash: análise exploratória, correlação de Pearson e dashboard interativo. Projeto do curso."
+  - titulo: Portfólio com Docker e CI/CD
+    onde: Projeto pessoal
+    periodo: 2025 – 2026
+    descricao: "Laravel, Dockerfile multi-stage e pipeline no GitHub Actions com deploy no GitHub Pages."
+
+formacao:
+  - titulo: Análise e Desenvolvimento de Sistemas (CST)
+    onde: IFSP
+    periodo: 03/2022 – 07/2027 (previsto)
+    descricao: "Cursando."
+  - titulo: Análise de Dados (profissionalizante)
+    onde: EBAC
+    periodo: 02/2025 – 02/2027 (previsto)
+    descricao: "Cursando: Python, Pandas, estatística, regressão, PySpark."
+  - titulo: Tecnologia em Processos Gerenciais (CST)
+    onde: IFSP
+    periodo: 02/2019 – 07/2021
+    descricao: "Concluído: estatística, matemática financeira."
