@@ -24,3 +24,14 @@ def test_pagina_confidencial_vira_empresa_confidencial():
     item = json.loads((FIX / "gupy_busca.json").read_text(encoding="utf-8"))[0]
     item["isConfidentialCareerPage"] = True
     assert de_gupy(item).empresa == "Confidencial"
+
+
+def test_salario_por_hora_ou_baixa_confianca_e_ignorado():
+    import json
+    from agente.fontes.gupy import de_gupy
+    item = json.loads((FIX / "gupy_busca.json").read_text(encoding="utf-8"))[0]
+    item["salary"] = {"status": "disclosed", "min": 110, "max": 110, "period": "hourly", "confidence": "low"}
+    v = de_gupy(item)
+    assert v.salario_min is None and v.salario_max is None
+    item["salary"] = {"status": "range", "min": 2500, "max": 3500, "period": "monthly", "confidence": "low"}
+    assert de_gupy(item).salario_max is None

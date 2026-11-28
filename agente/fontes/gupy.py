@@ -21,7 +21,10 @@ def de_gupy(item: dict) -> Vaga:
     if item.get("isConfidentialCareerPage"):
         empresa = "Confidencial"
     salario = item.get("salary") or {}
-    if salario.get("status") in ("disclosed", "range"):
+    # Só salário mensal e extraído com confiança: "R$ 110/hora" ou valores de confiança baixa viram None.
+    if (salario.get("status") in ("disclosed", "range")
+            and salario.get("period") in (None, "monthly")
+            and salario.get("confidence") != "low"):
         salario_min, salario_max = salario.get("min"), salario.get("max")
     else:
         salario_min, salario_max = None, None
