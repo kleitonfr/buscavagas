@@ -65,6 +65,8 @@ class Regras:
     # Faixa de exceção: salário entre salario_minimo_excecao e salario_minimo só passa com nota alta.
     salario_minimo_excecao: int | None = None
     nota_minima_excecao_salario: int = 80
+    # Requisito central só parcialmente coberto limita a nota (sem cobertura: fica abaixo do corte).
+    nota_maxima_central_parcial: int = 80
     # Padrão: sem restrição de modalidade (o plano fixa remote+hybrid em config/regras.yaml).
     modalidades: list[str] = field(default_factory=lambda: ["remote", "hybrid", "on-site"])
     cidades: list[str] = field(default_factory=list)
@@ -154,6 +156,7 @@ def carregar_regras(caminho: Path) -> Regras:
         salario_minimo=int(salario) if salario is not None else None,
         salario_minimo_excecao=int(excecao) if excecao is not None else None,
         nota_minima_excecao_salario=int(d.get("nota_minima_excecao_salario", 80)),
+        nota_maxima_central_parcial=int(d.get("nota_maxima_central_parcial", 80)),
         modalidades=list(d.get("modalidades") or ["remote", "hybrid", "on-site"]),
         cidades=[str(c) for c in (d.get("cidades") or [])],
         termos_busca={str(k): [str(t) for t in v] for k, v in (d.get("termos_busca") or {}).items()},

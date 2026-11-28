@@ -9,8 +9,13 @@ salario_minimo: 4500
 salario_minimo_excecao: 3000
 nota_minima_excecao_salario: 80
 
-max_dias_publicacao: 7
+# Vagas ficam abertas ~60 dias; 30 dias de janela (a memória do Notion evita reanálise).
+# As mais recentes vêm primeiro: análise e painel ordenam por data de publicação.
+max_dias_publicacao: 30
 max_analises_por_ciclo: 40
+
+# Requisito central da vaga (ex.: a linguagem principal) só parcialmente coberto limita a nota.
+nota_maxima_central_parcial: 80
 envios_por_ciclo: 5
 
 # Localização: remota em qualquer lugar; semipresencial só nas cidades abaixo; presencial descartada.
@@ -28,38 +33,28 @@ gupy_tipos: [vacancy_type_effective, vacancy_type_trainee, vacancy_type_internsh
 
 # A busca principal é por termos, em qualquer empresa. Vagas de empresa não identificada
 # (vazia ou confidencial) são descartadas.
+# Termos curtos: a Gupy busca sobretudo no título. Medido em 2026-11-28 (vagas abertas remoto/híbrido):
+# "analista de dados" 89, "analista de BI" 15, "desenvolvedor de software" 10, "desenvolvedor júnior" 8,
+# "PHP" 3, "Laravel" 2. Termos longos ("desenvolvedor PHP", "analista de BI júnior") deram 0;
+# "analista de automação" trouxe automação industrial. O nível é filtrado depois (título + análise).
 termos_busca:
   dados:
     - analista de dados
-    - analista de dados júnior
-    - dados júnior
-    - analista de BI júnior
-    - engenharia de dados júnior
-    - analista de automação
+    - analista de BI
+    - engenheiro de dados
   dev:
-    - desenvolvedor PHP
-    - desenvolvedor Laravel
     - desenvolvedor júnior
-    - desenvolvedor full stack júnior
-    - desenvolvedor de software júnior
-    - software engineer júnior
+    - desenvolvedor de software
+    - full stack
+    - PHP
+    - Laravel
 
-# Busca extra por empresa (careerPageName na Gupy; confirmar na primeira busca real).
+# Busca extra por empresa: só as que têm página na Gupy (careerPageName exato, conferido em 2026-11-28).
+# Fora da Gupy (entram na Fase 4, sites de carreira próprios): iFood, Nubank, Cognizant, Uber, 99,
+# Santander, Johnson & Johnson, Mercado Livre, PicPay, Stone, XP Inc., TOTVS.
 empresas_alvo:
-  - iFood
-  - Itaú
-  - Nubank
-  - Cognizant
+  - Itaú Unibanco
   - Caju
-  - Uber
-  - 99
-  - Santander
-  - Johnson & Johnson
-  - Mercado Livre
-  - PicPay
-  - Stone
-  - XP Inc.
-  - TOTVS
 
 pesos:
   obrigatorios: 55

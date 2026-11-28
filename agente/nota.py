@@ -126,6 +126,17 @@ def pontuar(vaga: Vaga, analise: Analise, regras: Regras) -> Resultado:
     partes.append(FRENTE_LEGIVEL.get(analise.frente, analise.frente))
     if sinais:
         partes.append("+carreira")
+
+    # Requisito central: sem cobertura → abaixo do corte; parcial → teto configurável.
+    centrais = [r for r in analise.requisitos if r.obrigatorio and r.central]
+    sem = [r for r in centrais if r.cobertura == "nao"]
+    parciais = [r for r in centrais if r.cobertura == "parcial"]
+    if sem:
+        nota = min(nota, regras.corte - 1)
+        partes.append("sem requisito central: " + "; ".join(r.texto for r in sem))
+    elif parciais:
+        nota = min(nota, regras.nota_maxima_central_parcial)
+        partes.append("requisito central parcial: " + "; ".join(r.texto for r in parciais))
     motivo = ", ".join(partes)
 
     # Faixa de exceção do salário: entre o piso e o mínimo, só passa com nota alta.

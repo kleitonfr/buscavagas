@@ -52,3 +52,18 @@ def test_json_quebrado(tmp_path):
     f.write_text("{nao é json", encoding="utf-8")
     with pytest.raises(ErroAnalise):
         carregar_analise(f, PERFIL)
+
+
+def test_central_e_opcional_e_padrao_falso():
+    a = validar_analise(_valida(), PERFIL)
+    assert all(r.central is False for r in a.requisitos)
+    d = _valida()
+    d["requisitos"][2]["central"] = True
+    assert validar_analise(d, PERFIL).requisitos[2].central is True
+
+
+def test_central_so_em_obrigatorio():
+    d = _valida()
+    d["requisitos"][4]["central"] = True  # Azure DevOps é desejável
+    with pytest.raises(ErroAnalise, match="central"):
+        validar_analise(d, PERFIL)

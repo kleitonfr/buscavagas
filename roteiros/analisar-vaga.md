@@ -19,6 +19,16 @@ Leia antes:
      por equivalente claro — ex.: "PostgreSQL" ↔ `sql`). Preencha `habilidade_id`.
    - `parcial`: o requisito é relacionado a uma habilidade do perfil, mas não é a mesma coisa (ex.: requisito
      "MongoDB" e o perfil tem `sql`; requisito "React" e o perfil tem `javascript`). Preencha `habilidade_id`.
+   - **Requisito central:** marque `"central": true` em 1 ou 2 requisitos **obrigatórios** que definem a
+     vaga — normalmente a linguagem ou ferramenta principal do cargo (ex.: "Java e Spring Boot" numa vaga de
+     desenvolvedor Java; "RPA (UiPath, Power Automate)" numa vaga de RPA; "SQL" numa vaga de analista de dados).
+     Nos outros requisitos, omita o campo. Central sem cobertura derruba a nota abaixo do corte; central parcial
+     limita a nota a 80.
+   - **Formação:** "superior completo (qualquer área)" → `sim` com `formacao_superior`; "superior completo em
+     TI/Computação/ADS" → `parcial` com `graduacao_ti` (ADS em andamento, previsão 07/2027); "cursando
+     graduação em TI" → `sim` com `graduacao_ti`.
+   - **Inglês:** "inglês técnico/leitura/intermediário" → `sim` com `ingles`; "inglês fluente/avançado/conversação"
+     → `parcial` com `ingles` (o perfil é B1).
    - O perfil **não tem nível** de habilidade. Não julgue cobertura por "básico/avançado"; só pelo que a
      habilidade é e pela evidência registrada.
    - `nao`: qualquer dúvida. `habilidade_id` = `null`.

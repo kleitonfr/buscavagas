@@ -156,3 +156,27 @@ def test_filtro_previo_dados_da_vaga():
 
 def test_filtro_previo_sem_dados_nao_descarta():
     assert filtro_previo(vaga(modalidade=None, cidade=None, salario_max=None), REGRAS) is None
+
+
+def req_central(cob, hid=None, texto="Java"):
+    return Requisito(texto=texto, obrigatorio=True, cobertura=cob, habilidade_id=hid, central=True)
+
+
+def test_central_sem_cobertura_fica_abaixo_do_corte():
+    obr = [req(True, "sim", "sql")] * 4 + [req_central("nao", texto="Java e Spring Boot")]
+    r = pontuar(vaga(), analise(obr=obr, sinais=["PDI"]), REGRAS)
+    assert (r.nota, r.decisao) == (64, "descartar")
+    assert r.motivo.endswith(", sem requisito central: Java e Spring Boot")
+
+
+def test_central_parcial_limita_a_80():
+    obr = [req(True, "sim", "sql")] * 4 + [req_central("parcial", "python", texto="RPA (UiPath)")]
+    r = pontuar(vaga(), analise(obr=obr, sinais=["PDI", "mentoria", "trilha"]), REGRAS)
+    assert r.nota == 80 and r.decisao == "fila_automatica"
+    assert r.motivo.endswith(", requisito central parcial: RPA (UiPath)")
+
+
+def test_central_coberto_nao_limita():
+    obr = [req(True, "sim", "sql")] * 4 + [req_central("sim", "sql", texto="SQL")]
+    r = pontuar(vaga(), analise(obr=obr, sinais=["PDI"]), REGRAS)
+    assert r.nota > 80 and "central" not in r.motivo

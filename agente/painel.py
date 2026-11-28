@@ -37,6 +37,9 @@ def para_propriedades(
         "date:Encontrada:start": hoje.isoformat(),
         "date:Encontrada:is_datetime": 0,
     }
+    if vaga.publicada_em:
+        p["date:Publicada:start"] = vaga.publicada_em
+        p["date:Publicada:is_datetime"] = 0
     if erro is not None:
         p["Status"] = "Erro na análise"
         p["Motivo"] = f"análise inválida: {erro}"

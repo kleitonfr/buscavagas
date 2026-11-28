@@ -9,7 +9,7 @@ de nada em `trabalho/`. **Nunca enviar candidatura nesta fase.**
    `trabalho/vistas.json` a lista com os valores de **Chave** e **ID fonte** das linhas cuja **Encontrada**
    está nos últimos 60 dias. Formato: lista JSON de strings.
 3. Gupy: para cada termo de `termos_busca` (todas as frentes) e cada empresa de `empresas_alvo` (como
-   `careerPageName`), chamar `search_jobs` da Gupy com `sortBy="publishedDate"`, `limit=10`,
+   `careerPageName`), chamar `search_jobs` da Gupy com `sortBy="publishedDate"` (mais recentes primeiro), `limit=5`,
    `jobTypes` = `gupy_tipos` separados por vírgula, `workplaceTypes` = `modalidades` separados por vírgula e
    `excludeIds` = os ids numéricos das chaves `gupy:<id>` de `trabalho/vistas.json`, separados por vírgula.
    Concatenar todos os `data.data` numa única lista JSON em `trabalho/brutos/gupy.json`, **sem o campo

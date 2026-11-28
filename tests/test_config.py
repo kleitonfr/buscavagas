@@ -81,3 +81,8 @@ def test_rejeita_excecao_maior_que_minimo(tmp_path):
     f = _escrever(tmp_path, "regras.yaml", "termos_busca: {}\nsalario_minimo: 3000\nsalario_minimo_excecao: 4500\n")
     with pytest.raises(ErroConfig, match="excecao"):
         carregar_regras(f)
+
+
+def test_nota_maxima_central_parcial_padrao(tmp_path):
+    r = carregar_regras(_escrever(tmp_path, "regras.yaml", "termos_busca: {}\n"))
+    assert r.nota_maxima_central_parcial == 80

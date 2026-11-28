@@ -139,6 +139,20 @@ habilidades:
     sinonimos: [Service Desk, Helpdesk, N1, N2, ticketing, SLA, troubleshooting, ERP]
     evidencia: "Analista de Suporte Helpdesk / Service Desk (02/2024 – 08/2025)"
 
+  # --- Idiomas e formação ---
+  - id: ingles
+    nome: Inglês (B1, intermediário)
+    sinonimos: [inglês técnico, leitura em inglês, inglês intermediário, documentação em inglês]
+    evidencia: "Inglês B1: lê e escreve com facilidade; conversação de baixa complexidade (não é fluente)"
+  - id: formacao_superior
+    nome: Ensino superior completo
+    sinonimos: [superior completo, graduação completa, tecnólogo]
+    evidencia: "Tecnologia em Processos Gerenciais (CST, IFSP), concluído em 07/2021 — área de gestão, não de TI"
+  - id: graduacao_ti
+    nome: Graduação em TI em andamento
+    sinonimos: [cursando ADS, Análise e Desenvolvimento de Sistemas, superior em andamento, cursando tecnologia]
+    evidencia: "Análise e Desenvolvimento de Sistemas (CST, IFSP), cursando, conclusão prevista em 07/2027"
+
   # --- Soft skills ---
   - id: comunicacao
     nome: Comunicação clara

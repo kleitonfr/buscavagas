@@ -23,6 +23,7 @@ class Requisito:
     obrigatorio: bool
     cobertura: str
     habilidade_id: str | None
+    central: bool = False  # requisito que define a vaga (ex.: a linguagem principal); só em obrigatório
 
 
 @dataclass
@@ -59,11 +60,15 @@ def validar_analise(dados: dict, perfil: Perfil) -> Analise:
             raise ErroAnalise(f"requisito {i}: cobertura {cobertura!r} exige habilidade_id")
         if hid is not None and hid not in perfil.ids():
             raise ErroAnalise(f"requisito {i}: habilidade '{hid}' não existe no perfil")
+        central = bool(r.get("central", False))
+        if central and not r.get("obrigatorio"):
+            raise ErroAnalise(f"requisito {i}: central só pode ser obrigatório")
         requisitos.append(Requisito(
             texto=str(r.get("texto") or ""),
             obrigatorio=bool(r.get("obrigatorio")),
             cobertura=cobertura,
             habilidade_id=hid,
+            central=central,
         ))
 
     modalidade = dados.get("modalidade")

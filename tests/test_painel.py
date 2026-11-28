@@ -37,3 +37,8 @@ def test_propriedades_sem_analise_pre_filtro():
                           date(2026, 11, 21))
     assert p["Status"] == "Descartada" and p["Motivo"] == "pré-filtro: nível senior no título"
     assert "Frente" not in p and "Nível" not in p and p["Nota"] == 0
+
+
+def test_propriedades_tem_data_de_publicacao():
+    p = para_propriedades(vaga_gupy(), analise(), Resultado(84, "fila_automatica", "x"), date(2026, 11, 21))
+    assert p["date:Publicada:start"] == "2026-11-17" and p["date:Publicada:is_datetime"] == 0
