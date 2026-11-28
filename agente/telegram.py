@@ -1,7 +1,14 @@
-"""Resumo do ciclo e envio pelo bot do Telegram (token e chat_id só por variável de ambiente)."""
+"""Resumo do ciclo e envio pelo bot do Telegram (token e chat_id só por variável de ambiente).
+
+CLI de configuração:
+  python -m agente.telegram chat-id   descobre o chat_id (depois de você mandar "oi" ao bot)
+  python -m agente.telegram teste     envia uma mensagem de teste
+"""
 from __future__ import annotations
 
+import json
 import os
+import sys
 import urllib.parse
 import urllib.request
 from datetime import datetime
@@ -42,3 +49,49 @@ def enviar_do_ambiente(texto: str) -> bool:
         print(f"aviso: falha ao enviar pelo Telegram: {e}")
         return False
     return True
+
+
+def descobrir_chat_id(token: str, abrir: Callable = urllib.request.urlopen) -> str | None:
+    """chat_id da mensagem mais recente recebida pelo bot (getUpdates guarda ~24 h)."""
+    with abrir(f"https://api.telegram.org/bot{token}/getUpdates", timeout=20) as r:
+        dados = json.load(r)
+    for update in reversed(dados.get("result") or []):
+        chat = (update.get("message") or {}).get("chat") or {}
+        if "id" in chat:
+            return str(chat["id"])
+    return None
+
+
+def main(argv: list[str] | None = None) -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    argv = sys.argv[1:] if argv is None else argv
+    comando = argv[0] if argv else ""
+    if comando == "chat-id":
+        token = os.environ.get("TELEGRAM_BOT_TOKEN")
+        if not token:
+            print("TELEGRAM_BOT_TOKEN não está definido. Rode: setx TELEGRAM_BOT_TOKEN \"SEU_TOKEN\" "
+                  "e abra um PowerShell novo.")
+            return 1
+        try:
+            chat_id = descobrir_chat_id(token)
+        except OSError as e:
+            print(f"Não consegui falar com o Telegram ({e}). Confira se o token foi copiado inteiro.")
+            return 1
+        if chat_id is None:
+            print("Nenhuma mensagem encontrada. Abra o seu bot no Telegram, toque em Iniciar, mande \"oi\" "
+                  "e rode este comando de novo.")
+            return 1
+        print(f"Seu chat_id: {chat_id}")
+        print(f"Agora rode: setx TELEGRAM_CHAT_ID \"{chat_id}\"")
+        return 0
+    if comando == "teste":
+        ok = enviar_do_ambiente("✅ Teste do agente de busca de vagas: o bot está funcionando.")
+        print("Mensagem enviada. Confira o Telegram." if ok else "Não enviou (veja o aviso acima).")
+        return 0 if ok else 1
+    print("uso: python -m agente.telegram chat-id | teste")
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

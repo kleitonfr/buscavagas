@@ -41,3 +41,34 @@ def test_sem_variaveis_nao_quebra(monkeypatch):
     monkeypatch.delenv("TELEGRAM_BOT_TOKEN", raising=False)
     monkeypatch.delenv("TELEGRAM_CHAT_ID", raising=False)
     assert enviar_do_ambiente("oi") is False
+
+
+def test_descobrir_chat_id():
+    import io
+    import json
+    from agente.telegram import descobrir_chat_id
+    resposta = {"ok": True, "result": [
+        {"update_id": 1, "message": {"chat": {"id": 111}, "text": "antigo"}},
+        {"update_id": 2, "message": {"chat": {"id": 987654321}, "text": "oi"}},
+    ]}
+    urls = []
+
+    def abrir(url, timeout=None):
+        urls.append(url)
+        return io.BytesIO(json.dumps(resposta).encode("utf-8"))
+
+    assert descobrir_chat_id("TOKEN", abrir=abrir) == "987654321"
+    assert urls[0].endswith("/botTOKEN/getUpdates")
+
+
+def test_descobrir_chat_id_sem_mensagens():
+    import io
+    from agente.telegram import descobrir_chat_id
+    assert descobrir_chat_id("T", abrir=lambda url, timeout=None: io.BytesIO(b'{"ok": true, "result": []}')) is None
+
+
+def test_cli_chat_id_sem_token(monkeypatch, capsys):
+    from agente.telegram import main
+    monkeypatch.delenv("TELEGRAM_BOT_TOKEN", raising=False)
+    assert main(["chat-id"]) == 1
+    assert "TELEGRAM_BOT_TOKEN" in capsys.readouterr().out
