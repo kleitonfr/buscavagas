@@ -26,8 +26,41 @@ class Resultado:
     motivo: str
 
 
+# Palavras do título que indicam cada nível rejeitável (após normalizar: "Sr"/"Sênior" viram "senior").
+NIVEL_NO_TITULO = {
+    "senior": {"senior"},
+    "especialista": {"especialista", "specialist"},
+    "lideranca": {"lider", "lideranca", "coordenador", "coordenadora", "gerente", "head", "lead",
+                  "manager", "supervisor", "supervisora"},
+}
+
+
 def _descartar(motivo: str) -> Resultado:
     return Resultado(0, "descartar", motivo)
+
+
+def _filtro_local(modalidade, cidade, smax, regras: Regras) -> str | None:
+    """Salário (piso), modalidade e cidade. Devolve o motivo do descarte ou None."""
+    piso = regras.salario_minimo_excecao if regras.salario_minimo_excecao is not None else regras.salario_minimo
+    if piso is not None and smax is not None and smax < piso:
+        return f"salário até R$ {smax:.0f} < mínimo R$ {piso}"
+    if modalidade is not None and modalidade not in regras.modalidades:
+        return f"modalidade {modalidade} não aceita"
+    if modalidade in ("on-site", "hybrid") and regras.cidades and cidade is not None:
+        if normalizar(cidade) not in {normalizar(c) for c in regras.cidades}:
+            return "presencial/híbrido fora das cidades aceitas"
+    return None
+
+
+def filtro_previo(vaga: Vaga, regras: Regras) -> str | None:
+    """Descartes que não precisam de análise (só dados da vaga). Roda antes do Claude analisar."""
+    if normalizar(vaga.empresa) in EMPRESAS_NAO_IDENTIFICADAS:
+        return "empresa não identificada"
+    palavras = set(normalizar(vaga.titulo).split())
+    for nivel in regras.niveis_rejeitados:
+        if palavras & NIVEL_NO_TITULO.get(nivel, {nivel}):
+            return f"nível {nivel} no título"
+    return _filtro_local(vaga.modalidade, vaga.cidade, vaga.salario_max, regras)
 
 
 def _cobertura(reqs, obrigatorio: bool) -> tuple[float, int, int, int]:
@@ -59,16 +92,9 @@ def pontuar(vaga: Vaga, analise: Analise, regras: Regras) -> Resultado:
         return _descartar(f"nível {analise.nivel} rejeitado")
     if analise.frente == "fora":
         return _descartar("fora das frentes")
-    # Piso absoluto: a faixa de exceção (se houver) ou o mínimo.
-    piso = regras.salario_minimo_excecao if regras.salario_minimo_excecao is not None else regras.salario_minimo
-    if piso is not None and smax is not None and smax < piso:
-        return _descartar(f"salário até R$ {smax:.0f} < mínimo R$ {piso}")
-    if modalidade is not None and modalidade not in regras.modalidades:
-        return _descartar(f"modalidade {modalidade} não aceita")
-    if modalidade in ("on-site", "hybrid") and regras.cidades and cidade is not None:
-        aceitas = {normalizar(c) for c in regras.cidades}
-        if normalizar(cidade) not in aceitas:
-            return _descartar("presencial/híbrido fora das cidades aceitas")
+    local = _filtro_local(modalidade, cidade, smax, regras)
+    if local:
+        return _descartar(local)
 
     # 2. Nota.
     cob_obr, sim_obr, par_obr, n_obr = _cobertura(analise.requisitos, True)

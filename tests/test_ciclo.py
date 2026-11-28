@@ -10,7 +10,9 @@ from agente.vaga import Vaga, nome_arquivo
 
 FIX = Path(__file__).parent / "fixtures"
 HOJE = date(2026, 11, 21)
-REGRAS = carregar_regras(FIX / "regras.yaml")
+# Sem restrição de cidade aqui: a vaga 12903326 do fixture é presencial em Ribeirão Preto e cairia
+# no pré-filtro; os testes de preparar abaixo tratam de deduplicação, datas, vistas e limite.
+REGRAS = replace(carregar_regras(FIX / "regras.yaml"), cidades=[])
 PERFIL = carregar_perfil(FIX / "perfil.yaml")
 
 
@@ -130,3 +132,24 @@ def test_cli_imprime_emoji_em_console_cp1252(tmp_path, monkeypatch):
     fake = io.TextIOWrapper(io.BytesIO(), encoding="cp1252", errors="strict")
     monkeypatch.setattr("sys.stdout", fake)
     assert main(["resumo", "--trabalho", str(tmp_path), "--config", str(FIX)]) == 0
+
+
+def test_preparar_pre_filtra_e_registra(tmp_path):
+    preparar_com_gupy(tmp_path)
+    senior = vaga_linkedin("777", "2026-11-20", titulo="Desenvolvedor PHP Sênior")
+    r = preparar(tmp_path, REGRAS, HOJE, buscar_linkedin=linkedin_com([senior]))
+    assert r["pre_descartadas"] == 1
+    assert all(n["id_fonte"] != "777" for n in ler_novas(tmp_path))
+    pre = json.loads((tmp_path / "pre_descartadas.json").read_text(encoding="utf-8"))
+    assert pre[0]["id_fonte"] == "777" and pre[0]["motivo"] == "nível senior no título"
+
+
+def test_pontuar_todas_inclui_pre_descartadas(tmp_path):
+    preparar_com_gupy(tmp_path)
+    senior = vaga_linkedin("777", "2026-11-20", titulo="Desenvolvedor PHP Sênior")
+    preparar(tmp_path, REGRAS, HOJE, buscar_linkedin=linkedin_com([senior]))
+    contagens = pontuar_todas(tmp_path, PERFIL, REGRAS, HOJE)
+    resultados = json.loads((tmp_path / "resultados.json").read_text(encoding="utf-8"))
+    pre = [r for r in resultados if r["propriedades"]["Motivo"].startswith("pré-filtro:")]
+    assert len(pre) == 1 and pre[0]["propriedades"]["Status"] == "Descartada"
+    assert contagens["pre_descartadas"] == 1 and contagens["descartadas"] >= 1

@@ -131,3 +131,28 @@ def test_salario_acima_do_minimo_sem_observacao():
 def test_empresa_nao_identificada_descarta():
     for nome in ["", "Empresa Confidencial", "Confidential"]:
         assert pontuar(vaga(empresa=nome), completo(), REGRAS) == Resultado(0, "descartar", "empresa não identificada")
+
+
+from agente.nota import filtro_previo  # noqa: E402
+
+
+def test_filtro_previo_aprova_vaga_ok():
+    assert filtro_previo(vaga(titulo="Analista de Dados Pleno", modalidade="remote"), REGRAS) is None
+
+
+def test_filtro_previo_nivel_no_titulo():
+    assert filtro_previo(vaga(titulo="Analista de Dados Sr"), REGRAS) == "nível senior no título"
+    assert filtro_previo(vaga(titulo="Coordenador de BI"), REGRAS) == "nível lideranca no título"
+
+
+def test_filtro_previo_dados_da_vaga():
+    assert filtro_previo(vaga(empresa="Confidencial"), REGRAS) == "empresa não identificada"
+    assert filtro_previo(vaga(salario_max=2500), REGRAS) == "salário até R$ 2500 < mínimo R$ 3000"
+    assert filtro_previo(vaga(modalidade="on-site", cidade="Ribeirão Preto"), REGRAS) == \
+        "presencial/híbrido fora das cidades aceitas"
+    regras = replace(REGRAS, modalidades=["remote"])
+    assert filtro_previo(vaga(modalidade="hybrid", cidade="São Paulo"), regras) == "modalidade hybrid não aceita"
+
+
+def test_filtro_previo_sem_dados_nao_descarta():
+    assert filtro_previo(vaga(modalidade=None, cidade=None, salario_max=None), REGRAS) is None

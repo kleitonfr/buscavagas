@@ -30,3 +30,10 @@ def test_propriedades_erro():
     p = para_propriedades(vaga_gupy(), None, None, date(2026, 11, 21), erro="habilidade 'kubernetes' não existe")
     assert p["Status"] == "Erro na análise" and "Nota" not in p
     assert p["Motivo"] == "análise inválida: habilidade 'kubernetes' não existe"
+
+
+def test_propriedades_sem_analise_pre_filtro():
+    p = para_propriedades(vaga_gupy(), None, Resultado(0, "descartar", "pré-filtro: nível senior no título"),
+                          date(2026, 11, 21))
+    assert p["Status"] == "Descartada" and p["Motivo"] == "pré-filtro: nível senior no título"
+    assert "Frente" not in p and "Nível" not in p and p["Nota"] == 0

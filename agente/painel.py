@@ -41,10 +41,11 @@ def para_propriedades(
         p["Status"] = "Erro na análise"
         p["Motivo"] = f"análise inválida: {erro}"
         return p
-    if analise is None or resultado is None:
-        raise ValueError("sem análise e sem erro: nada a gravar")
-    p["Frente"] = analise.frente
-    p["Nível"] = analise.nivel
+    if resultado is None:
+        raise ValueError("sem resultado e sem erro: nada a gravar")
+    if analise is not None:  # vaga barrada no pré-filtro não tem análise
+        p["Frente"] = analise.frente
+        p["Nível"] = analise.nivel
     p["Nota"] = resultado.nota
     p["Motivo"] = resultado.motivo
     p["Status"] = STATUS[resultado.decisao]

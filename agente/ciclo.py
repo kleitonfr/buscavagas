@@ -16,7 +16,7 @@ from agente.analise import ErroAnalise, carregar_analise
 from agente.config import Perfil, Regras, carregar_perfil, carregar_regras
 from agente.fontes import linkedin
 from agente.fontes.gupy import carregar_gupy
-from agente.nota import pontuar
+from agente.nota import Resultado, filtro_previo, pontuar
 from agente.painel import para_propriedades
 from agente.telegram import enviar_do_ambiente, montar_resumo
 from agente.vaga import Vaga, deduplicar, nome_arquivo
@@ -54,13 +54,24 @@ def preparar(trabalho: Path, regras: Regras, hoje: date, buscar_linkedin=linkedi
     falhas += lfalhas
 
     unicas = deduplicar(gupy + lvagas, vistas)
+    # Pré-filtro: descarta, sem gastar análise, o que os dados da vaga já reprovam.
+    aprovadas, pre_descartadas = [], []
+    for v in unicas:
+        motivo = filtro_previo(v, regras)
+        if motivo:
+            pre_descartadas.append({**v.para_dict(), "chave": v.chave(), "motivo": motivo})
+        else:
+            aprovadas.append(v)
     # Com data primeiro, mais recentes antes; sem data por último.
-    ordenadas = sorted(unicas, key=lambda v: (v.publicada_em is not None, v.publicada_em or ""), reverse=True)
+    ordenadas = sorted(aprovadas, key=lambda v: (v.publicada_em is not None, v.publicada_em or ""), reverse=True)
     novas, excedentes = ordenadas[:regras.max_analises_por_ciclo], ordenadas[regras.max_analises_por_ciclo:]
 
     _escrever_json(trabalho / "novas.json", [{**v.para_dict(), "chave": v.chave()} for v in novas])
-    _escrever_json(trabalho / "falhas.json", {"falhas": falhas, "adiadas": len(excedentes)})
-    return {"novas": len(novas), "adiadas": len(excedentes), "falhas": falhas}
+    _escrever_json(trabalho / "pre_descartadas.json", pre_descartadas)
+    _escrever_json(trabalho / "falhas.json", {"falhas": falhas, "adiadas": len(excedentes),
+                                               "pre_descartadas": len(pre_descartadas)})
+    return {"novas": len(novas), "adiadas": len(excedentes), "pre_descartadas": len(pre_descartadas),
+            "falhas": falhas}
 
 
 def pontuar_todas(trabalho: Path, perfil: Perfil, regras: Regras, hoje: date) -> dict:
@@ -68,7 +79,7 @@ def pontuar_todas(trabalho: Path, perfil: Perfil, regras: Regras, hoje: date) ->
     brutas = _ler_json(trabalho / "novas.json", [])
     adiadas = _ler_json(trabalho / "falhas.json", {}).get("adiadas", 0)
     contagens = {"novas": len(brutas), "fila_automatica": 0, "envie_voce": 0,
-                 "descartadas": 0, "erros": 0, "adiadas": adiadas}
+                 "descartadas": 0, "erros": 0, "adiadas": adiadas, "pre_descartadas": 0}
     resultados = []
     for d in brutas:
         vaga = Vaga.de_dict(d)
@@ -85,6 +96,14 @@ def pontuar_todas(trabalho: Path, perfil: Perfil, regras: Regras, hoje: date) ->
             props = para_propriedades(vaga, None, None, hoje, erro=str(e))
             contagens["erros"] += 1
         resultados.append({"chave": chave, "propriedades": props})
+    # Vagas barradas no pré-filtro também vão ao painel (auditoria e memória de "vistas").
+    for d in _ler_json(trabalho / "pre_descartadas.json", []):
+        vaga = Vaga.de_dict(d)
+        chave = d.get("chave") or vaga.chave()
+        resultado = Resultado(0, "descartar", f"pré-filtro: {d['motivo']}")
+        resultados.append({"chave": chave, "propriedades": para_propriedades(vaga, None, resultado, hoje)})
+        contagens["descartadas"] += 1
+        contagens["pre_descartadas"] += 1
     _escrever_json(trabalho / "resultados.json", resultados)
     _escrever_json(trabalho / "contagens.json", contagens)
     return contagens

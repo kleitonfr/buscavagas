@@ -9,11 +9,17 @@ de nada em `trabalho/`. **Nunca enviar candidatura nesta fase.**
    `trabalho/vistas.json` a lista com os valores de **Chave** e **ID fonte** das linhas cuja **Encontrada**
    está nos últimos 60 dias. Formato: lista JSON de strings.
 3. Gupy: para cada termo de `termos_busca` (todas as frentes) e cada empresa de `empresas_alvo` (como
-   `careerPageName`), chamar `search_jobs` da Gupy com `sortBy="publishedDate"`, `limit=30`,
-   `jobTypes` = `gupy_tipos` separados por vírgula, `workplaceTypes` = `modalidades` separados por vírgula.
-   Concatenar todos os `data.data` numa única lista JSON em `trabalho/brutos/gupy.json`.
-4. `python -m agente.ciclo preparar` — gera `trabalho/novas.json` e `trabalho/falhas.json`. Leia a saída.
-5. Para cada vaga de `trabalho/novas.json`, seguir `roteiros/analisar-vaga.md` e gravar
+   `careerPageName`), chamar `search_jobs` da Gupy com `sortBy="publishedDate"`, `limit=10`,
+   `jobTypes` = `gupy_tipos` separados por vírgula, `workplaceTypes` = `modalidades` separados por vírgula e
+   `excludeIds` = os ids numéricos das chaves `gupy:<id>` de `trabalho/vistas.json`, separados por vírgula.
+   Concatenar todos os `data.data` numa única lista JSON em `trabalho/brutos/gupy.json`, **sem o campo
+   `description`** (copie só `id`, `name`, `careerPageName`, `publishedDate`, `city`, `state`, `jobUrl`,
+   `workplaceType`, `isConfidentialCareerPage` e `salary`). A descrição só é buscada no passo 5, e só para as
+   vagas que passarem no pré-filtro — copiar todas as descrições gasta muito do limite de uso.
+4. `python -m agente.ciclo preparar` — gera `trabalho/novas.json`, `trabalho/pre_descartadas.json` e
+   `trabalho/falhas.json`. Leia a saída.
+5. Para cada vaga de `trabalho/novas.json`: se `descricao` estiver vazia e `fonte` for `gupy`, chame
+   `get_job_by_id` da Gupy com `id_fonte` para ler a descrição. Depois siga `roteiros/analisar-vaga.md` e grave
    `trabalho/analises/<nome_arquivo(chave)>.json`. Não pule vaga: se não conseguir analisar, não grave o arquivo
    (ela vira "Erro na análise").
 6. `python -m agente.ciclo pontuar` — gera `trabalho/resultados.json` e `trabalho/contagens.json`.
