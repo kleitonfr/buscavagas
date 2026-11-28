@@ -1,8 +1,7 @@
 # Analisar uma vaga
 
-Para cada vaga em `trabalho/novas.json`, escreva **um** arquivo `trabalho/analises/<nome_arquivo>.json`,
-onde `<nome_arquivo>` é o campo `chave` da vaga passado por `nome_arquivo(chave)` (16 caracteres hex; o
-ciclo calcula com `python -c "from agente.vaga import nome_arquivo; print(nome_arquivo('CHAVE'))"`).
+Para cada vaga em `trabalho/novas.json`, escreva **um** arquivo `trabalho/analises/<arquivo>`, onde
+`<arquivo>` é o campo `arquivo` da própria vaga (já calculado pelo `preparar`; não calcule à mão).
 
 Leia antes:
 - a vaga (título, empresa, descrição, modalidade, cidade, salário);

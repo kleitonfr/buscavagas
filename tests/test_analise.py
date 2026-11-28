@@ -67,3 +67,11 @@ def test_central_so_em_obrigatorio():
     d["requisitos"][4]["central"] = True  # Azure DevOps é desejável
     with pytest.raises(ErroAnalise, match="central"):
         validar_analise(d, PERFIL)
+
+
+def test_salario_invalido_vira_erro_de_analise():
+    for valor in ["R$ 3.000", "3.000,00", [1], True]:
+        d = _valida()
+        d["salario_max"] = valor
+        with pytest.raises(ErroAnalise, match="salario"):
+            validar_analise(d, PERFIL)

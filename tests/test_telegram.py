@@ -72,3 +72,15 @@ def test_cli_chat_id_sem_token(monkeypatch, capsys):
     monkeypatch.delenv("TELEGRAM_BOT_TOKEN", raising=False)
     assert main(["chat-id"]) == 1
     assert "TELEGRAM_BOT_TOKEN" in capsys.readouterr().out
+
+
+def test_montar_falha():
+    from agente.telegram import montar_falha
+    assert montar_falha("passo 7: Notion indisponível", datetime(2026, 11, 21, 8, 0)) == (
+        "⚠️ Busca de vagas — 21/11 08:00\nCiclo interrompido: passo 7: Notion indisponível")
+
+
+def test_cli_falha_sem_token_nao_quebra(monkeypatch):
+    from agente.telegram import main
+    monkeypatch.delenv("TELEGRAM_BOT_TOKEN", raising=False)
+    assert main(["falha", "passo 3"]) == 1

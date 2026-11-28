@@ -75,12 +75,12 @@ def test_presencial_outra_cidade():
 
 
 def test_remoto_qualquer_cidade():
-    r = pontuar(vaga(), analise(modalidade="remote", cidade="Ribeirão Preto"), REGRAS)
+    r = pontuar(vaga(), completo(modalidade="remote", cidade="Ribeirão Preto"), REGRAS)
     assert r.decisao != "descartar"
 
 
 def test_cidade_com_acento_casa():
-    r = pontuar(vaga(cidade="SAO PAULO"), analise(modalidade="on-site"), REGRAS)
+    r = pontuar(vaga(cidade="SAO PAULO"), completo(modalidade="on-site"), REGRAS)
     assert r.decisao != "descartar"
 
 
@@ -180,3 +180,15 @@ def test_central_coberto_nao_limita():
     obr = [req(True, "sim", "sql")] * 4 + [req_central("sim", "sql", texto="SQL")]
     r = pontuar(vaga(), analise(obr=obr, sinais=["PDI"]), REGRAS)
     assert r.nota > 80 and "central" not in r.motivo
+
+
+def test_junior_sem_requisitos_nao_entra_na_fila():
+    r = pontuar(vaga(), analise(nivel="junior", frente="dados"), REGRAS)
+    assert (r.nota, r.decisao) == (64, "descartar")
+    assert r.motivo.startswith("sem requisitos claros")
+
+
+def test_filtro_previo_titulo_com_varios_niveis_deixa_para_a_analise():
+    for titulo in ["Desenvolvedor PHP Pleno/Sênior", "Analista de Dados Jr/Pl/Sr", "Lead Generation Analyst Júnior"]:
+        assert filtro_previo(vaga(titulo=titulo), REGRAS) is None, titulo
+    assert filtro_previo(vaga(titulo="Analista de Dados Sr"), REGRAS) == "nível senior no título"

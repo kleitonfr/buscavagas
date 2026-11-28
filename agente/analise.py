@@ -44,6 +44,14 @@ def _enum(valor, validos: tuple, campo: str):
     return valor
 
 
+def _salario(valor, campo: str) -> float | None:
+    if valor is None:
+        return None
+    if isinstance(valor, bool) or not isinstance(valor, (int, float)):
+        raise ErroAnalise(f"{campo} inválido ({valor!r}); use número em reais por mês ou null")
+    return float(valor)
+
+
 def validar_analise(dados: dict, perfil: Perfil) -> Analise:
     if not isinstance(dados, dict):
         raise ErroAnalise("a análise deve ser um objeto JSON")
@@ -74,8 +82,8 @@ def validar_analise(dados: dict, perfil: Perfil) -> Analise:
     modalidade = dados.get("modalidade")
     if modalidade is not None:
         _enum(modalidade, MODALIDADES, "modalidade")
-    salario_min = dados.get("salario_min")
-    salario_max = dados.get("salario_max")
+    salario_min = _salario(dados.get("salario_min"), "salario_min")
+    salario_max = _salario(dados.get("salario_max"), "salario_max")
     return Analise(
         frente=frente,
         nivel=nivel,
@@ -83,8 +91,8 @@ def validar_analise(dados: dict, perfil: Perfil) -> Analise:
         sinais_carreira=[str(s) for s in (dados.get("sinais_carreira") or [])],
         modalidade=modalidade,
         cidade=dados.get("cidade") or None,
-        salario_min=float(salario_min) if salario_min is not None else None,
-        salario_max=float(salario_max) if salario_max is not None else None,
+        salario_min=salario_min,
+        salario_max=salario_max,
     )
 
 

@@ -66,12 +66,13 @@ def preparar(trabalho: Path, regras: Regras, hoje: date, buscar_linkedin=linkedi
     ordenadas = sorted(aprovadas, key=lambda v: (v.publicada_em is not None, v.publicada_em or ""), reverse=True)
     novas, excedentes = ordenadas[:regras.max_analises_por_ciclo], ordenadas[regras.max_analises_por_ciclo:]
 
-    _escrever_json(trabalho / "novas.json", [{**v.para_dict(), "chave": v.chave()} for v in novas])
+    _escrever_json(trabalho / "novas.json", [
+        {**v.para_dict(), "chave": v.chave(), "arquivo": nome_arquivo(v.chave()) + ".json"} for v in novas])
     _escrever_json(trabalho / "pre_descartadas.json", pre_descartadas)
     _escrever_json(trabalho / "falhas.json", {"falhas": falhas, "adiadas": len(excedentes),
                                                "pre_descartadas": len(pre_descartadas)})
     return {"novas": len(novas), "adiadas": len(excedentes), "pre_descartadas": len(pre_descartadas),
-            "falhas": falhas}
+            "vistas": len(vistas), "falhas": falhas}
 
 
 def pontuar_todas(trabalho: Path, perfil: Perfil, regras: Regras, hoje: date) -> dict:
@@ -84,16 +85,21 @@ def pontuar_todas(trabalho: Path, perfil: Perfil, regras: Regras, hoje: date) ->
     for d in brutas:
         vaga = Vaga.de_dict(d)
         chave = d.get("chave") or vaga.chave()
-        caminho = trabalho / "analises" / f"{nome_arquivo(chave)}.json"
+        caminho = trabalho / "analises" / (d.get("arquivo") or f"{nome_arquivo(chave)}.json")
+        if not caminho.exists():
+            # Sem análise (limite de uso, conector fora): não grava linha, a vaga volta no próximo ciclo.
+            contagens["adiadas"] += 1
+            continue
         try:
-            if not caminho.exists():
-                raise ErroAnalise(f"análise ausente ({caminho.name})")
             analise = carregar_analise(caminho, perfil)
             resultado = pontuar(vaga, analise, regras)
             props = para_propriedades(vaga, analise, resultado, hoje)
             contagens[CONTAGEM_POR_DECISAO[resultado.decisao]] += 1
         except ErroAnalise as e:
             props = para_propriedades(vaga, None, None, hoje, erro=str(e))
+            contagens["erros"] += 1
+        except Exception as e:  # rede de segurança: uma vaga ruim não derruba o ciclo
+            props = para_propriedades(vaga, None, None, hoje, erro=f"erro inesperado: {type(e).__name__}: {e}")
             contagens["erros"] += 1
         resultados.append({"chave": chave, "propriedades": props})
     # Vagas barradas no pré-filtro também vão ao painel (auditoria e memória de "vistas").

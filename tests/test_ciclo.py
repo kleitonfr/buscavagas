@@ -119,10 +119,12 @@ def test_pontuar_todas_marca_erros(tmp_path):
         json.dumps(invalida), encoding="utf-8")
 
     contagens = pontuar_todas(tmp_path, PERFIL, REGRAS, HOJE)
-    assert contagens["erros"] == 2
+    # Análise inválida vira erro; análise ausente é adiada (sem linha no painel, volta no próximo ciclo).
+    assert contagens["erros"] == 1 and contagens["adiadas"] == 1
     resultados = json.loads((tmp_path / "resultados.json").read_text(encoding="utf-8"))
-    assert len(resultados) == 3
-    assert sum(1 for r in resultados if r["propriedades"]["Status"] == "Erro na análise") == 2
+    assert len(resultados) == 2
+    assert sum(1 for r in resultados if r["propriedades"]["Status"] == "Erro na análise") == 1
+    assert vagas[1].chave() not in {r["chave"] for r in resultados}
 
 
 def test_cli_imprime_emoji_em_console_cp1252(tmp_path, monkeypatch):
@@ -153,3 +155,26 @@ def test_pontuar_todas_inclui_pre_descartadas(tmp_path):
     pre = [r for r in resultados if r["propriedades"]["Motivo"].startswith("pré-filtro:")]
     assert len(pre) == 1 and pre[0]["propriedades"]["Status"] == "Descartada"
     assert contagens["pre_descartadas"] == 1 and contagens["descartadas"] >= 1
+
+
+def test_pontuar_todas_sobrevive_a_erro_inesperado(tmp_path):
+    v = _vaga_gupy(1)
+    (tmp_path / "novas.json").write_text(json.dumps([{**v.para_dict(), "chave": v.chave()}]), encoding="utf-8")
+    (tmp_path / "analises").mkdir()
+    ruim = json.loads((FIX / "analise_valida.json").read_text(encoding="utf-8"))
+    ruim.update(modalidade="hybrid", cidade=123)  # cidade numérica quebra a comparação de cidades
+    (tmp_path / "analises" / f"{nome_arquivo(v.chave())}.json").write_text(json.dumps(ruim), encoding="utf-8")
+    regras = replace(REGRAS, cidades=["São Paulo"])  # com cidades, a comparação de cidade roda
+    contagens = pontuar_todas(tmp_path, PERFIL, regras, HOJE)
+    assert contagens["erros"] == 1
+    resultados = json.loads((tmp_path / "resultados.json").read_text(encoding="utf-8"))
+    assert resultados[0]["propriedades"]["Status"] == "Erro na análise"
+
+
+def test_preparar_informa_arquivo_e_vistas(tmp_path):
+    preparar_com_gupy(tmp_path)
+    (tmp_path / "vistas.json").write_text(json.dumps(["gupy:1", "li:2"]), encoding="utf-8")
+    r = preparar(tmp_path, REGRAS, HOJE, buscar_linkedin=sem_linkedin)
+    assert r["vistas"] == 2
+    for n in ler_novas(tmp_path):
+        assert n["arquivo"] == nome_arquivo(n["chave"]) + ".json"

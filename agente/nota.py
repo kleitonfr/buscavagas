@@ -35,6 +35,9 @@ NIVEL_NO_TITULO = {
 }
 
 
+NIVEIS_ACEITAVEIS_NO_TITULO = {"junior", "pleno", "trainee", "estagio", "estagiario"}
+
+
 def _descartar(motivo: str) -> Resultado:
     return Resultado(0, "descartar", motivo)
 
@@ -57,6 +60,9 @@ def filtro_previo(vaga: Vaga, regras: Regras) -> str | None:
     if normalizar(vaga.empresa) in EMPRESAS_NAO_IDENTIFICADAS:
         return "empresa não identificada"
     palavras = set(normalizar(vaga.titulo).split())
+    # "Pleno/Sênior", "Jr/Pl/Sr": o título também cita um nível aceitável — a análise decide.
+    if palavras & NIVEIS_ACEITAVEIS_NO_TITULO:
+        return _filtro_local(vaga.modalidade, vaga.cidade, vaga.salario_max, regras)
     for nivel in regras.niveis_rejeitados:
         if palavras & NIVEL_NO_TITULO.get(nivel, {nivel}):
             return f"nível {nivel} no título"
@@ -137,6 +143,9 @@ def pontuar(vaga: Vaga, analise: Analise, regras: Regras) -> Resultado:
     elif parciais:
         nota = min(nota, regras.nota_maxima_central_parcial)
         partes.append("requisito central parcial: " + "; ".join(r.texto for r in parciais))
+    # Vaga sem requisitos claros não tem encaixe comprovado: fica abaixo do corte.
+    if not n_obr:
+        nota = min(nota, regras.corte - 1)
     motivo = ", ".join(partes)
 
     # Faixa de exceção do salário: entre o piso e o mínimo, só passa com nota alta.

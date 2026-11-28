@@ -31,6 +31,10 @@ def montar_resumo(contagens: dict[str, int], quando: datetime, falhas: list[str]
     return "\n".join(linhas)
 
 
+def montar_falha(texto: str, quando: datetime) -> str:
+    return f"⚠️ Busca de vagas — {quando:%d/%m %H:%M}\nCiclo interrompido: {texto}"
+
+
 def enviar(texto: str, token: str, chat_id: str, abrir: Callable = urllib.request.urlopen) -> None:
     url = f"https://api.telegram.org/bot{token}/sendMessage"
     corpo = urllib.parse.urlencode({"chat_id": chat_id, "text": texto}).encode("utf-8")
@@ -85,11 +89,17 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Seu chat_id: {chat_id}")
         print(f"Agora rode: setx TELEGRAM_CHAT_ID \"{chat_id}\"")
         return 0
+    if comando == "falha":
+        from zoneinfo import ZoneInfo
+        quando = datetime.now(ZoneInfo("America/Sao_Paulo"))
+        ok = enviar_do_ambiente(montar_falha(" ".join(argv[1:]) or "motivo não informado", quando))
+        print("Aviso de falha enviado." if ok else "Não enviou (veja o aviso acima).")
+        return 0 if ok else 1
     if comando == "teste":
         ok = enviar_do_ambiente("✅ Teste do agente de busca de vagas: o bot está funcionando.")
         print("Mensagem enviada. Confira o Telegram." if ok else "Não enviou (veja o aviso acima).")
         return 0 if ok else 1
-    print("uso: python -m agente.telegram chat-id | teste")
+    print("uso: python -m agente.telegram chat-id | teste | falha <motivo>")
     return 2
 
 
