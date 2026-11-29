@@ -17,7 +17,9 @@ completar o ciclo.
 3. **Não busque vagas por conta própria.** O passo 4 busca sozinho na Gupy e no LinkedIn. Não chame
    `search_jobs`, e **nunca** escreva, copie ou monte à mão `trabalho/brutos/gupy.json`, links ou ids de vaga.
 4. `python -m agente.ciclo preparar` — busca as vagas e gera `trabalho/novas.json`,
-   `trabalho/pre_descartadas.json` e `trabalho/falhas.json`. Leia a saída. Confira:
+   `trabalho/pre_descartadas.json` e `trabalho/falhas.json`. Pode demorar vários minutos: rode com timeout de
+   600000 ms e não rode de novo enquanto não terminar (cada execução gasta crédito do Apify). Leia a saída.
+   Confira:
    - `vistas`: se for 0 mas o passo 2 trouxe linhas, a lista de vistas foi gravada errada — trate como falha.
    - `falhas`: se houver um item começando com `gupy`, trate como falha (veja o topo) e informe o motivo que
      veio entre parênteses. Não tente buscar pelo conector no lugar. Falha só do `linkedin` não para o ciclo:

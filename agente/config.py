@@ -79,6 +79,10 @@ class Regras:
     envios_por_ciclo: int = 5
     pesos: Pesos = field(default_factory=Pesos)
     notion_data_source_id: str = ""
+    # LinkedIn via Apify; max_itens 0 = desligado (usa a busca pública).
+    apify_max_itens: int = 0
+    apify_max_usd: float = 0.10
+    apify_local: str = "Brazil"
 
 
 def _ler_yaml(caminho: Path) -> dict:
@@ -145,6 +149,7 @@ def carregar_regras(caminho: Path) -> Regras:
     if principais != 100:
         raise ErroConfig(f"pesos principais devem somar 100 (somam {principais})")
     notion = d.get("notion") or {}
+    apify = d.get("apify") or {}
     salario = d.get("salario_minimo")
     excecao = d.get("salario_minimo_excecao")
     if salario is not None and excecao is not None and int(excecao) > int(salario):
@@ -168,6 +173,9 @@ def carregar_regras(caminho: Path) -> Regras:
         envios_por_ciclo=int(d.get("envios_por_ciclo", 5)),
         pesos=pesos,
         notion_data_source_id=str(notion.get("data_source_id") or ""),
+        apify_max_itens=int(apify.get("max_itens", 0)),
+        apify_max_usd=float(apify.get("max_usd", 0.10)),
+        apify_local=str(apify.get("local") or "Brazil"),
     )
 
 

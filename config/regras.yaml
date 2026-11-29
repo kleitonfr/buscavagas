@@ -66,3 +66,11 @@ pesos:
 
 notion:
   data_source_id: 4264e85b-86b3-81a2-907f-000bb6fcb549
+
+# LinkedIn via Apify (plano grátis: US$ 5/mês). Roda só no ciclo antes do meio-dia (1x por dia).
+# Custo estimado com 50 vagas: 50 x US$ 0,0007 + início (até US$ 0,02) = ~US$ 0,055 por execução.
+# max_usd é o teto que o Apify aplica por execução. max_itens: 0 desliga e volta à busca pública.
+apify:
+  max_itens: 50
+  max_usd: 0.10
+  local: Brazil

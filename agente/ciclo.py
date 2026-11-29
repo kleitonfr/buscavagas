@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -14,7 +15,7 @@ from zoneinfo import ZoneInfo
 
 from agente.analise import ErroAnalise, carregar_analise
 from agente.config import Perfil, Regras, carregar_perfil, carregar_regras
-from agente.fontes import gupy, linkedin
+from agente.fontes import apify, gupy, linkedin
 from agente.nota import Resultado, filtro_previo, pontuar
 from agente.painel import para_propriedades
 from agente.telegram import enviar_do_ambiente, montar_resumo
@@ -133,7 +134,9 @@ def main(argv: list[str] | None = None) -> int:
     config = Path(args.config)
     if args.comando == "preparar":
         regras = carregar_regras(config / "regras.yaml")
-        print(json.dumps(preparar(trabalho, regras, hoje), ensure_ascii=False))
+        do_linkedin = apify.escolher(regras, agora, os.environ)
+        resumo = preparar(trabalho, regras, hoje, buscar_linkedin=do_linkedin)
+        print(json.dumps(resumo, ensure_ascii=False))
     elif args.comando == "pontuar":
         regras = carregar_regras(config / "regras.yaml")
         perfil = carregar_perfil(config / "perfil.yaml")
