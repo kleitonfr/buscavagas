@@ -7,8 +7,9 @@ de nada em `trabalho/`. **Nunca enviar candidatura nesta fase.**
 rode `python -m agente.telegram falha "passo N: <motivo em poucas palavras>"` e pare. Não invente dados para
 completar o ciclo.
 
-1. Preparar: `pip install -r requirements.txt` se ainda não estiver instalado; apagar `trabalho/` se existir e
-   criar `trabalho/brutos` e `trabalho/analises`.
+1. Preparar: `python -m pip install -r requirements.txt` se ainda não estiver instalado (use `python -m pip`,
+   não `pip`: na nuvem o `pip` pertence a outro Python); apagar `trabalho/` se existir e criar
+   `trabalho/brutos` e `trabalho/analises`.
 2. Vistas: consultar o banco "Vagas" do Notion (`notion.data_source_id` em `config/regras.yaml`) selecionando
    **só** as colunas **Chave** e **ID fonte** das linhas cuja **Encontrada** está nos últimos 30 dias. Se a
    resposta vier paginada (`has_more`), continue até o fim. Grave em `trabalho/vistas.json` uma lista JSON de
