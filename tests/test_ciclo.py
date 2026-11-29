@@ -90,9 +90,28 @@ def test_preparar_continua_sem_linkedin(tmp_path):
     assert any(n["fonte"] == "gupy" for n in ler_novas(tmp_path))
 
 
-def test_preparar_sem_arquivo_gupy(tmp_path):
-    r = preparar(tmp_path, REGRAS, HOJE, buscar_linkedin=sem_linkedin)
-    assert "gupy" in r["falhas"]
+def test_preparar_sem_arquivo_busca_gupy_e_grava_bruto(tmp_path):
+    item = json.loads((FIX / "gupy_busca.json").read_text(encoding="utf-8"))[0]
+    recebidas = []
+
+    def gupy_ok(regras, vistas):
+        recebidas.append(vistas)
+        return [item], []
+
+    (tmp_path / "vistas.json").write_text(json.dumps(["gupy:1"]), encoding="utf-8")
+    r = preparar(tmp_path, REGRAS, HOJE, buscar_linkedin=sem_linkedin, buscar_gupy=gupy_ok)
+    assert recebidas == [{"gupy:1"}] and r["falhas"] == []
+    assert [n["id_fonte"] for n in ler_novas(tmp_path)] == ["12903326"]
+    bruto = json.loads((tmp_path / "brutos" / "gupy.json").read_text(encoding="utf-8"))
+    assert bruto == [item]
+
+
+def test_preparar_registra_falha_da_gupy(tmp_path):
+    r = preparar(tmp_path, REGRAS, HOJE, buscar_linkedin=sem_linkedin,
+                 buscar_gupy=lambda regras, vistas: ([], ["gupy (OSError: bloqueado)"]))
+    assert r["falhas"] == ["gupy (OSError: bloqueado)"]
+    # Sem resultado nenhum não grava o bruto: rodar de novo busca outra vez.
+    assert not (tmp_path / "brutos" / "gupy.json").exists()
 
 
 def _vaga_gupy(i: int) -> Vaga:

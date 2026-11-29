@@ -55,4 +55,22 @@ def test_buscar_falha_http():
     def falha(url):
         raise urllib.error.HTTPError(url, 429, "Too Many Requests", {}, None)
 
-    assert buscar(["x"], "Brasil", set(), obter=falha, pausa=0) == ([], ["linkedin"])
+    vagas, falhas = buscar(["x"], "Brasil", set(), obter=falha, pausa=0)
+    assert vagas == []
+    assert falhas == ["linkedin (HTTP 429 na busca, 0 vagas coletadas)"]
+
+
+def test_buscar_diz_motivo_quando_falha_no_detalhe_e_mantem_coletadas():
+    lista = ler("linkedin_lista.html")
+    externa = ler("linkedin_detalhe_externa.html")
+    detalhes = []
+
+    def obter(url):
+        if "seeMoreJobPostings" in url:
+            return lista
+        detalhes.append(url)
+        return externa if len(detalhes) == 1 else "   "
+
+    vagas, falhas = buscar(["x"], "Brasil", set(), obter=obter, pausa=0)
+    assert len(vagas) == 1
+    assert falhas == ["linkedin (resposta vazia no detalhe, 1 vagas coletadas)"]

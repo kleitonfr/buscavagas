@@ -1,7 +1,7 @@
 """CLI do ciclo: python -m agente.ciclo preparar|pontuar|resumo [--trabalho trabalho] [--config config] [--enviar]
 
-Os dois passos determinísticos do ciclo. O Claude faz, entre eles, a busca na Gupy (conector),
-a leitura das vistas (Notion), a análise de cada vaga e a escrita das linhas no Notion (ver roteiros/ciclo.md).
+Os dois passos determinísticos do ciclo (preparar já busca na Gupy e no LinkedIn). O Claude faz a leitura
+das vistas (Notion), a análise de cada vaga e a escrita das linhas no Notion (ver roteiros/ciclo.md).
 """
 from __future__ import annotations
 
@@ -14,8 +14,7 @@ from zoneinfo import ZoneInfo
 
 from agente.analise import ErroAnalise, carregar_analise
 from agente.config import Perfil, Regras, carregar_perfil, carregar_regras
-from agente.fontes import linkedin
-from agente.fontes.gupy import carregar_gupy
+from agente.fontes import gupy, linkedin
 from agente.nota import Resultado, filtro_previo, pontuar
 from agente.painel import para_propriedades
 from agente.telegram import enviar_do_ambiente, montar_resumo
@@ -34,26 +33,28 @@ def _escrever_json(caminho: Path, dados) -> None:
     caminho.write_text(json.dumps(dados, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
-def preparar(trabalho: Path, regras: Regras, hoje: date, buscar_linkedin=linkedin.buscar) -> dict:
+def preparar(trabalho: Path, regras: Regras, hoje: date, buscar_linkedin=linkedin.buscar,
+             buscar_gupy=gupy.buscar) -> dict:
     trabalho = Path(trabalho)
     vistas = set(_ler_json(trabalho / "vistas.json", []))
     falhas: list[str] = []
 
     caminho_gupy = trabalho / "brutos" / "gupy.json"
-    if caminho_gupy.exists():
-        gupy = carregar_gupy(caminho_gupy)
-    else:
-        gupy = []
-        falhas.append("gupy")
+    if not caminho_gupy.exists():
+        itens, gfalhas = buscar_gupy(regras, vistas)
+        falhas += gfalhas
+        if itens or not gfalhas:
+            _escrever_json(caminho_gupy, itens)
+    vagas_gupy = gupy.carregar_gupy(caminho_gupy) if caminho_gupy.exists() else []
     corte = hoje - timedelta(days=regras.max_dias_publicacao)
-    gupy = [v for v in gupy if not (v.publicada_em and date.fromisoformat(v.publicada_em) < corte)]
+    vagas_gupy = [v for v in vagas_gupy if not (v.publicada_em and date.fromisoformat(v.publicada_em) < corte)]
 
     termos = list(dict.fromkeys(t for lista in regras.termos_busca.values() for t in lista))
     lvagas, lfalhas = buscar_linkedin(termos, regras.linkedin_local, vistas,
                                       max_detalhes=regras.max_analises_por_ciclo)
     falhas += lfalhas
 
-    unicas = deduplicar(gupy + lvagas, vistas)
+    unicas = deduplicar(vagas_gupy + lvagas, vistas)
     # Pré-filtro: descarta, sem gastar análise, o que os dados da vaga já reprovam.
     aprovadas, pre_descartadas = [], []
     for v in unicas:

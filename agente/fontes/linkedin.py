@@ -99,6 +99,16 @@ def _obter_valido(url: str, obter: Callable[[str], str]) -> str:
     return html
 
 
+def _falha(erro: Exception, etapa: str, coletadas: int) -> str:
+    if isinstance(erro, urllib.error.HTTPError):
+        motivo = f"HTTP {erro.code}"
+    elif isinstance(erro, ValueError) and str(erro).startswith("resposta vazia"):
+        motivo = "resposta vazia"
+    else:
+        motivo = f"{type(erro).__name__}: {str(erro)[:80]}"
+    return f"linkedin ({motivo} {etapa}, {coletadas} vagas coletadas)"
+
+
 def _modalidade(local: str) -> str | None:
     n = normalizar(local)
     if "remoto" in n or "remote" in n:
@@ -129,8 +139,8 @@ def buscar(
                 time.sleep(pausa)
             primeira = False
             cartoes = parse_lista(_obter_valido(url_busca(termo, local), obter))
-        except Exception:
-            return vagas, ["linkedin"]
+        except Exception as e:
+            return vagas, [_falha(e, "na busca", len(vagas))]
         for c in cartoes:
             if f"li:{c['id']}" in vistas:
                 continue
@@ -139,8 +149,8 @@ def buscar(
             try:
                 time.sleep(pausa)
                 det = parse_detalhe(_obter_valido(url_detalhe(c["id"]), obter))
-            except Exception:
-                return vagas, ["linkedin"]
+            except Exception as e:
+                return vagas, [_falha(e, "no detalhe", len(vagas))]
             detalhes += 1
             if det["simplificada"]:
                 destino = "linkedin_simplificada"
