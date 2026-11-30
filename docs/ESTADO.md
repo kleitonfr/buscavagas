@@ -1,4 +1,4 @@
-# Estado do projeto (atualizado em 29/11/2026, à tarde)
+# Estado do projeto (atualizado em 30/11/2026, de manhã)
 
 ## Onde estão as coisas
 - Spec: `docs/superpowers/specs/2026-11-20-agente-candidatura-design.md`. Plano da Fase 1:
@@ -18,15 +18,21 @@
   Ajustes na seção `apify:` de `config/regras.yaml` (`max_itens: 0` desliga).
 - O usuário informou que configurou `APIFY_TOKEN` e liberou os domínios no ambiente (não verificado).
 
-## A conferir no primeiro ciclo da manhã depois desses commits (30/11)
-1. Gupy funcionou na nuvem? Quantas vagas?
-2. Apify funcionou? Quantas vagas, e quais dos 8 termos elas parecem atender (o limite de 50 é da execução
-   inteira; a divisão entre os termos é desconhecida)?
-3. Motivos dos descartes (inclusive presenciais: o Apify não informa a modalidade em campo próprio) e como
-   ficaram os links de candidatura (candidatura externa pode vir com o link do próprio LinkedIn).
-4. O formato real das respostas do Apify bate com o esperado em `agente/fontes/apify.py`? (Os testes usam o
-   exemplo da documentação.)
-5. Custo cobrado: o usuário confere no painel do Apify.
+## Conferência do ciclo de 30/11 08:11 (primeiro com Gupy direta e Apify)
+- Rodou sem falhas: 32 novas analisadas, 7 "Envie você", 0 fila automática, 55 descartadas (30 no pré-filtro),
+  0 erros. As 62 linhas foram para o Notion (a 1ª tentativa errou o nome da coluna Link; o agente corrigiu).
+- Gupy na nuvem: funcionou; 12 vagas novas, todas descartadas (9 no pré-filtro, 3 por nota 53–64).
+- Apify: funcionou; exatamente 50 vagas (bateu no limite). As 7 "Envie você" vieram todas daqui. Muitas são de
+  áreas fora das frentes (controladoria, logística, marketing). Divisão entre os 8 termos segue desconhecida.
+- Formato do Apify bate com `agente/fontes/apify.py` nos campos principais. **Ponto em aberto:** 45 das 50 ficaram
+  com destino "desconhecido" (só 5 `linkedin_simplificada`); todas com link `linkedin.com/jobs/view/...`. Não se
+  sabe se o actor não trouxe `applyUrl` ou trouxe o link do próprio LinkedIn (falta ver os dados brutos).
+- Duplicatas com IDs diferentes do LinkedIn (EY Eng. de Dados Jr ×2, EY Data Visualization ×2, Bluelight Golang ×2):
+  a deduplicação não as junta.
+- Custo Apify cobrado: US$ 0,06 (estimativa era ~0,055; teto 0,10). ~US$ 1,80/mês com 1 execução por dia, dentro
+  dos US$ 5 grátis. Decisão: não mexer em `max_itens` nem na frequência até observar alguns dias.
+- O `costUSD` (~US$ 1,34) no log da rotina é estimativa a preço de API, não cobrança: a rotina gasta o limite do
+  Claude Pro.
 
 ## Pendências
 - 6 vagas da fila de 28/11 sem "Sua avaliação". Calibrar após ~5 dias. Até 29/11: 45 avaliações, 43 "Nota
