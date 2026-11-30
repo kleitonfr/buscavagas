@@ -192,3 +192,27 @@ def test_filtro_previo_titulo_com_varios_niveis_deixa_para_a_analise():
     for titulo in ["Desenvolvedor PHP Pleno/Sênior", "Analista de Dados Jr/Pl/Sr", "Lead Generation Analyst Júnior"]:
         assert filtro_previo(vaga(titulo=titulo), REGRAS) is None, titulo
     assert filtro_previo(vaga(titulo="Analista de Dados Sr"), REGRAS) == "nível senior no título"
+
+
+# Vagas afirmativas: só servem as que incluem pessoas LGBTQIA+.
+def test_filtro_previo_afirmativa_para_outro_grupo():
+    for titulo in ("Engenheiro (a) de Dados Júnior (Vaga Exclusiva PCD)",
+                   "Mulheres em Tech e Dados (Banco de Talentos)",
+                   "Analista de Dados - Vaga afirmativa para pessoas negras",
+                   "Desenvolvedora Jr | Exclusiva para Pessoas com Deficiência"):
+        assert filtro_previo(vaga(titulo=titulo), REGRAS) == "vaga afirmativa para outro grupo", titulo
+
+
+def test_filtro_previo_afirmativa_que_inclui_lgbtqia_passa():
+    for titulo in ("Analista de Dados (Vaga afirmativa para pessoas LGBTQIA+)",
+                   "Dev Jr - Mulheres e pessoas LGBTQIAPN+",
+                   "Analista de Negócios Pleno"):  # "negocios" não é "negros"
+        assert filtro_previo(vaga(titulo=titulo), REGRAS) is None, titulo
+
+
+def test_pontuar_descarta_afirmativa_de_outro_grupo_vista_na_analise():
+    a = completo()
+    a.afirmativa = "outro_grupo"
+    assert pontuar(vaga(), a, REGRAS) == Resultado(0, "descartar", "vaga afirmativa para outro grupo")
+    a.afirmativa = "inclui_perfil"
+    assert pontuar(vaga(), a, REGRAS).decisao == "fila_automatica"

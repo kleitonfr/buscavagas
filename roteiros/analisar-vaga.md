@@ -47,7 +47,12 @@ Leia antes:
    "crescimento". Lista vazia se não houver.
 7. **modalidade**: `remote`, `hybrid` ou `on-site`, **só se a vaga disser**; senão `null`.
 8. **cidade**: só se a vaga disser (cidade de trabalho); senão `null`.
-9. **salario_min / salario_max**: números em reais por mês, **só se a vaga informar**; senão `null`.
+9. **afirmativa**: `outro_grupo` se a vaga for afirmativa ou exclusiva **só** para grupos que não incluem
+   pessoas LGBTQIA+ (ex.: "exclusiva para PCD", "para mulheres", "para pessoas negras", "para pessoas trans");
+   `inclui_perfil` se for afirmativa e incluir pessoas LGBTQIA+ (sozinhas ou junto com outros grupos);
+   `nao` se não for afirmativa. Frases como "todas as pessoas são bem-vindas" ou "preferência por…" sem
+   exclusividade = `nao`. Na dúvida, `nao`. `outro_grupo` descarta a vaga.
+10. **salario_min / salario_max**: números em reais por mês, **só se a vaga informar**; senão `null`.
    "A combinar", "a definir" ou ausente = `null`. Não deduza.
 
 ## Formato
@@ -66,7 +71,8 @@ Exatamente as chaves de `tests/fixtures/analise_valida.json`:
   "modalidade": "remote",
   "cidade": null,
   "salario_min": null,
-  "salario_max": null
+  "salario_max": null,
+  "afirmativa": "nao"
 }
 ```
 

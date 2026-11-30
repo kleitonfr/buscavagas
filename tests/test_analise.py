@@ -75,3 +75,15 @@ def test_salario_invalido_vira_erro_de_analise():
         d["salario_max"] = valor
         with pytest.raises(ErroAnalise, match="salario"):
             validar_analise(d, PERFIL)
+
+
+def test_afirmativa_padrao_e_valores():
+    dados = _valida()
+    assert validar_analise(dados, PERFIL).afirmativa == "nao"
+    dados.pop("afirmativa")
+    assert validar_analise(dados, PERFIL).afirmativa == "nao"  # análises antigas continuam válidas
+    dados["afirmativa"] = "outro_grupo"
+    assert validar_analise(dados, PERFIL).afirmativa == "outro_grupo"
+    dados["afirmativa"] = "talvez"
+    with pytest.raises(ErroAnalise):
+        validar_analise(dados, PERFIL)

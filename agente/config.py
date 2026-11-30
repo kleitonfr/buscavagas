@@ -10,6 +10,8 @@ from pathlib import Path
 
 import yaml
 
+from agente.vaga import normalizar
+
 NIVEIS_HABILIDADE = ("basico", "intermediario", "avancado")
 
 
@@ -83,6 +85,9 @@ class Regras:
     apify_max_itens: int = 0
     apify_max_usd: float = 0.10
     apify_local: str = "Brazil"
+    # Vagas afirmativas: termos (já normalizados) do título que indicam grupo aceito ou outro grupo.
+    afirmativa_grupos_aceitos: list[str] = field(default_factory=list)
+    afirmativa_outros_grupos: list[str] = field(default_factory=list)
 
 
 def _ler_yaml(caminho: Path) -> dict:
@@ -150,6 +155,7 @@ def carregar_regras(caminho: Path) -> Regras:
         raise ErroConfig(f"pesos principais devem somar 100 (somam {principais})")
     notion = d.get("notion") or {}
     apify = d.get("apify") or {}
+    afirmativas = d.get("afirmativas") or {}
     salario = d.get("salario_minimo")
     excecao = d.get("salario_minimo_excecao")
     if salario is not None and excecao is not None and int(excecao) > int(salario):
@@ -176,6 +182,8 @@ def carregar_regras(caminho: Path) -> Regras:
         apify_max_itens=int(apify.get("max_itens", 0)),
         apify_max_usd=float(apify.get("max_usd", 0.10)),
         apify_local=str(apify.get("local") or "Brazil"),
+        afirmativa_grupos_aceitos=[normalizar(t) for t in (afirmativas.get("grupos_aceitos") or [])],
+        afirmativa_outros_grupos=[normalizar(t) for t in (afirmativas.get("outros_grupos") or [])],
     )
 
 

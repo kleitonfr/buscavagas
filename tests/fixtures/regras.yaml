@@ -16,3 +16,13 @@ pesos:
   bonus_carreira_max: 10
 notion:
   data_source_id: ""
+
+# Vagas afirmativas (decisão do usuário, 30/11/2026): só servem as que incluem pessoas LGBTQIA+.
+# Afirmativa só para outros grupos é descartada: no pré-filtro, quando o título cita um termo de
+# outros_grupos e nenhum de grupos_aceitos; na análise, quando só a descrição diz (campo "afirmativa").
+# Os termos são comparados como palavras inteiras, sem acento e sem pontuação ("LGBTQIA+" vira "lgbtqia").
+afirmativas:
+  grupos_aceitos: [lgbt, lgbtq, lgbti, lgbtqi, lgbtqia, lgbtqiap, lgbtqiapn, glbt]
+  outros_grupos: [pcd, pcds, pessoa com deficiencia, pessoas com deficiencia, mulher, mulheres,
+                  pessoa negra, pessoas negras, negro, negra, negros, negras, pessoa preta, pessoas pretas,
+                  indigena, indigenas, pessoa trans, pessoas trans, travesti, travestis]
