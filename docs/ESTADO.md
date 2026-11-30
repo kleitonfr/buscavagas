@@ -41,6 +41,18 @@
 - As 3 de 30/11 em "Envie você" (Porto Mulheres em Tech; EY Eng. de Dados Jr PCD ×2) continuam assim no Notion;
   o usuário avalia/marca à mão.
 
+## Ciclo de 30/11 13:12 e correções
+- Rodou sem falhas (só Gupy): 4 novas, 2 fila automática (Montreal 80; Cogna 72), 7 descartadas (5 pré-filtro).
+- A regra de afirmativas descartou por engano a GOL "Acessível também para pessoas com deficiência" (não exclusiva).
+  Corrigido: `afirmativas.nao_exclusiva` (também, acessível) impede o descarte pelo título.
+- A Cogna ("HÍBRIDA - VALINHOS/SP") entrou na fila porque a Gupy informou cidade "São Paulo". Corrigido: a cidade
+  escrita no título ("Cidade/UF" ou "... - Cidade - UF") vence a informada (`cidade_no_titulo` em `agente/nota.py`).
+  A linha da Cogna no Notion continua na fila (o usuário descarta à mão).
+- Cidades aceitas: + Campinas e Guarulhos (pedido do usuário).
+- **Problema aberto:** a Lefosse (`gupy:12786538`) foi analisada de novo e duplicada no Notion: o agente redigitou a
+  lista de vistas e omitiu o ID. Corrigir exige mudar como as vistas são montadas (hoje o agente lê o Notion e
+  copia). Tratar em conversa separada.
+
 ## Pendências
 - 6 vagas da fila de 28/11 sem "Sua avaliação". Calibrar após ~5 dias. Até 29/11: 45 avaliações, 43 "Nota
   certa" e 2 "Nota alta demais" (antigas, já motivaram ajuste). Nenhuma regra de nota mudou em 29/11.

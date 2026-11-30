@@ -26,3 +26,6 @@ afirmativas:
   outros_grupos: [pcd, pcds, pessoa com deficiencia, pessoas com deficiencia, mulher, mulheres,
                   pessoa negra, pessoas negras, negro, negra, negros, negras, pessoa preta, pessoas pretas,
                   indigena, indigenas, pessoa trans, pessoas trans, travesti, travestis]
+  # Título com estes termos só diz que a vaga também aceita o grupo ("Acessível também para PCD"): não
+  # é exclusiva, então o pré-filtro não descarta; a análise decide pela descrição.
+  nao_exclusiva: [tambem, acessivel]

@@ -216,3 +216,28 @@ def test_pontuar_descarta_afirmativa_de_outro_grupo_vista_na_analise():
     assert pontuar(vaga(), a, REGRAS) == Resultado(0, "descartar", "vaga afirmativa para outro grupo")
     a.afirmativa = "inclui_perfil"
     assert pontuar(vaga(), a, REGRAS).decisao == "fila_automatica"
+
+
+def test_filtro_previo_afirmativa_nao_exclusiva_passa():
+    titulo = "Analista de Manutenção II (Dados) - Acessível também para pessoas com deficiência) - CMM"
+    assert filtro_previo(vaga(titulo=titulo), REGRAS) is None
+
+
+from agente.nota import cidade_no_titulo  # noqa: E402
+
+
+def test_cidade_no_titulo():
+    assert cidade_no_titulo("ANALISTA DE DADOS PL, HÍBRIDA - VALINHOS/SP.") == "VALINHOS"
+    assert cidade_no_titulo("Analista - São Paulo - SP") == "São Paulo"
+    assert cidade_no_titulo("Dev Jr - São José dos Campos/SP") == "São José dos Campos"
+    for titulo in ("Analista de Dados Pleno", "Analista de BI - SP", "Analista BI/BA", "Analista de Sistemas/TI"):
+        assert cidade_no_titulo(titulo) is None, titulo
+
+
+def test_cidade_do_titulo_vence_a_informada():
+    v = vaga(titulo="ANALISTA DE DADOS PL, HÍBRIDA - VALINHOS/SP.", modalidade="hybrid", cidade="São Paulo")
+    assert filtro_previo(v, REGRAS) == "presencial/híbrido fora das cidades aceitas"
+    r = pontuar(v, completo(modalidade="hybrid"), REGRAS)
+    assert r == Resultado(0, "descartar", "presencial/híbrido fora das cidades aceitas")
+    ok = vaga(titulo="Analista de Dados Jr - São Paulo/SP", modalidade="hybrid", cidade="Valinhos")
+    assert filtro_previo(ok, REGRAS) is None
