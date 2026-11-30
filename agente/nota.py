@@ -55,10 +55,24 @@ def _filtro_local(modalidade, cidade, smax, regras: Regras) -> str | None:
     return None
 
 
+def _cita(titulo_norm: str, termos: list[str]) -> bool:
+    """O título (normalizado) contém algum dos termos (normalizados) como palavras inteiras."""
+    alvo = f" {titulo_norm} "
+    return any(t and f" {t} " in alvo for t in termos)
+
+
+def afirmativa_outro_grupo_no_titulo(titulo: str, regras: Regras) -> bool:
+    """Título indica vaga afirmativa só para grupos que não incluem o do usuário."""
+    t = normalizar(titulo)
+    return _cita(t, regras.afirmativa_outros_grupos) and not _cita(t, regras.afirmativa_grupos_aceitos)
+
+
 def filtro_previo(vaga: Vaga, regras: Regras) -> str | None:
     """Descartes que não precisam de análise (só dados da vaga). Roda antes do Claude analisar."""
     if normalizar(vaga.empresa) in EMPRESAS_NAO_IDENTIFICADAS:
         return "empresa não identificada"
+    if afirmativa_outro_grupo_no_titulo(vaga.titulo, regras):
+        return "vaga afirmativa para outro grupo"
     palavras = set(normalizar(vaga.titulo).split())
     # "Pleno/Sênior", "Jr/Pl/Sr": o título também cita um nível aceitável — a análise decide.
     if palavras & NIVEIS_ACEITAVEIS_NO_TITULO:
@@ -94,6 +108,8 @@ def pontuar(vaga: Vaga, analise: Analise, regras: Regras) -> Resultado:
     # 1. Filtros duros, nesta ordem.
     if normalizar(vaga.empresa) in EMPRESAS_NAO_IDENTIFICADAS:
         return _descartar("empresa não identificada")
+    if analise.afirmativa == "outro_grupo" or afirmativa_outro_grupo_no_titulo(vaga.titulo, regras):
+        return _descartar("vaga afirmativa para outro grupo")
     if analise.nivel in regras.niveis_rejeitados:
         return _descartar(f"nível {analise.nivel} rejeitado")
     if analise.frente == "fora":

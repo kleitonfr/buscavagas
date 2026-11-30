@@ -12,5 +12,6 @@
   "modalidade": "remote",
   "cidade": null,
   "salario_min": null,
-  "salario_max": null
+  "salario_max": null,
+  "afirmativa": "nao"
 }

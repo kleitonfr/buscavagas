@@ -34,6 +34,13 @@
 - O `costUSD` (~US$ 1,34) no log da rotina é estimativa a preço de API, não cobrança: a rotina gasta o limite do
   Claude Pro.
 
+## Mudança de 30/11 (depois da conferência)
+- Vagas afirmativas só para outros grupos são descartadas (só valem as que incluem pessoas LGBTQIA+): pré-filtro
+  pelo título (`afirmativas:` em `config/regras.yaml`) e campo `afirmativa` na análise para quando só a
+  descrição diz. Testado contra os 62 títulos de 30/11: pegou só as 5 afirmativas. Ainda não rodou na nuvem.
+- As 3 de 30/11 em "Envie você" (Porto Mulheres em Tech; EY Eng. de Dados Jr PCD ×2) continuam assim no Notion;
+  o usuário avalia/marca à mão.
+
 ## Pendências
 - 6 vagas da fila de 28/11 sem "Sua avaliação". Calibrar após ~5 dias. Até 29/11: 45 avaliações, 43 "Nota
   certa" e 2 "Nota alta demais" (antigas, já motivaram ajuste). Nenhuma regra de nota mudou em 29/11.

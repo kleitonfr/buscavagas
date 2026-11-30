@@ -11,6 +11,8 @@ FRENTES = ("dados", "dev", "outra_tech", "fora")
 NIVEIS = ("estagio", "trainee", "junior", "pleno", "senior", "especialista", "lideranca", "nao_informado")
 COBERTURAS = ("sim", "parcial", "nao")
 MODALIDADES = ("remote", "hybrid", "on-site")
+# Vaga afirmativa: "nao" (não é), "inclui_perfil" (inclui o grupo do usuário), "outro_grupo" (exclusiva de outro).
+AFIRMATIVAS = ("nao", "inclui_perfil", "outro_grupo")
 
 
 class ErroAnalise(ValueError):
@@ -36,6 +38,7 @@ class Analise:
     cidade: str | None
     salario_min: float | None
     salario_max: float | None
+    afirmativa: str = "nao"
 
 
 def _enum(valor, validos: tuple, campo: str):
@@ -93,6 +96,7 @@ def validar_analise(dados: dict, perfil: Perfil) -> Analise:
         cidade=dados.get("cidade") or None,
         salario_min=salario_min,
         salario_max=salario_max,
+        afirmativa=_enum(dados.get("afirmativa", "nao"), AFIRMATIVAS, "afirmativa"),
     )
 
 
