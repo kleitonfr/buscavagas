@@ -88,6 +88,7 @@ class Regras:
     # Vagas afirmativas: termos (já normalizados) do título que indicam grupo aceito ou outro grupo.
     afirmativa_grupos_aceitos: list[str] = field(default_factory=list)
     afirmativa_outros_grupos: list[str] = field(default_factory=list)
+    afirmativa_nao_exclusiva: list[str] = field(default_factory=list)
 
 
 def _ler_yaml(caminho: Path) -> dict:
@@ -184,6 +185,7 @@ def carregar_regras(caminho: Path) -> Regras:
         apify_local=str(apify.get("local") or "Brazil"),
         afirmativa_grupos_aceitos=[normalizar(t) for t in (afirmativas.get("grupos_aceitos") or [])],
         afirmativa_outros_grupos=[normalizar(t) for t in (afirmativas.get("outros_grupos") or [])],
+        afirmativa_nao_exclusiva=[normalizar(t) for t in (afirmativas.get("nao_exclusiva") or [])],
     )
 
 

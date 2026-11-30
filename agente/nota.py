@@ -1,6 +1,7 @@
 """Nota 0–100 e decisão para uma vaga já analisada (filtros duros, depois pesos)."""
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 
 from agente.analise import Analise
@@ -64,7 +65,37 @@ def _cita(titulo_norm: str, termos: list[str]) -> bool:
 def afirmativa_outro_grupo_no_titulo(titulo: str, regras: Regras) -> bool:
     """Título indica vaga afirmativa só para grupos que não incluem o do usuário."""
     t = normalizar(titulo)
-    return _cita(t, regras.afirmativa_outros_grupos) and not _cita(t, regras.afirmativa_grupos_aceitos)
+    return (_cita(t, regras.afirmativa_outros_grupos) and not _cita(t, regras.afirmativa_grupos_aceitos)
+            and not _cita(t, regras.afirmativa_nao_exclusiva))
+
+
+UFS = set("AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO".split())
+# "Valinhos/SP": letras e espaços logo antes de "/UF" (para em "-", "|", "," etc.).
+_CIDADE_BARRA_UF = re.compile(r"([A-Za-zÀ-ÿ][A-Za-zÀ-ÿ' ]*?)\s*/\s*([A-Za-z]{2})\b")
+
+
+# Palavras de cargo: "Analista BI/BA" não é a cidade "Analista BI" na Bahia.
+_NAO_E_CIDADE = {"analista", "desenvolvedor", "desenvolvedora", "engenheiro", "engenheira", "dev", "dados",
+                 "bi", "cientista", "estagio", "estagiario", "pessoa", "vaga", "junior", "pleno", "senior",
+                 "hibrida", "hibrido", "remoto", "presencial"}
+
+
+def _parece_cidade(texto: str) -> bool:
+    palavras = normalizar(texto).split()
+    return bool(palavras) and not (set(palavras) & _NAO_E_CIDADE)
+
+
+def cidade_no_titulo(titulo: str) -> str | None:
+    """Cidade citada no título como "Cidade/UF" ou "... - Cidade - UF" (a Gupy às vezes informa outra)."""
+    for trecho in re.split(r"[|,()–—]", titulo or ""):
+        for m in _CIDADE_BARRA_UF.finditer(trecho):
+            if m.group(2).upper() in UFS and _parece_cidade(m.group(1)):
+                return m.group(1).strip()
+        # "Analista - São Paulo - SP" sim; "Analista de BI - SP" não (sem trecho só para a cidade).
+        partes = [x.strip(" .") for x in trecho.split(" - ")]
+        if len(partes) >= 3 and partes[-1].upper() in UFS and _parece_cidade(partes[-2]):
+            return partes[-2]
+    return None
 
 
 def filtro_previo(vaga: Vaga, regras: Regras) -> str | None:
@@ -76,11 +107,11 @@ def filtro_previo(vaga: Vaga, regras: Regras) -> str | None:
     palavras = set(normalizar(vaga.titulo).split())
     # "Pleno/Sênior", "Jr/Pl/Sr": o título também cita um nível aceitável — a análise decide.
     if palavras & NIVEIS_ACEITAVEIS_NO_TITULO:
-        return _filtro_local(vaga.modalidade, vaga.cidade, vaga.salario_max, regras)
+        return _filtro_local(vaga.modalidade, cidade_no_titulo(vaga.titulo) or vaga.cidade, vaga.salario_max, regras)
     for nivel in regras.niveis_rejeitados:
         if palavras & NIVEL_NO_TITULO.get(nivel, {nivel}):
             return f"nível {nivel} no título"
-    return _filtro_local(vaga.modalidade, vaga.cidade, vaga.salario_max, regras)
+    return _filtro_local(vaga.modalidade, cidade_no_titulo(vaga.titulo) or vaga.cidade, vaga.salario_max, regras)
 
 
 def _cobertura(reqs, obrigatorio: bool) -> tuple[float, int, int, int]:
@@ -101,7 +132,8 @@ def _texto_cobertura(sim: int, parcial: int, total: int, rotulo: str) -> str:
 def pontuar(vaga: Vaga, analise: Analise, regras: Regras) -> Resultado:
     # Valores da vaga têm prioridade; a análise preenche o que a vaga não traz.
     modalidade = vaga.modalidade or analise.modalidade
-    cidade = vaga.cidade or analise.cidade
+    # A cidade escrita no título vence: a Gupy às vezes informa outra (ex.: "Híbrida - Valinhos/SP" com "São Paulo").
+    cidade = cidade_no_titulo(vaga.titulo) or vaga.cidade or analise.cidade
     smin = vaga.salario_min if vaga.salario_min is not None else analise.salario_min
     smax = vaga.salario_max if vaga.salario_max is not None else analise.salario_max
 
