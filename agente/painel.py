@@ -1,7 +1,6 @@
 """Linha do banco "Vagas" no Notion, a partir de vaga + análise + nota.
 
-As chaves seguem o formato do conector notion-create-pages: datas viram
-"date:<prop>:start" e "date:<prop>:is_datetime" (confirmado no schema da ferramenta).
+Formato plano (datas como "date:<prop>:start"); agente/notion.py converte para a API ao gravar.
 """
 from __future__ import annotations
 

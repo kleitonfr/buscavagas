@@ -1,4 +1,4 @@
-# Estado do projeto (atualizado em 30/11/2026, de manhã)
+# Estado do projeto (atualizado em 01/12/2026, de manhã)
 
 ## Onde estão as coisas
 - Spec: `docs/superpowers/specs/2026-11-20-agente-candidatura-design.md`. Plano da Fase 1:
@@ -52,6 +52,16 @@
 - **Problema aberto:** a Lefosse (`gupy:12786538`) foi analisada de novo e duplicada no Notion: o agente redigitou a
   lista de vistas e omitiu o ID. Corrigir exige mudar como as vistas são montadas (hoje o agente lê o Notion e
   copia). Tratar em conversa separada.
+
+## 01/12
+- Ciclo das 08:11: 30 analisadas, 4 "Envie você", 1 fila automática, 51 descartadas (26 pré-filtro), 0 erros.
+  Nenhuma repetida de 30/11. A análise descartou "Associate Software Engineer, PWD" (Pismo) como afirmativa.
+- Termos de afirmativas: + pwd, people with disabilities, women (pré-filtro).
+- **Notion pela API (`agente/notion.py`)**: `preparar` lê as vistas (Chave e ID fonte, Encontrada nos últimos
+  `max_dias_publicacao` dias) e o novo `gravar` cria as linhas (pula as já gravadas em `trabalho/gravadas.json`).
+  O agente não copia mais nada do/para o Notion (roteiro `ciclo.md` passos 2, 4 e 7). Token em `NOTION_TOKEN`
+  no ambiente `buscavagas`; `api.notion.com` liberado. Leitura real testada (216 linhas, 315 valores, 1,3 s).
+  Gravação real testada com uma linha "TESTE – apagar" (criada, conferida e enviada à lixeira).
 
 ## Pendências
 - 6 vagas da fila de 28/11 sem "Sua avaliação". Calibrar após ~5 dias. Até 29/11: 45 avaliações, 43 "Nota
