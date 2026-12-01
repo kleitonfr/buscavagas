@@ -1,4 +1,4 @@
-# Estado do projeto (atualizado em 01/12/2026, de manhã)
+# Estado do projeto (atualizado em 01/12/2026, à tarde)
 
 ## Onde estão as coisas
 - Spec: `docs/superpowers/specs/2026-11-20-agente-candidatura-design.md`. Plano da Fase 1:
@@ -62,6 +62,12 @@
   O agente não copia mais nada do/para o Notion (roteiro `ciclo.md` passos 2, 4 e 7). Token em `NOTION_TOKEN`
   no ambiente `buscavagas`; `api.notion.com` liberado. Leitura real testada (216 linhas, 315 valores, 1,3 s).
   Gravação real testada com uma linha "TESTE – apagar" (criada, conferida e enviada à lixeira).
+
+- Ciclo das 13:13 (primeiro com Notion pela API): `preparar` leu 216 linhas, 1 nova analisada (BIP, descartada),
+  3 pré-descartadas; `gravar` criou as 4 linhas sem erro; o agente não usou o conector. Conferido no Notion:
+  60 linhas em 01/12, 220 no total, linha de teste fora.
+- Conector do Notion na rotina: o usuário autorizou retirar só da rotina (não afeta a conta). A ferramenta
+  `update_trigger` não altera conectores; a retirada é feita na tela da rotina no claude.ai.
 
 ## Pendências
 - 6 vagas da fila de 28/11 sem "Sua avaliação". Calibrar após ~5 dias. Até 29/11: 45 avaliações, 43 "Nota
