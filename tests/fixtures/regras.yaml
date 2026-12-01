@@ -24,6 +24,7 @@ notion:
 afirmativas:
   grupos_aceitos: [lgbt, lgbtq, lgbti, lgbtqi, lgbtqia, lgbtqiap, lgbtqiapn, glbt]
   outros_grupos: [pcd, pcds, pessoa com deficiencia, pessoas com deficiencia, mulher, mulheres,
+                  pwd, pwds, people with disabilities, person with disability, women, woman,
                   pessoa negra, pessoas negras, negro, negra, negros, negras, pessoa preta, pessoas pretas,
                   indigena, indigenas, pessoa trans, pessoas trans, travesti, travestis]
   # Título com estes termos só diz que a vaga também aceita o grupo ("Acessível também para PCD"): não

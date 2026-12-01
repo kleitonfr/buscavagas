@@ -199,7 +199,8 @@ def test_filtro_previo_afirmativa_para_outro_grupo():
     for titulo in ("Engenheiro (a) de Dados Júnior (Vaga Exclusiva PCD)",
                    "Mulheres em Tech e Dados (Banco de Talentos)",
                    "Analista de Dados - Vaga afirmativa para pessoas negras",
-                   "Desenvolvedora Jr | Exclusiva para Pessoas com Deficiência"):
+                   "Desenvolvedora Jr | Exclusiva para Pessoas com Deficiência",
+                   "Associate Software Engineer, PWD"):
         assert filtro_previo(vaga(titulo=titulo), REGRAS) == "vaga afirmativa para outro grupo", titulo
 
 

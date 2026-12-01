@@ -121,5 +121,7 @@ def test_cli_preparar_usa_a_fonte_escolhida(monkeypatch, tmp_path):
     recebido = {}
     monkeypatch.setattr(apify, "escolher", lambda regras, agora, ambiente: marcador)
     monkeypatch.setattr(ciclo, "preparar", lambda *a, **k: recebido.update(k) or {})
+    monkeypatch.setattr(ciclo, "Cliente", lambda *a, **k: None)  # sem chamar o Notion de verdade
+    monkeypatch.setattr(ciclo, "ler_vistas", lambda *a, **k: 0)
     assert ciclo.main(["preparar", "--trabalho", str(tmp_path), "--config", str(FIX)]) == 0
     assert recebido == {"buscar_linkedin": marcador}

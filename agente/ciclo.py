@@ -1,7 +1,8 @@
-"""CLI do ciclo: python -m agente.ciclo preparar|pontuar|resumo [--trabalho trabalho] [--config config] [--enviar]
+"""CLI do ciclo: python -m agente.ciclo preparar|pontuar|gravar|resumo [--trabalho trabalho] [--config config] [--enviar]
 
-Os dois passos determinísticos do ciclo (preparar já busca na Gupy e no LinkedIn). O Claude faz a leitura
-das vistas (Notion), a análise de cada vaga e a escrita das linhas no Notion (ver roteiros/ciclo.md).
+Passos determinísticos do ciclo: preparar lê as vistas no Notion e busca na Gupy e no LinkedIn; pontuar
+calcula as notas; gravar cria as linhas no Notion; resumo avisa pelo Telegram. O Claude só analisa cada
+vaga (ver roteiros/ciclo.md).
 """
 from __future__ import annotations
 
@@ -17,6 +18,7 @@ from agente.analise import ErroAnalise, carregar_analise
 from agente.config import Perfil, Regras, carregar_perfil, carregar_regras
 from agente.fontes import apify, gupy, linkedin
 from agente.nota import Resultado, filtro_previo, pontuar
+from agente.notion import Cliente, ErroNotion
 from agente.painel import para_propriedades
 from agente.telegram import enviar_do_ambiente, montar_resumo
 from agente.vaga import Vaga, deduplicar, nome_arquivo
@@ -117,12 +119,36 @@ def pontuar_todas(trabalho: Path, perfil: Perfil, regras: Regras, hoje: date) ->
     return contagens
 
 
+def ler_vistas(trabalho: Path, regras: Regras, hoje: date, cliente: Cliente) -> int:
+    """Grava trabalho/vistas.json com Chave e ID fonte das linhas recentes do Notion. Devolve as linhas lidas."""
+    desde = hoje - timedelta(days=regras.max_dias_publicacao)
+    valores, linhas = cliente.ler_vistas(regras.notion_data_source_id, desde)
+    _escrever_json(Path(trabalho) / "vistas.json", valores)
+    return linhas
+
+
+def gravar(trabalho: Path, regras: Regras, cliente: Cliente) -> dict:
+    """Cria no Notion as linhas de resultados.json. Rodar de novo não duplica: pula as já gravadas."""
+    trabalho = Path(trabalho)
+    resultados = _ler_json(trabalho / "resultados.json", [])
+    caminho = trabalho / "gravadas.json"
+    ja = set(_ler_json(caminho, []))
+    antes = len(ja)
+
+    def registrar(_chave: str) -> None:
+        _escrever_json(caminho, sorted(ja))
+
+    criadas, erros = cliente.criar_linhas(regras.notion_data_source_id, resultados, ja, registrar)
+    return {"resultados": len(resultados), "criadas": criadas, "ja_gravadas": antes,
+            "faltam": len(resultados) - len(ja), "erros": erros}
+
+
 def main(argv: list[str] | None = None) -> int:
     # Console do Windows pode ser cp1252: emoji no resumo quebraria a impressão.
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     p = argparse.ArgumentParser(prog="python -m agente.ciclo")
-    p.add_argument("comando", choices=["preparar", "pontuar", "resumo"])
+    p.add_argument("comando", choices=["preparar", "pontuar", "gravar", "resumo"])
     p.add_argument("--trabalho", default="trabalho")
     p.add_argument("--config", default="config")
     p.add_argument("--enviar", action="store_true", help="(resumo) envia pelo Telegram")
@@ -134,9 +160,24 @@ def main(argv: list[str] | None = None) -> int:
     config = Path(args.config)
     if args.comando == "preparar":
         regras = carregar_regras(config / "regras.yaml")
+        try:
+            linhas = ler_vistas(trabalho, regras, hoje, Cliente(os.environ.get("NOTION_TOKEN", "")))
+        except ErroNotion as e:
+            print(f"ERRO notion (vistas): {e}")
+            return 2
         do_linkedin = apify.escolher(regras, agora, os.environ)
         resumo = preparar(trabalho, regras, hoje, buscar_linkedin=do_linkedin)
-        print(json.dumps(resumo, ensure_ascii=False))
+        print(json.dumps({"linhas_notion": linhas, **resumo}, ensure_ascii=False))
+    elif args.comando == "gravar":
+        regras = carregar_regras(config / "regras.yaml")
+        try:
+            r = gravar(trabalho, regras, Cliente(os.environ.get("NOTION_TOKEN", "")))
+        except ErroNotion as e:
+            print(f"ERRO notion (gravar): {e}")
+            return 2
+        print(json.dumps(r, ensure_ascii=False))
+        if r["erros"]:
+            return 2
     elif args.comando == "pontuar":
         regras = carregar_regras(config / "regras.yaml")
         perfil = carregar_perfil(config / "perfil.yaml")
