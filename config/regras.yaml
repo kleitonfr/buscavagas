@@ -18,9 +18,11 @@ max_analises_por_ciclo: 40
 nota_maxima_central_parcial: 80
 envios_por_ciclo: 5
 
-# Localização: remota em qualquer lugar; semipresencial só nas cidades abaixo; presencial descartada.
+# Localização: remota em qualquer lugar; semipresencial só nas cidades abaixo; presencial só nas cidades de
+# cidades_presencial (decisão do usuário, 02/12/2026: por ora só São José dos Campos).
 modalidades: [remote, hybrid]
 cidades: [Caraguatatuba, São Paulo, Taubaté, São José dos Campos, Campinas, Guarulhos]
+cidades_presencial: [São José dos Campos]
 linkedin_local: Brasil
 
 # Níveis da vaga. Estágio e trainee não rejeitados (encaixe 0,5). Estágio só passa se a vaga permitir

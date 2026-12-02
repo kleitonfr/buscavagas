@@ -76,10 +76,15 @@
 - "Data Strategy Coordinator" (Blip) passou: pré-filtro de liderança só tinha termos em português. Incluídos
   coordinator, director, diretor, diretora.
 
+- Revisão das avaliações (02/12): 270 avaliadas, 258 "Nota certa", 6 "alta demais", 6 "baixa demais".
+  5 das "baixa demais" eram presenciais descartadas em SP/Guarulhos. Decisão do usuário: presencial só em São José
+  dos Campos por ora (`cidades_presencial`). Mantidos: teto de requisito central parcial em 80 (GPA e Prophix
+  marcadas "alta demais") e descarte de "Specialist" no título (Huzzle).
+- Próxima etapa proposta: 3 (material por vaga para "Envie você"). Falta do usuário: revisar `curriculos/*.md`,
+  enviar 2–3 amostras de texto e escolher onde guardar o material (sugestão: página da vaga no Notion).
+
 ## Pendências
-- 6 vagas da fila de 28/11 sem "Sua avaliação". Calibrar após ~5 dias. Até 29/11: 45 avaliações, 43 "Nota
-  certa" e 2 "Nota alta demais" (antigas, já motivaram ajuste). Nenhuma regra de nota mudou em 29/11.
-- Risco conhecido: o agente ainda copia as linhas para o Notion (ideia: gravar pela API do Notion no código).
+- Calibragem da nota: revista em 02/12 (ver acima).
 - Envio de candidaturas (Fase 3) não existe. Decisão: envio com 1 clique (`docs/spike-resultados.md`); falta
   escolher e testar o que preenche o Chrome.
 - 10 pontos menores adiados da revisão final. Fixture de candidatura externa do LinkedIn é sintético.
