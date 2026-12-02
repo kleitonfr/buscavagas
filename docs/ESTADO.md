@@ -1,4 +1,4 @@
-# Estado do projeto (atualizado em 01/12/2026, à tarde)
+# Estado do projeto (atualizado em 02/12/2026, de manhã)
 
 ## Onde estão as coisas
 - Spec: `docs/superpowers/specs/2026-11-20-agente-candidatura-design.md`. Plano da Fase 1:
@@ -66,8 +66,15 @@
 - Ciclo das 13:13 (primeiro com Notion pela API): `preparar` leu 216 linhas, 1 nova analisada (BIP, descartada),
   3 pré-descartadas; `gravar` criou as 4 linhas sem erro; o agente não usou o conector. Conferido no Notion:
   60 linhas em 01/12, 220 no total, linha de teste fora.
-- Conector do Notion na rotina: o usuário autorizou retirar só da rotina (não afeta a conta). A ferramenta
-  `update_trigger` não altera conectores; a retirada é feita na tela da rotina no claude.ai.
+- Conector do Notion retirado da rotina pelo usuário (01/12 à noite) e prompt atualizado ("Não use o Notion").
+  A rotina foi criada pela API: o agente não consegue editá-la (`update_trigger` recusa); só o usuário, na tela.
+
+## 02/12
+- Ciclo das 08:11: `preparar` leu 220 linhas; 31 analisadas, 19 pré-descartadas, `gravar` criou 50 sem erro, sem
+  repetidas. Todas do LinkedIn (Gupy sem novidades). 12 "Envie você" (maior até agora), 0 fila automática.
+  EY "Exclusiva PCD" (outro ID) caiu no pré-filtro de afirmativas.
+- "Data Strategy Coordinator" (Blip) passou: pré-filtro de liderança só tinha termos em português. Incluídos
+  coordinator, director, diretor, diretora.
 
 ## Pendências
 - 6 vagas da fila de 28/11 sem "Sua avaliação". Calibrar após ~5 dias. Até 29/11: 45 avaliações, 43 "Nota
