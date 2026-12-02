@@ -1,4 +1,4 @@
-# Estado do projeto (atualizado em 02/12/2026, de manhã)
+# Estado do projeto (atualizado em 02/12/2026, à tarde)
 
 ## Onde estão as coisas
 - Spec: `docs/superpowers/specs/2026-11-20-agente-candidatura-design.md`. Plano da Fase 1:
@@ -97,6 +97,15 @@
   material` valida (recusa requisito não coberto, projeto inventado, tamanho) e monta o currículo a partir do base;
   `gravar` põe apresentação + currículo como conteúdo da página da vaga. Ainda sem PDF (ideia: gerar e anexar
   depois). Ainda não rodou na rotina.
+
+- Ciclo das 13:12 (02/12): 2 analisadas, 2 pré-descartadas, 0 "Envie você" (sem material a gerar), `gravar` 4/4.
+- **Decisões de 02/12 sobre fontes e envio:**
+  - Apify só para o LinkedIn. Indeed, Catho e Vagas.com entram pelos alertas no Gmail (etapa 5, custo zero),
+    depois que o usuário criar/atualizar as contas e os alertas nessas plataformas.
+  - Candidatura: nunca 100% sozinha (rotina na nuvem não tem os logins; nenhuma plataforma tem API de envio).
+    Etapa 4 = envio com 1 clique no Chrome do PC, começando pela Gupy; LinkedIn não será automatizado (termos de
+    uso), o usuário envia com o material da página da vaga.
+  - **A etapa 4 espera o usuário criar e atualizar as contas nas outras plataformas.**
 
 ## Pendências
 - Calibragem da nota: revista em 02/12 (ver acima).
