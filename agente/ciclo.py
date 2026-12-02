@@ -151,6 +151,7 @@ def preparar_material(trabalho: Path, perfil: Perfil, curriculos: Path) -> dict:
         stem = Path(c["arquivo"]).stem
         (trabalho / "material" / f"{stem}.md").write_text(cv, encoding="utf-8")
         por_chave[c["chave"]]["filhos"] = blocos_do_material(m, cv)
+        por_chave[c["chave"]]["propriedades"]["Apresentação"] = m.apresentacao
         try:
             pdf = gerar_pdf(cv, trabalho / "material" / f"{stem}.pdf", m.objetivo or None)
             por_chave[c["chave"]]["pdf"] = str(pdf)
@@ -181,8 +182,8 @@ def gravar(trabalho: Path, regras: Regras, cliente: Cliente) -> dict:
     def registrar(_chave: str) -> None:
         _escrever_json(caminho, sorted(ja))
 
-    # Currículo em PDF: sobe o arquivo e põe o bloco no topo do conteúdo da página. Falha no upload não
-    # impede a linha (a página ainda leva o texto do currículo); vira aviso.
+    # Currículo em PDF: sobe o arquivo e preenche a coluna "Currículo". Falha no upload não impede a linha
+    # (a página ainda leva o texto do currículo); vira aviso.
     avisos = []
     for item in resultados:
         if item.get("pdf") and item["chave"] not in ja:
@@ -191,9 +192,7 @@ def gravar(trabalho: Path, regras: Regras, cliente: Cliente) -> dict:
             except (ErroNotion, OSError) as e:
                 avisos.append(f"{item['chave']}: PDF não anexado ({e})")
                 continue
-            bloco = {"object": "block", "type": "file",
-                     "file": {"type": "file_upload", "file_upload": {"id": fid}, "name": Path(item["pdf"]).name}}
-            item["filhos"] = [bloco] + list(item.get("filhos") or [])[:99]
+            item["propriedades"]["Currículo"] = {"id": fid, "name": Path(item["pdf"]).name}
     criadas, erros = cliente.criar_linhas(regras.notion_data_source_id, resultados, ja, registrar)
     return {"resultados": len(resultados), "criadas": criadas, "ja_gravadas": antes,
             "faltam": len(resultados) - len(ja), "erros": erros, "avisos": avisos}

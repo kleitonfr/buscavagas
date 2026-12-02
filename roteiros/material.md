@@ -28,8 +28,8 @@ Para cada item de `trabalho/material_pendente.json`, escreva **um** arquivo `tra
 - **apresentacao** (até 1500 caracteres, 2 a 3 parágrafos curtos): texto para colar no campo de mensagem ou
   enviar ao recrutador. Cite 1 ou 2 pontos concretos da vaga e ligue cada um a um fato real do perfil.
 
-O código monta o currículo a partir do base e gera o PDF no formato do modelo do usuário (anexado na página
-da vaga no Notion): experiência, formação e certificações não mudam e as datas ficam
+O código monta o currículo a partir do base e gera o PDF no formato do modelo do usuário (colunas "Currículo"
+e "Apresentação" da linha da vaga no Notion): experiência, formação e certificações não mudam e as datas ficam
 sempre da mais recente para a mais antiga. Não reescreva essas seções.
 
 ## Regras de verdade
