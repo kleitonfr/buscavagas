@@ -110,10 +110,11 @@
 - **PDF do currículo (02/12)**: formato do modelo do usuário (docx de 24/11, sem logo da EBAC): Arial 10,
   cabeçalho em 2 colunas com LinkedIn | GitHub | Portfólio clicáveis, "Objetivo profissional" com o cargo, títulos
   em faixa cinza, margens 18–20 mm. `agente/pdf.py` + `scripts/pdf.js` (Chromium do Playwright). `material` gera
-  o PDF; `gravar` sobe pela File Upload API do Notion e põe o arquivo no topo da página (falha vira aviso).
+  o PDF; `gravar` sobe pela File Upload API do Notion e preenche as colunas **Currículo** (arquivo) e
+  **Apresentação** (texto) da linha; o currículo em texto vai no conteúdo da página (falha no upload vira aviso).
+  Visão "Envie você" no banco (filtro Status, nota decrescente, com Currículo e Apresentação).
   Upload real testado (página de teste na lixeira). Material sob demanda da WPP Media (Pessoa Programadora Pleno)
-  gravado como subpágina de "Busca de Vagas" (pedido do usuário), via conector: a integração da API só acessa o
-  banco "Vagas", não a página "Busca de Vagas".
+  gravado nas colunas da linha dela (a subpágina provisória em "Busca de Vagas" foi para a lixeira).
 
 ## Pendências
 - Calibragem da nota: revista em 02/12 (ver acima).

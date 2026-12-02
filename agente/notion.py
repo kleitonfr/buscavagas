@@ -20,7 +20,8 @@ TENTATIVAS = 4
 PAUSA_ENTRE_CRIACOES = 0.35  # limite da API: ~3 pedidos por segundo
 
 TITULO = {"Vaga"}
-TEXTO = {"Empresa", "ID fonte", "Chave", "Motivo"}
+TEXTO = {"Empresa", "ID fonte", "Chave", "Motivo", "Apresentação"}
+ARQUIVO = {"Currículo"}  # valor: {"id": <file upload>, "name": <nome do arquivo>}
 SELECAO = {"Fonte", "Destino", "Status", "Frente", "Nível"}
 URL = {"Link", "Link da fonte"}
 NUMERO = {"Nota"}
@@ -55,6 +56,9 @@ def para_api(props: dict) -> dict:
             saida[chave] = {"url": valor}
         elif chave in NUMERO:
             saida[chave] = {"number": valor}
+        elif chave in ARQUIVO:
+            saida[chave] = {"files": [{"type": "file_upload", "file_upload": {"id": valor["id"]},
+                                       "name": valor["name"]}]}
         else:
             raise ErroNotion(f"propriedade sem tipo conhecido: {chave}")
     return saida

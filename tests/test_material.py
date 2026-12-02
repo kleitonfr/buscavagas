@@ -119,6 +119,8 @@ def test_ciclo_seleciona_valida_e_anexa_material(tmp_path):
     resultados = {x["chave"]: x for x in json.loads((tmp_path / "resultados.json").read_text())}
     assert resultados[ok["chave"]]["filhos"][0]["type"] == "heading_2"
     assert "filhos" not in resultados[ruim["chave"]]
+    assert resultados[ok["chave"]]["propriedades"]["Apresentação"].startswith("Olá, equipe.")
+    assert "Apresentação" not in resultados[ruim["chave"]]["propriedades"]
     assert (tmp_path / "material" / f"{Path(ok['arquivo']).stem}.md").exists()
     assert resultados[ok["chave"]]["pdf"].endswith(".pdf") and Path(resultados[ok["chave"]]["pdf"]).exists()
 

@@ -152,7 +152,7 @@ def test_gravar_envia_material_como_conteudo_da_pagina(tmp_path):
     assert f.corpo(0)["children"] == filhos and "children" not in f.corpo(1)
 
 
-def test_gravar_sobe_pdf_e_poe_bloco_no_topo(tmp_path):
+def test_gravar_sobe_pdf_e_preenche_coluna_curriculo(tmp_path):
     pdf = tmp_path / "cv.pdf"
     pdf.write_bytes(b"%PDF-1.4 teste")
     itens = [{"chave": "gupy:1", "propriedades": PROPS, "pdf": str(pdf),
@@ -165,9 +165,10 @@ def test_gravar_sobe_pdf_e_poe_bloco_no_topo(tmp_path):
     envio = f.pedidos[1]
     assert envio.full_url.endswith("/file_uploads/up1/send") and b"%PDF-1.4 teste" in envio.data
     assert "multipart/form-data" in envio.get_header("Content-type")
-    filhos = f.corpo(2)["children"]
-    assert filhos[0]["file"] == {"type": "file_upload", "file_upload": {"id": "up1"}, "name": "cv.pdf"}
-    assert filhos[1]["type"] == "divider"
+    pagina = f.corpo(2)
+    assert pagina["properties"]["Currículo"] == {
+        "files": [{"type": "file_upload", "file_upload": {"id": "up1"}, "name": "cv.pdf"}]}
+    assert [b["type"] for b in pagina["children"]] == ["divider"]
 
 
 def test_gravar_sem_pdf_quando_upload_falha(tmp_path):
@@ -177,4 +178,4 @@ def test_gravar_sem_pdf_quando_upload_falha(tmp_path):
     f = Falso(erro_http(400, {"message": "ruim"}), {"id": "p1"})
     r = gravar(tmp_path, REGRAS, cliente(f))
     assert r["criadas"] == 1 and "PDF não anexado" in r["avisos"][0]
-    assert "children" not in f.corpo(1)
+    assert "children" not in f.corpo(1) and "Currículo" not in f.corpo(1)["properties"]
