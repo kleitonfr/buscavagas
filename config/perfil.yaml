@@ -1,6 +1,7 @@
 # Perfil real: única fonte de verdade para a nota e para os currículos.
 # Sem nível por habilidade (decisão do usuário): a cobertura de um requisito depende só do que a habilidade é
-# e da evidência. Fontes: dossiê profissional e currículos do usuário (nov/2026).
+# e da evidência. Fontes: dossiê profissional e currículos do usuário (nov/2026); LinkedIn, Roteiro de Entrevista
+# (Notion) e repositórios do GitHub (dez/2026). Listas com data ficam da mais recente para a mais antiga.
 nome: Kleiton Ferreira
 cidade: Caraguatatuba
 resumo: >
@@ -85,7 +86,7 @@ habilidades:
   - id: excel
     nome: Excel avançado
     sinonimos: [Tabelas Dinâmicas, macros, PROCV, planilhas, filtros avançados, dashboard em Excel]
-    evidencia: "Agente Administrativo (07/2022 – 02/2024): automação de relatório mensal com macros e dashboard; Excel Avançado (Bradesco, 30h)"
+    evidencia: "Agente Administrativo (07/2022 – 02/2024): automação de relatório mensal com macros e dashboard; Excel Avançado (Fundação Bradesco, 30h, 02/2023)"
   - id: analise_dados
     nome: Análise de dados
     sinonimos: [análise exploratória, EDA, KPIs, indicadores, dashboards, visualização, tratamento de dados, qualidade de dados]
@@ -97,7 +98,7 @@ habilidades:
   - id: spark
     nome: Apache Spark
     sinonimos: [PySpark, RDD]
-    evidencia: "Estudo: repositório apache-spark-rdd e curso EBAC"
+    evidencia: "Estudo: repositório apache-spark-rdd (5 notebooks PySpark: RDDs, leitura/escrita, limpeza, integração com joins, feature engineering, análise de dados do YouTube) e curso EBAC"
 
   # --- Automação e IA ---
   - id: n8n
@@ -204,16 +205,27 @@ experiencias:
     onde: Rensz Calçados
     periodo: 10/2021 – 06/2022
     descricao: "Conferência de mercadorias, DANFE em ERP; modelo de organização de estoque adotado por outras lojas."
+  - titulo: Bolsista de Iniciação Científica
+    onde: CNPq (IFSP)
+    periodo: 07/2019 – 06/2020
+    descricao: "Pesquisa acadêmica durante Processos Gerenciais; artigos aprovados e apresentados em congressos científicos (ex.: SemeAd, FEA-USP, 11/2021)."
   - titulo: Estagiário em Administração
     onde: Prefeitura de Caraguatatuba
     periodo: 05/2019 – 05/2021
     descricao: "Análise de documentos, registro em Excel e alimentação de banco de dados."
 
 projetos:
+  - titulo: Barbearia App (agendamento multi-tenant)
+    onde: Projeto pessoal (em andamento)
+    periodo: 2026 – atual
+    descricao: "Laravel multi-tenant com UUID e soft delete, Actions, regra de celular brasileiro, horário de funcionamento e bloqueios de agenda, testes em Pest."
+  - titulo: Estratégia Digital
+    onde: Secretaria de Tecnologia, Prefeitura de Caraguatatuba (produção)
+    descricao: "Portal oficial da Secretaria de Tecnologia que apresenta a transformação digital do município."
   - titulo: Portal LGPD360
     onde: Prefeitura de Caraguatatuba (produção)
     periodo: 2025 – atual
-    descricao: "OAuth 2.0 + PKCE (gov.br), 4 sistemas integrados em 3 conexões de banco (MySQL e PostgreSQL). PHP 8.2, Laravel 12. Premiado no InovaCidade."
+    descricao: "OAuth 2.0 + PKCE (gov.br), 4 sistemas integrados em 3 conexões de banco (MySQL e PostgreSQL). PHP 8.2, Laravel 12. Prêmio InovaCidade (categoria Iniciativas), Instituto Smart City Business America, 06/2026."
   - titulo: Sistema de Mapeamento LGPD (ROPA/RIPD)
     onde: Prefeitura de Caraguatatuba (produção)
     periodo: 2025 – atual
@@ -252,3 +264,41 @@ formacao:
     onde: IFSP
     periodo: 02/2019 – 07/2021
     descricao: "Concluído: estatística, matemática financeira."
+  - titulo: Técnico em Administração
+    onde: IFSP
+    periodo: 2016 – 2017
+    descricao: "Concluído."
+
+# Certificações e cursos, da emissão mais recente para a mais antiga (fonte: LinkedIn, dez/2026).
+certificacoes:
+  - {titulo: "Agentic AI Certified Foundations Associate", emissor: Oracle, data: 10/2026}
+  - {titulo: "Essentials: Your First Workflows", emissor: n8n, data: 09/2026}
+  - {titulo: "Inteligência Artificial", emissor: EBAC, data: 09/2026}
+  - {titulo: "Claude Academy: AI Fluency – Framework & Foundations", emissor: Anthropic, data: 08/2026}
+  - {titulo: "Hackathon 2026 (Vaga Fácil)", emissor: IFSP, data: 07/2026}
+  - {titulo: "Construindo uma Aplicação MVC com Laravel para Consulta de CEP", emissor: DIO, data: 08/2025}
+  - {titulo: "Laravel: Construindo uma API do Zero", emissor: DIO, data: 08/2025}
+  - {titulo: "Formação JavaScript Developer (39h)", emissor: DIO, data: 01/2024}
+  - {titulo: "Versionamento de Código com Git e GitHub", emissor: DIO, data: 01/2024}
+  - {titulo: "Algoritmo e Lógica de Programação", emissor: Udemy, data: 11/2023}
+  - {titulo: "Imersão Cloud na Prática (15h)", emissor: The Cloud Bootcamp, data: 11/2023}
+  - {titulo: "Excel Avançado (30h)", emissor: Fundação Bradesco, data: 02/2023}
+  - {titulo: "Linux Fundamentos (40h)", emissor: FIAP, data: 04/2022}
+  - {titulo: "Excel Intermediário", emissor: Fundação Bradesco, data: 05/2021}
+
+premios:
+  - {titulo: "Prêmio InovaCidade – categoria Iniciativas (Portal LGPD360)", emissor: Instituto Smart City Business America, data: 06/2026}
+
+publicacoes:
+  - {titulo: "Relações entre cultura empreendedora e sociedade do cansaço: diagnóstico e sintomas em tempos de pandemia", evento: "SemeAd (FEA-USP)", data: 11/2021}
+
+# Fatos para texto de apresentação e entrevistas (fonte: Roteiro de Entrevista no Notion, confirmados pelo usuário).
+destaques:
+  - "Dois sistemas institucionais em produção e outras cinco soluções em Laravel."
+  - "Construiu o Design System da secretaria sem experiência anterior em UX: em cerca de duas semanas já estava construindo."
+  - "Reconhecido 3 vezes como o colaborador com mais chamados atendidos no mês (service desk)."
+  - "Caso da impressora: manteve o chamado aberto, acompanhou a semana e achou a causa raiz (rede instável no ponto)."
+  - "Conversor CNAB/.RET → Excel: resolveu colisão de chaves com array_merge, encoding ISO-8859-1 → UTF-8 e incompatibilidade da PhpSpreadsheet."
+  - "Orientou um colega que voltava a programar (GitHub e conceitos) até ele ganhar autonomia."
+  - "Usa IA no dia a dia (Claude com Figma, Notion e arquivos via MCP) e valida as sugestões com testes e documentação."
+  - "Metódico, aprende rápido e se comunica bem com público não técnico; quer desenvolver a fala em público (fez teatro)."

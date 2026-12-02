@@ -83,6 +83,14 @@
 - Próxima etapa proposta: 3 (material por vaga para "Envie você"). Falta do usuário: revisar `curriculos/*.md`,
   enviar 2–3 amostras de texto e escolher onde guardar o material (sugestão: página da vaga no Notion).
 
+- Perfil e currículos (02/12): dados do LinkedIn (Apify `harvestapi/linkedin-profile-scraper`, 1 perfil, US$ 0,004),
+  do Roteiro de Entrevista (Notion) e do GitHub (apache-spark-rdd, japa_barbearia, portfolio). Novas seções em
+  `config/perfil.yaml`: certificacoes (datadas), premios, publicacoes, destaques; + CNPq, Técnico em Administração,
+  Estratégia Digital, Barbearia App. Inglês mantido B1 (LinkedIn diz "Professional working"). Currículos aprovados,
+  certificações em ordem decrescente. **Regra do usuário: datas sempre da mais recente para a mais antiga.**
+- Etapa 3 decidida: material só para "Envie você", guardado na página da vaga no Notion. Tom: página principal do
+  Roteiro de Entrevista (as subpáginas foram ajustadas com IA).
+
 ## Pendências
 - Calibragem da nota: revista em 02/12 (ver acima).
 - Envio de candidaturas (Fase 3) não existe. Decisão: envio com 1 clique (`docs/spike-resultados.md`); falta

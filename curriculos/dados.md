@@ -1,8 +1,6 @@
 # Kleiton Ferreira
 **Análise de Dados · Desenvolvimento Full Stack** — Caraguatatuba – SP · (12) 99796-8787 · kleiton.sfr@gmail.com · linkedin.com/in/kleiton-ferreira · github.com/kleitonfr
 
-*Rascunho para aprovação. Só conteúdo do perfil (`config/perfil.yaml`).*
-
 ## Resumo
 Analista com experiência em dados e automação de relatórios em Excel, e desenvolvedor de sistemas institucionais com PHP/Laravel e SQL na Prefeitura de Caraguatatuba. Em especialização em Análise de Dados (Python, SQL, visualização). Graduando em Análise e Desenvolvimento de Sistemas (IFSP, previsão 07/2027).
 
@@ -19,7 +17,7 @@ Comunicação clara de números e resultados para áreas não técnicas · resol
 ## Experiência
 **Desenvolvedor Full Stack — STII, Prefeitura de Caraguatatuba** · 08/2025 – atual
 - Sistemas institucionais em PHP/Laravel, da modelagem ao deploy, com consultas e migrations em SQL.
-- Portal LGPD360: autenticação gov.br (OAuth 2.0 + PKCE) e integração de 4 sistemas e 3 conexões de banco. Premiado no Prêmio InovaCidade.
+- Portal LGPD360: autenticação gov.br (OAuth 2.0 + PKCE) e integração de 4 sistemas e 3 conexões de banco. Prêmio InovaCidade (Instituto Smart City Business America, 06/2026).
 
 **Analista de Suporte Helpdesk (Service Desk) — Prefeitura de Caraguatatuba** · 02/2024 – 08/2025
 - Suporte N1/N2 e gestão de chamados. Reconhecido 3 vezes como colaborador com mais chamados atendidos no mês.
@@ -28,6 +26,7 @@ Comunicação clara de números e resultados para áreas não técnicas · resol
 - Solução própria em Excel avançado (unificação de planilhas, Tabelas Dinâmicas, macros e dashboard) que reduziu relatórios mensais a minutos.
 
 ## Projetos
+- **Estudos de Apache Spark / PySpark** (repositório apache-spark-rdd) — RDDs, limpeza, integração com joins, feature engineering e análise de dados do YouTube.
 - **Dashboard de análise de e-commerce** (curso de Análise de Dados, EBAC) — Python, Pandas, Plotly e Dash; análise exploratória e visualizações interativas.
 - **Sistema de Mapeamento LGPD (ROPA/RIPD)** (produção) — PHP 8.2, Laravel 12, MySQL; perfis de acesso, versionamento e auditoria.
 
@@ -37,8 +36,16 @@ Comunicação clara de números e resultados para áreas não técnicas · resol
 - Tecnologia em Processos Gerenciais (CST) — IFSP — concluído (2021)
 
 ## Certificações e cursos
-- Oracle Certified Foundations Associate — Agentic AI (2026)
-- Excel Avançado (Fundação Bradesco, 30h) · Linux Fundamentos (FIAP, 40h) · Formação JavaScript Developer (DIO, 39h)
+- Agentic AI Certified Foundations Associate — Oracle (10/2026)
+- Essentials: Your First Workflows — n8n (09/2026)
+- Inteligência Artificial — EBAC (09/2026)
+- AI Fluency: Framework & Foundations — Anthropic (08/2026)
+- Imersão Cloud na Prática — The Cloud Bootcamp, 15h (11/2023)
+- Excel Avançado — Fundação Bradesco, 30h (02/2023)
+- Linux Fundamentos — FIAP, 40h (04/2022)
+
+## Pesquisa
+- Bolsista de Iniciação Científica — CNPq (07/2019 – 06/2020); artigo apresentado no SemeAd, FEA-USP (11/2021)
 
 ## Idiomas
 Inglês (B1, intermediário)

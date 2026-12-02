@@ -1,8 +1,6 @@
 # Kleiton Ferreira
 **Desenvolvedor Full Stack (PHP · Laravel · JavaScript · SQL)** — Caraguatatuba – SP · (12) 99796-8787 · kleiton.sfr@gmail.com · linkedin.com/in/kleiton-ferreira · github.com/kleitonfr · kleitonfr.github.io/portfolio
 
-*Rascunho para aprovação. Só conteúdo do perfil (`config/perfil.yaml`).*
-
 ## Resumo
 Desenvolvedor Full Stack que entrega sistemas de ponta a ponta em PHP e Laravel, com banco relacional (MySQL e PostgreSQL), front-end em Tailwind e JavaScript e integrações via APIs REST e OAuth 2.0 + PKCE. Atua na Prefeitura de Caraguatatuba, com sistemas em produção usados pela administração pública. Graduando em Análise e Desenvolvimento de Sistemas (IFSP, previsão 07/2027).
 
@@ -19,7 +17,7 @@ Comunicação clara com áreas não técnicas · resolução de problemas e aná
 ## Experiência
 **Desenvolvedor Full Stack — STII, Prefeitura de Caraguatatuba** · 08/2025 – atual
 - Desenvolve e mantém sistemas institucionais em PHP/Laravel, da modelagem do banco ao deploy.
-- **Portal LGPD360** (premiado no Prêmio InovaCidade): autenticação gov.br (OAuth 2.0 + PKCE), integração de 4 sistemas e 3 conexões de banco (MySQL e PostgreSQL). PHP 8.2 e Laravel 12.
+- **Portal LGPD360** (Prêmio InovaCidade, Instituto Smart City Business America, 06/2026): autenticação gov.br (OAuth 2.0 + PKCE), integração de 4 sistemas e 3 conexões de banco (MySQL e PostgreSQL). PHP 8.2 e Laravel 12.
 - **Sistema de Mapeamento LGPD (ROPA/RIPD):** 3 perfis de acesso, versionamento, RIPD com matriz de riscos e exportação em PDF, rotinas automatizadas (CronJob) e auditoria.
 - Front-end com Livewire, Tailwind CSS e JavaScript; Design System da secretaria no Figma.
 
@@ -27,6 +25,7 @@ Comunicação clara com áreas não técnicas · resolução de problemas e aná
 - Suporte N1/N2 e gestão de chamados, com análise de causa raiz. Reconhecido 3 vezes como colaborador com mais chamados atendidos no mês.
 
 ## Projetos
+- **Barbearia App** (pessoal, em andamento) — Laravel multi-tenant com UUID, soft delete, Actions e testes em Pest; agenda com horário de funcionamento e bloqueios.
 - **Portfólio pessoal** — Laravel, Tailwind e Vite, com Docker próprio e CI/CD via GitHub Actions.
 - **Sistema de agendamento** (pessoal) — Laravel com camada de Services, DTOs e Enums, e testes automatizados com Pest.
 
@@ -34,9 +33,14 @@ Comunicação clara com áreas não técnicas · resolução de problemas e aná
 - Análise e Desenvolvimento de Sistemas (CST) — IFSP — cursando (previsão 07/2027)
 - Análise de Dados (profissionalizante) — EBAC — cursando (previsão 02/2027)
 
-## Certificações
-- Oracle Certified Foundations Associate — Agentic AI (2026)
-- Formação JavaScript Developer (DIO, 39h) · Linux Fundamentos (FIAP, 40h)
+## Certificações e cursos
+- Agentic AI Certified Foundations Associate — Oracle (10/2026)
+- AI Fluency: Framework & Foundations — Anthropic (08/2026)
+- Hackathon 2026 (Vaga Fácil) — IFSP (07/2026)
+- Laravel: Construindo uma API do Zero — DIO (08/2025)
+- Formação JavaScript Developer — DIO, 39h (01/2024)
+- Versionamento de Código com Git e GitHub — DIO (01/2024)
+- Linux Fundamentos — FIAP, 40h (04/2022)
 
 ## Idiomas
 Inglês (B1, intermediário)
