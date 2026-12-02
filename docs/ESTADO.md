@@ -91,9 +91,16 @@
 - Etapa 3 decidida: material só para "Envie você", guardado na página da vaga no Notion. Tom: página principal do
   Roteiro de Entrevista (as subpáginas foram ajustadas com IA).
 
+- **Etapa 3 (material por vaga) implementada**: `pontuar` lista em `material_pendente.json` as "Envie você" com
+  nota >= `material.nota_minima` (75), até `max_por_ciclo` (8); o agente escreve `trabalho/material/<arquivo>`
+  (base, resumo, ordem dos projetos, apresentação) seguindo `roteiros/material.md`; `python -m agente.ciclo
+  material` valida (recusa requisito não coberto, projeto inventado, tamanho) e monta o currículo a partir do base;
+  `gravar` põe apresentação + currículo como conteúdo da página da vaga. Ainda sem PDF (ideia: gerar e anexar
+  depois). Ainda não rodou na rotina.
+
 ## Pendências
 - Calibragem da nota: revista em 02/12 (ver acima).
-- Envio de candidaturas (Fase 3) não existe. Decisão: envio com 1 clique (`docs/spike-resultados.md`); falta
+- Envio de candidaturas (etapa 4 do desenho) não existe. Decisão: envio com 1 clique (`docs/spike-resultados.md`); falta
   escolher e testar o que preenche o Chrome.
 - 10 pontos menores adiados da revisão final. Fixture de candidatura externa do LinkedIn é sintético.
 

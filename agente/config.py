@@ -91,6 +91,9 @@ class Regras:
     afirmativa_grupos_aceitos: list[str] = field(default_factory=list)
     afirmativa_outros_grupos: list[str] = field(default_factory=list)
     afirmativa_nao_exclusiva: list[str] = field(default_factory=list)
+    # Material por vaga (etapa 3): só "Envie você" com nota >= material_nota_minima, até material_max por ciclo.
+    material_nota_minima: int = 75
+    material_max: int = 0
 
 
 def _ler_yaml(caminho: Path) -> dict:
@@ -159,6 +162,7 @@ def carregar_regras(caminho: Path) -> Regras:
     notion = d.get("notion") or {}
     apify = d.get("apify") or {}
     afirmativas = d.get("afirmativas") or {}
+    material = d.get("material") or {}
     salario = d.get("salario_minimo")
     excecao = d.get("salario_minimo_excecao")
     if salario is not None and excecao is not None and int(excecao) > int(salario):
@@ -189,6 +193,8 @@ def carregar_regras(caminho: Path) -> Regras:
         afirmativa_grupos_aceitos=[normalizar(t) for t in (afirmativas.get("grupos_aceitos") or [])],
         afirmativa_outros_grupos=[normalizar(t) for t in (afirmativas.get("outros_grupos") or [])],
         afirmativa_nao_exclusiva=[normalizar(t) for t in (afirmativas.get("nao_exclusiva") or [])],
+        material_nota_minima=int(material.get("nota_minima", 75)),
+        material_max=int(material.get("max_por_ciclo", 0)),
     )
 
 

@@ -121,9 +121,12 @@ class Cliente:
                 return list(valores), linhas
             corpo = {**corpo, "start_cursor": r["next_cursor"]}
 
-    def criar_linha(self, data_source_id: str, props: dict) -> str:
-        r = self.chamar("POST", "/pages", {"parent": {"type": "data_source_id", "data_source_id": data_source_id},
-                                           "properties": para_api(props)})
+    def criar_linha(self, data_source_id: str, props: dict, filhos: list[dict] | None = None) -> str:
+        corpo = {"parent": {"type": "data_source_id", "data_source_id": data_source_id},
+                 "properties": para_api(props)}
+        if filhos:
+            corpo["children"] = filhos
+        r = self.chamar("POST", "/pages", corpo)
         return r.get("id", "")
 
     def criar_linhas(self, data_source_id: str, resultados: list[dict], ja_gravadas: set[str],
@@ -139,7 +142,7 @@ class Cliente:
             if criadas:
                 self._dormir(PAUSA_ENTRE_CRIACOES)
             try:
-                self.criar_linha(data_source_id, item["propriedades"])
+                self.criar_linha(data_source_id, item["propriedades"], item.get("filhos"))
             except ErroNotion as e:
                 return criadas, [f"{chave}: {e}"]
             ja_gravadas.add(chave)

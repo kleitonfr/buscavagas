@@ -141,3 +141,12 @@ def test_sem_data_source_nao_chama_a_api():
     with pytest.raises(ErroNotion, match="data_source_id"):
         cliente(f).ler_vistas("", date(2026, 11, 1))
     assert f.pedidos == []
+
+
+def test_gravar_envia_material_como_conteudo_da_pagina(tmp_path):
+    filhos = [{"object": "block", "type": "divider", "divider": {}}]
+    itens = [{"chave": "gupy:1", "propriedades": PROPS, "filhos": filhos}, {"chave": "gupy:2", "propriedades": PROPS}]
+    (tmp_path / "resultados.json").write_text(json.dumps(itens), encoding="utf-8")
+    f = Falso({"id": "p1"}, {"id": "p2"})
+    gravar(tmp_path, REGRAS, cliente(f))
+    assert f.corpo(0)["children"] == filhos and "children" not in f.corpo(1)

@@ -18,6 +18,7 @@ from agente.analise import ErroAnalise, carregar_analise
 from agente.config import Perfil, Regras, carregar_perfil, carregar_regras
 from agente.fontes import apify, gupy, linkedin
 from agente.nota import Resultado, filtro_previo, pontuar
+from agente.material import ErroMaterial, blocos_do_material, carregar_material, montar_curriculo
 from agente.notion import Cliente, ErroNotion
 from agente.painel import para_propriedades
 from agente.telegram import enviar_do_ambiente, montar_resumo
@@ -86,6 +87,7 @@ def pontuar_todas(trabalho: Path, perfil: Perfil, regras: Regras, hoje: date) ->
     contagens = {"novas": len(brutas), "fila_automatica": 0, "envie_voce": 0,
                  "descartadas": 0, "erros": 0, "adiadas": adiadas, "pre_descartadas": 0}
     resultados = []
+    candidatas = []  # "Envie você" que podem receber material (etapa 3)
     for d in brutas:
         vaga = Vaga.de_dict(d)
         chave = d.get("chave") or vaga.chave()
@@ -99,6 +101,9 @@ def pontuar_todas(trabalho: Path, perfil: Perfil, regras: Regras, hoje: date) ->
             resultado = pontuar(vaga, analise, regras)
             props = para_propriedades(vaga, analise, resultado, hoje)
             contagens[CONTAGEM_POR_DECISAO[resultado.decisao]] += 1
+            if resultado.decisao == "envie_voce" and resultado.nota >= regras.material_nota_minima:
+                candidatas.append({"chave": chave, "arquivo": caminho.name, "titulo": vaga.titulo,
+                                   "empresa": vaga.empresa, "frente": analise.frente, "nota": resultado.nota})
         except ErroAnalise as e:
             props = para_propriedades(vaga, None, None, hoje, erro=str(e))
             contagens["erros"] += 1
@@ -115,8 +120,38 @@ def pontuar_todas(trabalho: Path, perfil: Perfil, regras: Regras, hoje: date) ->
         contagens["descartadas"] += 1
         contagens["pre_descartadas"] += 1
     _escrever_json(trabalho / "resultados.json", resultados)
+    candidatas.sort(key=lambda c: -c["nota"])
+    _escrever_json(trabalho / "material_pendente.json", candidatas[:max(regras.material_max, 0)])
     _escrever_json(trabalho / "contagens.json", contagens)
     return contagens
+
+
+def preparar_material(trabalho: Path, perfil: Perfil, curriculos: Path) -> dict:
+    """Valida trabalho/material/<arquivo> de cada vaga pendente e anexa os blocos em resultados.json."""
+    trabalho = Path(trabalho)
+    pendentes = _ler_json(trabalho / "material_pendente.json", [])
+    bases = {p.stem: p.read_text(encoding="utf-8") for p in Path(curriculos).glob("*.md")}
+    resultados = _ler_json(trabalho / "resultados.json", [])
+    por_chave = {r["chave"]: r for r in resultados}
+    prontos, sem_arquivo, invalidos = 0, [], []
+    for c in pendentes:
+        caminho = trabalho / "material" / c["arquivo"]
+        if not caminho.exists():
+            sem_arquivo.append(c["arquivo"])
+            continue
+        try:
+            analise = carregar_analise(trabalho / "analises" / c["arquivo"], perfil)
+            m = carregar_material(caminho, bases, analise)
+            cv = montar_curriculo(bases[m.base], m)
+        except (ErroMaterial, ErroAnalise) as e:
+            invalidos.append(f"{c['arquivo']}: {e}")
+            por_chave[c["chave"]].pop("filhos", None)
+            continue
+        (trabalho / "material" / f"{Path(c['arquivo']).stem}.md").write_text(cv, encoding="utf-8")
+        por_chave[c["chave"]]["filhos"] = blocos_do_material(m, cv)
+        prontos += 1
+    _escrever_json(trabalho / "resultados.json", resultados)
+    return {"pendentes": len(pendentes), "prontos": prontos, "sem_arquivo": sem_arquivo, "invalidos": invalidos}
 
 
 def ler_vistas(trabalho: Path, regras: Regras, hoje: date, cliente: Cliente) -> int:
@@ -148,9 +183,10 @@ def main(argv: list[str] | None = None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     p = argparse.ArgumentParser(prog="python -m agente.ciclo")
-    p.add_argument("comando", choices=["preparar", "pontuar", "gravar", "resumo"])
+    p.add_argument("comando", choices=["preparar", "pontuar", "material", "gravar", "resumo"])
     p.add_argument("--trabalho", default="trabalho")
     p.add_argument("--config", default="config")
+    p.add_argument("--curriculos", default="curriculos")
     p.add_argument("--enviar", action="store_true", help="(resumo) envia pelo Telegram")
     args = p.parse_args(argv)
 
@@ -168,6 +204,9 @@ def main(argv: list[str] | None = None) -> int:
         do_linkedin = apify.escolher(regras, agora, os.environ)
         resumo = preparar(trabalho, regras, hoje, buscar_linkedin=do_linkedin)
         print(json.dumps({"linhas_notion": linhas, **resumo}, ensure_ascii=False))
+    elif args.comando == "material":
+        perfil = carregar_perfil(config / "perfil.yaml")
+        print(json.dumps(preparar_material(trabalho, perfil, Path(args.curriculos)), ensure_ascii=False))
     elif args.comando == "gravar":
         regras = carregar_regras(config / "regras.yaml")
         try:

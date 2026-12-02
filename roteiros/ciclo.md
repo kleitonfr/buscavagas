@@ -28,7 +28,12 @@ completar o ciclo.
    Gupy com `id_fonte`. Siga `roteiros/analisar-vaga.md` e grave a análise em `trabalho/analises/<arquivo>`,
    usando o campo `arquivo` da própria vaga. Se não conseguir analisar uma vaga (descrição indisponível,
    limite de uso chegando), **não grave o arquivo**: ela fica para o próximo ciclo, sem linha no painel.
-6. `python -m agente.ciclo pontuar` — gera `trabalho/resultados.json` e `trabalho/contagens.json`.
+6. `python -m agente.ciclo pontuar` — gera `trabalho/resultados.json`, `trabalho/contagens.json` e
+   `trabalho/material_pendente.json`. Se `material_pendente.json` tiver itens, siga `roteiros/material.md` e
+   grave `trabalho/material/<arquivo>` para cada um; depois rode `python -m agente.ciclo material`. Se a saída
+   listar `invalidos`, corrija **uma vez** cada arquivo citado (o motivo vem na mensagem) e rode `material` de
+   novo; o que continuar inválido fica sem material (não é falha do ciclo). Se faltar limite de uso, pule o
+   material: as linhas são gravadas sem ele.
 7. `python -m agente.ciclo gravar` — cria no Notion uma linha por item de `trabalho/resultados.json`. Leia a
    saída: `faltam` deve ser 0 e `erros` vazio. Se vier `ERRO notion` ou `erros` não vazio, rode o comando
    **mais uma vez** (ele pula as linhas já criadas, não duplica); se falhar de novo, trate como falha.
