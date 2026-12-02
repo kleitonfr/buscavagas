@@ -122,6 +122,8 @@
   `roteiros/analisar-vaga.md`: tempo de experiência conta só experiência profissional na área (mínimo da faixa;
   sem experiência → `nao`, central se for a área da vaga); local de trabalho sem remoto/híbrido = `on-site`.
   As duas linhas foram marcadas "Descartada" à mão no Notion. Meio período não é filtro (decisão do usuário).
+- Material sob demanda da Qaracter (AI Engineers, programa de formação) nas colunas da linha. `curriculos/dev.md`
+  ganhou o projeto "Agentes de IA com LangChain e MCP". O usuário **não** quer o BuscaVagas como projeto no perfil.
 
 ## Pendências
 - Calibragem da nota: revista em 02/12 (ver acima).

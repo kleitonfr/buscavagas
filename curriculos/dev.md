@@ -25,6 +25,7 @@ Comunicação clara com áreas não técnicas · resolução de problemas e aná
 - Suporte N1/N2 e gestão de chamados, com análise de causa raiz. Reconhecido 3 vezes como colaborador com mais chamados atendidos no mês.
 
 ## Projetos
+- **Agentes de IA com LangChain e MCP** (estudo, 2026) — agente em Python que carrega ferramentas de um servidor MCP próprio; agente com LangChain e Claude.
 - **Barbearia App** (pessoal, em andamento) — Laravel multi-tenant com UUID, soft delete, Actions e testes em Pest; agenda com horário de funcionamento e bloqueios.
 - **Portfólio pessoal** — Laravel, Tailwind e Vite, com Docker próprio e CI/CD via GitHub Actions.
 - **Sistema de agendamento** (pessoal) — Laravel com camada de Services, DTOs e Enums, e testes automatizados com Pest.
