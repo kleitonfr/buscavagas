@@ -31,8 +31,8 @@ class Resultado:
 NIVEL_NO_TITULO = {
     "senior": {"senior"},
     "especialista": {"especialista", "specialist"},
-    "lideranca": {"lider", "lideranca", "coordenador", "coordenadora", "gerente", "head", "lead",
-                  "manager", "supervisor", "supervisora"},
+    "lideranca": {"lider", "lideranca", "coordenador", "coordenadora", "coordinator", "gerente", "head", "lead",
+                  "manager", "supervisor", "supervisora", "diretor", "diretora", "director"},
 }
 
 

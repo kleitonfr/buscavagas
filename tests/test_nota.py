@@ -143,6 +143,8 @@ def test_filtro_previo_aprova_vaga_ok():
 def test_filtro_previo_nivel_no_titulo():
     assert filtro_previo(vaga(titulo="Analista de Dados Sr"), REGRAS) == "nível senior no título"
     assert filtro_previo(vaga(titulo="Coordenador de BI"), REGRAS) == "nível lideranca no título"
+    assert filtro_previo(vaga(titulo="Data Strategy Coordinator"), REGRAS) == "nível lideranca no título"
+    assert filtro_previo(vaga(titulo="Diretora de Dados"), REGRAS) == "nível lideranca no título"
 
 
 def test_filtro_previo_dados_da_vaga():
