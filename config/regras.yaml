@@ -90,3 +90,9 @@ afirmativas:
   # Título com estes termos só diz que a vaga também aceita o grupo ("Acessível também para PCD"): não
   # é exclusiva, então o pré-filtro não descarta; a análise decide pela descrição.
   nao_exclusiva: [tambem, acessivel]
+
+# Material por vaga (etapa 3): currículo ajustado e texto de apresentação na página da vaga no Notion.
+# Só para "Envie você" com nota >= nota_minima, as de maior nota primeiro, até max_por_ciclo (0 desliga).
+material:
+  nota_minima: 75
+  max_por_ciclo: 8
