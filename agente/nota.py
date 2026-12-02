@@ -48,6 +48,11 @@ def _filtro_local(modalidade, cidade, smax, regras: Regras) -> str | None:
     piso = regras.salario_minimo_excecao if regras.salario_minimo_excecao is not None else regras.salario_minimo
     if piso is not None and smax is not None and smax < piso:
         return f"salário até R$ {smax:.0f} < mínimo R$ {piso}"
+    if modalidade == "on-site" and regras.cidades_presencial:
+        # Presencial só nas cidades de cidades_presencial (cidade desconhecida não passa).
+        if normalizar(cidade) not in {normalizar(c) for c in regras.cidades_presencial}:
+            return "presencial fora das cidades aceitas para presencial"
+        return None
     if modalidade is not None and modalidade not in regras.modalidades:
         return f"modalidade {modalidade} não aceita"
     if modalidade in ("on-site", "hybrid") and regras.cidades and cidade is not None:

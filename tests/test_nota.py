@@ -244,3 +244,14 @@ def test_cidade_do_titulo_vence_a_informada():
     assert r == Resultado(0, "descartar", "presencial/híbrido fora das cidades aceitas")
     ok = vaga(titulo="Analista de Dados Jr - São Paulo/SP", modalidade="hybrid", cidade="Valinhos")
     assert filtro_previo(ok, REGRAS) is None
+
+
+def test_presencial_so_nas_cidades_de_presencial():
+    r = replace(REGRAS, cidades=["São Paulo", "São José dos Campos"], cidades_presencial=["São José dos Campos"])
+    motivo = "presencial fora das cidades aceitas para presencial"
+    assert filtro_previo(vaga(modalidade="on-site", cidade="Sao Jose dos Campos"), r) is None
+    assert filtro_previo(vaga(modalidade="on-site", cidade="São Paulo"), r) == motivo
+    assert filtro_previo(vaga(modalidade="on-site", cidade=None), r) == motivo
+    assert filtro_previo(vaga(modalidade="hybrid", cidade="São Paulo"), r) is None  # híbrido segue `cidades`
+    assert pontuar(vaga(), completo(modalidade="on-site", cidade="São José dos Campos"), r).decisao != "descartar"
+    assert pontuar(vaga(), completo(modalidade="on-site", cidade="São Paulo"), r) == Resultado(0, "descartar", motivo)

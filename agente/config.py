@@ -72,6 +72,8 @@ class Regras:
     # Padrão: sem restrição de modalidade (o plano fixa remote+hybrid em config/regras.yaml).
     modalidades: list[str] = field(default_factory=lambda: ["remote", "hybrid", "on-site"])
     cidades: list[str] = field(default_factory=list)
+    # Presencial aceito só nestas cidades (vazio: presencial segue a lista de modalidades).
+    cidades_presencial: list[str] = field(default_factory=list)
     termos_busca: dict[str, list[str]] = field(default_factory=dict)
     linkedin_local: str = "Brasil"
     gupy_tipos: list[str] = field(default_factory=lambda: ["vacancy_type_effective", "vacancy_type_trainee"])
@@ -171,6 +173,7 @@ def carregar_regras(caminho: Path) -> Regras:
         nota_maxima_central_parcial=int(d.get("nota_maxima_central_parcial", 80)),
         modalidades=list(d.get("modalidades") or ["remote", "hybrid", "on-site"]),
         cidades=[str(c) for c in (d.get("cidades") or [])],
+        cidades_presencial=[str(c) for c in (d.get("cidades_presencial") or [])],
         termos_busca={str(k): [str(t) for t in v] for k, v in (d.get("termos_busca") or {}).items()},
         linkedin_local=str(d.get("linkedin_local") or "Brasil"),
         gupy_tipos=list(d.get("gupy_tipos") or ["vacancy_type_effective", "vacancy_type_trainee"]),
