@@ -20,6 +20,7 @@ from agente.fontes import apify, gupy, linkedin
 from agente.nota import Resultado, filtro_previo, pontuar
 from agente.material import ErroMaterial, blocos_do_material, carregar_material, montar_curriculo
 from agente.notion import Cliente, ErroNotion
+from agente.pdf import gerar_pdf
 from agente.painel import para_propriedades
 from agente.telegram import enviar_do_ambiente, montar_resumo
 from agente.vaga import Vaga, deduplicar, nome_arquivo
@@ -133,7 +134,7 @@ def preparar_material(trabalho: Path, perfil: Perfil, curriculos: Path) -> dict:
     bases = {p.stem: p.read_text(encoding="utf-8") for p in Path(curriculos).glob("*.md")}
     resultados = _ler_json(trabalho / "resultados.json", [])
     por_chave = {r["chave"]: r for r in resultados}
-    prontos, sem_arquivo, invalidos = 0, [], []
+    prontos, sem_arquivo, invalidos, sem_pdf = 0, [], [], []
     for c in pendentes:
         caminho = trabalho / "material" / c["arquivo"]
         if not caminho.exists():
@@ -147,11 +148,18 @@ def preparar_material(trabalho: Path, perfil: Perfil, curriculos: Path) -> dict:
             invalidos.append(f"{c['arquivo']}: {e}")
             por_chave[c["chave"]].pop("filhos", None)
             continue
-        (trabalho / "material" / f"{Path(c['arquivo']).stem}.md").write_text(cv, encoding="utf-8")
+        stem = Path(c["arquivo"]).stem
+        (trabalho / "material" / f"{stem}.md").write_text(cv, encoding="utf-8")
         por_chave[c["chave"]]["filhos"] = blocos_do_material(m, cv)
+        try:
+            pdf = gerar_pdf(cv, trabalho / "material" / f"{stem}.pdf", m.objetivo or None)
+            por_chave[c["chave"]]["pdf"] = str(pdf)
+        except Exception as e:  # sem PDF a página ainda leva o texto do currículo
+            sem_pdf.append(f"{c['arquivo']}: {e}")
         prontos += 1
     _escrever_json(trabalho / "resultados.json", resultados)
-    return {"pendentes": len(pendentes), "prontos": prontos, "sem_arquivo": sem_arquivo, "invalidos": invalidos}
+    return {"pendentes": len(pendentes), "prontos": prontos, "sem_arquivo": sem_arquivo, "invalidos": invalidos,
+            "sem_pdf": sem_pdf}
 
 
 def ler_vistas(trabalho: Path, regras: Regras, hoje: date, cliente: Cliente) -> int:
@@ -173,9 +181,22 @@ def gravar(trabalho: Path, regras: Regras, cliente: Cliente) -> dict:
     def registrar(_chave: str) -> None:
         _escrever_json(caminho, sorted(ja))
 
+    # Currículo em PDF: sobe o arquivo e põe o bloco no topo do conteúdo da página. Falha no upload não
+    # impede a linha (a página ainda leva o texto do currículo); vira aviso.
+    avisos = []
+    for item in resultados:
+        if item.get("pdf") and item["chave"] not in ja:
+            try:
+                fid = cliente.enviar_arquivo(Path(item["pdf"]))
+            except (ErroNotion, OSError) as e:
+                avisos.append(f"{item['chave']}: PDF não anexado ({e})")
+                continue
+            bloco = {"object": "block", "type": "file",
+                     "file": {"type": "file_upload", "file_upload": {"id": fid}, "name": Path(item["pdf"]).name}}
+            item["filhos"] = [bloco] + list(item.get("filhos") or [])[:99]
     criadas, erros = cliente.criar_linhas(regras.notion_data_source_id, resultados, ja, registrar)
     return {"resultados": len(resultados), "criadas": criadas, "ja_gravadas": antes,
-            "faltam": len(resultados) - len(ja), "erros": erros}
+            "faltam": len(resultados) - len(ja), "erros": erros, "avisos": avisos}
 
 
 def main(argv: list[str] | None = None) -> int:
