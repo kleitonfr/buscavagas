@@ -116,6 +116,13 @@
   Upload real testado (página de teste na lixeira). Material sob demanda da WPP Media (Pessoa Programadora Pleno)
   gravado nas colunas da linha dela (a subpágina provisória em "Busca de Vagas" foi para a lixeira).
 
+- Ajuste da análise (02/12) após avaliação do usuário: Sigma Software (Junior Data Engineer, nota 89) pedia
+  1–3 anos em engenharia de dados e passou como parcial; ID Logistics (Analista de TI Jr, 82) era presencial em
+  Ribeirão das Neves/MG ("Local de trabalho: …", sem a palavra presencial) e ficou com modalidade nula.
+  `roteiros/analisar-vaga.md`: tempo de experiência conta só experiência profissional na área (mínimo da faixa;
+  sem experiência → `nao`, central se for a área da vaga); local de trabalho sem remoto/híbrido = `on-site`.
+  As duas linhas foram marcadas "Descartada" à mão no Notion. Meio período não é filtro (decisão do usuário).
+
 ## Pendências
 - Calibragem da nota: revista em 02/12 (ver acima).
 - Envio de candidaturas (etapa 4 do desenho) não existe. Decisão: envio com 1 clique (`docs/spike-resultados.md`); falta

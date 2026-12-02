@@ -31,6 +31,14 @@ Leia antes:
    - O perfil **não tem nível** de habilidade. Não julgue cobertura por "básico/avançado"; só pelo que a
      habilidade é e pela evidência registrada.
    - `nao`: qualquer dúvida. `habilidade_id` = `null`.
+   - **Tempo de experiência** ("1–3 anos em engenharia de dados", "3+ years as developer"): é requisito
+     **obrigatório** e conta só experiência **profissional** na área pedida, pelos períodos de `experiencias` em
+     `config/perfil.yaml` (estudo, curso e projeto pessoal não contam). Use o mínimo da faixa ("1–3 anos" = 1 ano)
+     e conte até hoje. Cobre o mínimo → `sim`; tem experiência na área mas menos que o mínimo → `parcial`; não
+     tem experiência profissional nessa área → `nao` com `habilidade_id: null`. Referência: desenvolvimento de
+     software desde 08/2025 (STII); suporte/service desk 02/2024 – 08/2025; TI no total desde 02/2024; **nenhuma**
+     experiência profissional em engenharia de dados, ciência de dados ou BI. Quando a área pedida é a da própria
+     vaga (ex.: "experiência em engenharia de dados" numa vaga de engenheiro de dados), marque `"central": true`.
 3. **Nunca** crie um `habilidade_id` que não esteja em `config/perfil.yaml`. Se o requisito não tem
    correspondência, é `nao` com `habilidade_id: null`. Um id inventado faz a vaga virar "Erro na análise".
    **Estágio:** se a vaga exigir conclusão do curso antes de 07/2027, ou não aceitar quem está cursando
@@ -45,8 +53,10 @@ Leia antes:
 6. **sinais_carreira**: trechos curtos (até ~8 palavras) da vaga que indicam crescimento interno:
    "plano de carreira", "PDI", "trilha de carreira", "mentoria", "promoção interna", "auxílio educação",
    "crescimento". Lista vazia se não houver.
-7. **modalidade**: `remote`, `hybrid` ou `on-site`, **só se a vaga disser**; senão `null`.
-8. **cidade**: só se a vaga disser (cidade de trabalho); senão `null`.
+7. **modalidade**: `remote`, `hybrid` ou `on-site`, conforme a vaga. Vaga que informa um local de trabalho
+   (cidade, endereço, "Local de trabalho: …", "atuação em …") e **não** diz remoto nem híbrido = `on-site`.
+   Só use `null` quando a vaga não disser nem a modalidade nem um local de trabalho.
+8. **cidade**: a cidade de trabalho que a vaga informar (no texto ou no "Local de trabalho"); senão `null`.
 9. **afirmativa**: `outro_grupo` se a vaga for afirmativa ou exclusiva **só** para grupos que não incluem
    pessoas LGBTQIA+ (ex.: "exclusiva para PCD", "para mulheres", "para pessoas negras", "para pessoas trans");
    `inclui_perfil` se for afirmativa e incluir pessoas LGBTQIA+ (sozinhas ou junto com outros grupos);
