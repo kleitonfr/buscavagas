@@ -11,6 +11,7 @@ Para cada item de `trabalho/material_pendente.json`, escreva **um** arquivo `tra
 ```json
 {
   "base": "dados",
+  "objetivo": "Analista de Dados Júnior",
   "resumo": "…",
   "projetos": ["Dashboard de análise de e-commerce", "Estudos de Apache Spark / PySpark"],
   "apresentacao": "…"
@@ -18,6 +19,8 @@ Para cada item de `trabalho/material_pendente.json`, escreva **um** arquivo `tra
 ```
 
 - **base**: `dados` para vagas de dados/BI/analytics; `dev` para desenvolvimento. Na dúvida, a `frente` da análise.
+- **objetivo** (até 60 caracteres): o cargo da vaga, como aparece no anúncio (sem código, cidade ou "Vaga
+  exclusiva…"). Vai no topo do PDF, em "Objetivo profissional".
 - **resumo** (até 700 caracteres): reescreva o resumo do currículo base para a vaga, usando os termos exatos da
   vaga **só para o que o perfil comprova**. Mantenha os fatos (cargo atual, graduação com previsão 07/2027).
 - **projetos**: títulos (exatamente como aparecem em negrito na seção "Projetos" do currículo base) na ordem de
@@ -25,7 +28,8 @@ Para cada item de `trabalho/material_pendente.json`, escreva **um** arquivo `tra
 - **apresentacao** (até 1500 caracteres, 2 a 3 parágrafos curtos): texto para colar no campo de mensagem ou
   enviar ao recrutador. Cite 1 ou 2 pontos concretos da vaga e ligue cada um a um fato real do perfil.
 
-O código monta o currículo a partir do base: experiência, formação e certificações não mudam e as datas ficam
+O código monta o currículo a partir do base e gera o PDF no formato do modelo do usuário (anexado na página
+da vaga no Notion): experiência, formação e certificações não mudam e as datas ficam
 sempre da mais recente para a mais antiga. Não reescreva essas seções.
 
 ## Regras de verdade

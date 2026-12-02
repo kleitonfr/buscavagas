@@ -7,9 +7,11 @@ from __future__ import annotations
 
 import json
 import time
+import uuid
 import urllib.error
 import urllib.request
 from datetime import date
+from pathlib import Path
 from typing import Callable
 
 API = "https://api.notion.com/v1"
@@ -120,6 +122,27 @@ class Cliente:
             if not r.get("has_more"):
                 return list(valores), linhas
             corpo = {**corpo, "start_cursor": r["next_cursor"]}
+
+    def enviar_arquivo(self, caminho: Path, tipo: str = "application/pdf") -> str:
+        """Sobe um arquivo pequeno (até 20 MB) pela File Upload API e devolve o id para usar num bloco."""
+        caminho = Path(caminho)
+        r = self.chamar("POST", "/file_uploads", {"filename": caminho.name, "content_type": tipo})
+        limite = "----buscavagas" + uuid.uuid4().hex
+        corpo = (f"--{limite}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"{caminho.name}\"\r\n"
+                 f"Content-Type: {tipo}\r\n\r\n").encode() + caminho.read_bytes() + f"\r\n--{limite}--\r\n".encode()
+        pedido = urllib.request.Request(f"{API}/file_uploads/{r['id']}/send", data=corpo, method="POST", headers={
+            "Authorization": f"Bearer {self._token}", "Notion-Version": VERSAO,
+            "Content-Type": f"multipart/form-data; boundary={limite}"})
+        try:
+            with self._abrir(pedido, timeout=60) as resp:
+                enviado = json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            raise ErroNotion(f"upload HTTP {e.code}") from None
+        except (urllib.error.URLError, TimeoutError) as e:
+            raise ErroNotion(f"upload {type(e).__name__}") from None
+        if enviado.get("status") != "uploaded":
+            raise ErroNotion(f"upload com status {enviado.get('status')!r}")
+        return r["id"]
 
     def criar_linha(self, data_source_id: str, props: dict, filhos: list[dict] | None = None) -> str:
         corpo = {"parent": {"type": "data_source_id", "data_source_id": data_source_id},

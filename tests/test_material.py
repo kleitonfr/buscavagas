@@ -120,8 +120,26 @@ def test_ciclo_seleciona_valida_e_anexa_material(tmp_path):
     assert resultados[ok["chave"]]["filhos"][0]["type"] == "heading_2"
     assert "filhos" not in resultados[ruim["chave"]]
     assert (tmp_path / "material" / f"{Path(ok['arquivo']).stem}.md").exists()
+    assert resultados[ok["chave"]]["pdf"].endswith(".pdf") and Path(resultados[ok["chave"]]["pdf"]).exists()
 
 
 def test_regras_material_padrao_desligado_no_fixture():
     r = carregar_regras(FIX / "regras.yaml")
     assert (r.material_nota_minima, r.material_max) == (75, 0)
+
+
+def test_pdf_tem_cabecalho_links_e_objetivo():
+    from agente.pdf import cabecalho, curriculo_html
+    linha = ("**Dev** — Caraguatatuba – SP · (12) 99796-8787 · a@b.com · linkedin.com/in/x · github.com/y · "
+             "y.github.io/portfolio")
+    c = cabecalho(linha)
+    assert (c["cidade"], c["fone"], c["email"]) == ("Caraguatatuba – SP", "(12) 99796-8787", "a@b.com")
+    h = curriculo_html("# Fulano\n" + linha + "\n\n## Resumo\nTexto.\n", "Pessoa Programadora Pleno")
+    for trecho in ('href="https://linkedin.com/in/x"', 'href="https://github.com/y"',
+                   'href="https://y.github.io/portfolio"', "Pessoa Programadora Pleno", "<h2>Resumo</h2>"):
+        assert trecho in h
+
+
+def test_objetivo_longo_recusado():
+    with pytest.raises(ErroMaterial, match="objetivo"):
+        validar_material(material(objetivo="x" * 61), BASES, ANALISE)

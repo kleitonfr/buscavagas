@@ -31,6 +31,7 @@ class Material:
     resumo: str
     projetos: list[str]
     apresentacao: str
+    objetivo: str = ""  # cargo em "Objetivo profissional" no PDF (padrão: título do currículo base)
 
 
 def projetos_da_base(base_md: str) -> list[str]:
@@ -78,7 +79,10 @@ def validar_material(dados: dict, bases: dict[str, str], analise: Analise) -> Ma
         for campo, texto in (("resumo", resumo), ("apresentacao", apresentacao)):
             if _cita(texto, termo):
                 raise ErroMaterial(f"{campo} cita requisito que o perfil não cobre: {termo!r}")
-    return Material(base, resumo, projetos, apresentacao)
+    objetivo = str(dados.get("objetivo") or "").strip()
+    if len(objetivo) > 60:
+        raise ErroMaterial("objetivo com mais de 60 caracteres")
+    return Material(base, resumo, projetos, apresentacao, objetivo)
 
 
 def carregar_material(caminho: Path, bases: dict[str, str], analise: Analise) -> Material:

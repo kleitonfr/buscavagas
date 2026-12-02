@@ -119,7 +119,7 @@ def test_gravar_cria_linhas_no_data_source(tmp_path):
     _resultados(tmp_path, ["gupy:1", "gupy:2"])
     f = Falso({"id": "p1"}, {"id": "p2"})
     r = gravar(tmp_path, REGRAS, cliente(f))
-    assert r == {"resultados": 2, "criadas": 2, "ja_gravadas": 0, "faltam": 0, "erros": []}
+    assert r == {"resultados": 2, "criadas": 2, "ja_gravadas": 0, "faltam": 0, "erros": [], "avisos": []}
     assert f.corpo(0)["parent"] == {"type": "data_source_id", "data_source_id": "ds-1"}
     assert f.corpo(1)["properties"]["Chave"]["rich_text"][0]["text"]["content"] == "gupy:2"
     assert json.loads((tmp_path / "gravadas.json").read_text()) == ["gupy:1", "gupy:2"]
@@ -132,7 +132,7 @@ def test_gravar_de_novo_nao_duplica_e_continua_de_onde_parou(tmp_path):
     assert (r["criadas"], r["faltam"]) == (1, 2) and r["erros"] == ["gupy:2: HTTP 400 validation"]
     f = Falso({"id": "p2"}, {"id": "p3"})
     r = gravar(tmp_path, REGRAS, cliente(f))
-    assert r == {"resultados": 3, "criadas": 2, "ja_gravadas": 1, "faltam": 0, "erros": []}
+    assert r == {"resultados": 3, "criadas": 2, "ja_gravadas": 1, "faltam": 0, "erros": [], "avisos": []}
     assert [f.corpo(i)["properties"]["Chave"]["rich_text"][0]["text"]["content"] for i in (0, 1)] == ["gupy:2", "gupy:3"]
 
 
@@ -150,3 +150,31 @@ def test_gravar_envia_material_como_conteudo_da_pagina(tmp_path):
     f = Falso({"id": "p1"}, {"id": "p2"})
     gravar(tmp_path, REGRAS, cliente(f))
     assert f.corpo(0)["children"] == filhos and "children" not in f.corpo(1)
+
+
+def test_gravar_sobe_pdf_e_poe_bloco_no_topo(tmp_path):
+    pdf = tmp_path / "cv.pdf"
+    pdf.write_bytes(b"%PDF-1.4 teste")
+    itens = [{"chave": "gupy:1", "propriedades": PROPS, "pdf": str(pdf),
+              "filhos": [{"object": "block", "type": "divider", "divider": {}}]}]
+    (tmp_path / "resultados.json").write_text(json.dumps(itens), encoding="utf-8")
+    f = Falso({"id": "up1", "upload_url": "x"}, {"id": "up1", "status": "uploaded"}, {"id": "p1"})
+    r = gravar(tmp_path, REGRAS, cliente(f))
+    assert r["criadas"] == 1 and r["avisos"] == []
+    assert f.corpo(0) == {"filename": "cv.pdf", "content_type": "application/pdf"}
+    envio = f.pedidos[1]
+    assert envio.full_url.endswith("/file_uploads/up1/send") and b"%PDF-1.4 teste" in envio.data
+    assert "multipart/form-data" in envio.get_header("Content-type")
+    filhos = f.corpo(2)["children"]
+    assert filhos[0]["file"] == {"type": "file_upload", "file_upload": {"id": "up1"}, "name": "cv.pdf"}
+    assert filhos[1]["type"] == "divider"
+
+
+def test_gravar_sem_pdf_quando_upload_falha(tmp_path):
+    pdf = tmp_path / "cv.pdf"
+    pdf.write_bytes(b"x")
+    (tmp_path / "resultados.json").write_text(json.dumps([{"chave": "gupy:1", "propriedades": PROPS, "pdf": str(pdf)}]))
+    f = Falso(erro_http(400, {"message": "ruim"}), {"id": "p1"})
+    r = gravar(tmp_path, REGRAS, cliente(f))
+    assert r["criadas"] == 1 and "PDF não anexado" in r["avisos"][0]
+    assert "children" not in f.corpo(1)
