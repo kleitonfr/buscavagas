@@ -23,7 +23,7 @@ from agente.notion import Cliente, ErroNotion
 from agente.pdf import gerar_pdf
 from agente.painel import para_propriedades
 from agente.telegram import enviar_do_ambiente, montar_resumo
-from agente.vaga import Vaga, deduplicar, nome_arquivo
+from agente.vaga import Vaga, deduplicar, nome_arquivo, normalizar
 
 FUSO = ZoneInfo("America/Sao_Paulo")
 CONTAGEM_POR_DECISAO = {"fila_automatica": "fila_automatica", "envie_voce": "envie_voce", "descartar": "descartadas"}
@@ -127,6 +127,17 @@ def pontuar_todas(trabalho: Path, perfil: Perfil, regras: Regras, hoje: date) ->
     return contagens
 
 
+def _nome_pdf(pasta: Path, nome: str, empresa: str) -> Path:
+    """Kleiton_Ferreira_Curriculo_<Empresa>.pdf; com _2, _3… se a mesma empresa tiver outra vaga no ciclo."""
+    def parte(texto: str) -> str:
+        return "_".join(w.capitalize() for w in normalizar(texto).split()[:4]) or "Vaga"
+    base = f"{parte(nome)}_Curriculo_{parte(empresa)}"
+    caminho, n = pasta / f"{base}.pdf", 2
+    while caminho.exists():
+        caminho, n = pasta / f"{base}_{n}.pdf", n + 1
+    return caminho
+
+
 def preparar_material(trabalho: Path, perfil: Perfil, curriculos: Path) -> dict:
     """Valida trabalho/material/<arquivo> de cada vaga pendente e anexa os blocos em resultados.json."""
     trabalho = Path(trabalho)
@@ -153,7 +164,7 @@ def preparar_material(trabalho: Path, perfil: Perfil, curriculos: Path) -> dict:
         por_chave[c["chave"]]["filhos"] = blocos_do_material(m, cv)
         por_chave[c["chave"]]["propriedades"]["Apresentação"] = m.apresentacao
         try:
-            pdf = gerar_pdf(cv, trabalho / "material" / f"{stem}.pdf", m.objetivo or None)
+            pdf = gerar_pdf(cv, _nome_pdf(trabalho / "material", perfil.nome, c.get("empresa", "")), m.objetivo or None)
             por_chave[c["chave"]]["pdf"] = str(pdf)
         except Exception as e:  # sem PDF a página ainda leva o texto do currículo
             sem_pdf.append(f"{c['arquivo']}: {e}")

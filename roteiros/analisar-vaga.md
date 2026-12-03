@@ -34,8 +34,9 @@ Leia antes:
    - **Tempo de experiência** ("1–3 anos em engenharia de dados", "3+ years as developer"): é requisito
      **obrigatório** e conta só experiência **profissional** na área pedida, pelos períodos de `experiencias` em
      `config/perfil.yaml` (estudo, curso e projeto pessoal não contam). Use o mínimo da faixa ("1–3 anos" = 1 ano)
-     e conte até hoje. Cobre o mínimo → `sim`; tem experiência na área mas menos que o mínimo → `parcial`; não
-     tem experiência profissional nessa área → `nao` com `habilidade_id: null`. Referência: desenvolvimento de
+     e conte até hoje. Cobre o mínimo → `sim`; tem experiência na área de **pelo menos metade** do mínimo →
+     `parcial`; menos da metade do mínimo (ex.: pede 4+ anos e tem 1 ano e 4 meses) ou nenhuma experiência
+     profissional nessa área → `nao` com `habilidade_id: null`. Referência: desenvolvimento de
      software desde 08/2025 (STII); suporte/service desk 02/2024 – 08/2025; TI no total desde 02/2024; **nenhuma**
      experiência profissional em engenharia de dados, ciência de dados ou BI. Quando a área pedida é a da própria
      vaga (ex.: "experiência em engenharia de dados" numa vaga de engenheiro de dados), marque `"central": true`.

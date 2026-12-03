@@ -1,4 +1,4 @@
-# Estado do projeto (atualizado em 02/12/2026, à tarde)
+# Estado do projeto (atualizado em 03/12/2026, de manhã)
 
 ## Onde estão as coisas
 - Spec: `docs/superpowers/specs/2026-11-20-agente-candidatura-design.md`. Plano da Fase 1:
@@ -124,6 +124,16 @@
   As duas linhas foram marcadas "Descartada" à mão no Notion. Meio período não é filtro (decisão do usuário).
 - Material sob demanda da Qaracter (AI Engineers, programa de formação) nas colunas da linha. `curriculos/dev.md`
   ganhou o projeto "Agentes de IA com LangChain e MCP". O usuário **não** quer o BuscaVagas como projeto no perfil.
+
+## 03/12
+- Ciclo das 08:11 (primeiro com material): 36 analisadas, 15 pré-descartadas, 3 "Envie você", 48 descartadas
+  (8 pela regra nova de presencial), `gravar` 51/51 sem avisos. Material (PDF + apresentação nas colunas) para
+  Avex AI (Cientista de Dados Jr, 100) e FullStack (Forward Deployed AI Engineer, 90, apresentação em inglês);
+  a validação recusou uma vez projetos fora do currículo e o agente corrigiu. Avex: vaga não diz modalidade
+  (localização Goiânia) — usuário confere no LinkedIn.
+- Ajustes: perfil e currículo de dados dizem "curso profissionalizante" (não "especialização") da EBAC;
+  tempo de experiência abaixo da metade do mínimo = `nao` (ex.: Amazon pedia 4+ anos, nota 69); PDF nomeado
+  `Kleiton_Ferreira_Curriculo_<Empresa>.pdf`.
 
 ## Pendências
 - Calibragem da nota: revista em 02/12 (ver acima).
