@@ -122,7 +122,8 @@ def test_ciclo_seleciona_valida_e_anexa_material(tmp_path):
     assert resultados[ok["chave"]]["propriedades"]["Apresentação"].startswith("Olá, equipe.")
     assert "Apresentação" not in resultados[ruim["chave"]]["propriedades"]
     assert (tmp_path / "material" / f"{Path(ok['arquivo']).stem}.md").exists()
-    assert resultados[ok["chave"]]["pdf"].endswith(".pdf") and Path(resultados[ok["chave"]]["pdf"]).exists()
+    pdf = Path(resultados[ok["chave"]]["pdf"])
+    assert pdf.exists() and pdf.name.endswith("_Curriculo_Acme.pdf")
 
 
 def test_regras_material_padrao_desligado_no_fixture():
@@ -145,3 +146,12 @@ def test_pdf_tem_cabecalho_links_e_objetivo():
 def test_objetivo_longo_recusado():
     with pytest.raises(ErroMaterial, match="objetivo"):
         validar_material(material(objetivo="x" * 61), BASES, ANALISE)
+
+
+def test_nome_do_pdf_por_empresa_sem_sobrescrever(tmp_path):
+    from agente.ciclo import _nome_pdf
+    p1 = _nome_pdf(tmp_path, "Kleiton Ferreira", "Sigma Software")
+    assert p1.name == "Kleiton_Ferreira_Curriculo_Sigma_Software.pdf"
+    p1.write_bytes(b"x")
+    assert _nome_pdf(tmp_path, "Kleiton Ferreira", "Sigma Software").name == "Kleiton_Ferreira_Curriculo_Sigma_Software_2.pdf"
+    assert _nome_pdf(tmp_path, "Kleiton Ferreira", "Itaú Unibanco S.A.").name == "Kleiton_Ferreira_Curriculo_Itau_Unibanco_S_A.pdf"

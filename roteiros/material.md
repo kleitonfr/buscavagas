@@ -36,7 +36,7 @@ sempre da mais recente para a mais antiga. Não reescreva essas seções.
 
 - **Nunca** cite tecnologia, ferramenta ou experiência que não esteja em `config/perfil.yaml`. Requisitos da
   vaga com `cobertura: "nao"` na análise **não podem aparecer** no resumo nem na apresentação: o código recusa.
-- Não aumente tempo de experiência, nível de inglês (B1) nem resultados. Use o nome do prêmio como está no
+- Chame o curso da EBAC de "curso profissionalizante" (não é especialização nem pós). Não aumente tempo de experiência, nível de inglês (B1) nem resultados. Use o nome do prêmio como está no
   perfil. Projeto de estudo é de estudo; não diga que foi em produção.
 - Para o que é parcial, seja honesto ("tenho base em…", "venho estudando…"), sem prometer domínio.
 
