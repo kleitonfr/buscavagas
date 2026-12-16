@@ -43,6 +43,18 @@ def _descartar(motivo: str) -> Resultado:
     return Resultado(0, "descartar", motivo)
 
 
+# "Greater Sao Paulo Area", "São Paulo e Região", "Região Metropolitana de Campinas" → a cidade.
+_RUIDO_LOCAL = re.compile(r"\b(greater|area|metropolitan|metropolitana|region|regiao|e regiao|de|da|do)\b")
+
+
+def cidade_base(cidade: str | None) -> str:
+    return " ".join(_RUIDO_LOCAL.sub(" ", normalizar(cidade)).split())
+
+
+def _na_lista(cidade: str | None, lista: list[str]) -> bool:
+    return cidade_base(cidade) in {cidade_base(c) for c in lista}
+
+
 def _filtro_local(modalidade, cidade, smax, regras: Regras) -> str | None:
     """Salário (piso), modalidade e cidade. Devolve o motivo do descarte ou None."""
     piso = regras.salario_minimo_excecao if regras.salario_minimo_excecao is not None else regras.salario_minimo
@@ -50,13 +62,13 @@ def _filtro_local(modalidade, cidade, smax, regras: Regras) -> str | None:
         return f"salário até R$ {smax:.0f} < mínimo R$ {piso}"
     if modalidade == "on-site" and regras.cidades_presencial:
         # Presencial só nas cidades de cidades_presencial (cidade desconhecida não passa).
-        if normalizar(cidade) not in {normalizar(c) for c in regras.cidades_presencial}:
+        if not _na_lista(cidade, regras.cidades_presencial):
             return "presencial fora das cidades aceitas para presencial"
         return None
     if modalidade is not None and modalidade not in regras.modalidades:
         return f"modalidade {modalidade} não aceita"
     if modalidade in ("on-site", "hybrid") and regras.cidades and cidade is not None:
-        if normalizar(cidade) not in {normalizar(c) for c in regras.cidades}:
+        if not _na_lista(cidade, regras.cidades):
             return "presencial/híbrido fora das cidades aceitas"
     return None
 
@@ -151,6 +163,11 @@ def pontuar(vaga: Vaga, analise: Analise, regras: Regras) -> Resultado:
         return _descartar(f"nível {analise.nivel} rejeitado")
     if analise.frente == "fora":
         return _descartar("fora das frentes")
+    # LinkedIn: o anúncio mostra a cidade mas quase nunca a modalidade. Se nem a vaga nem a análise disserem que é
+    # remota ou híbrida e a cidade estiver fora da lista, trata como presencial fora das cidades aceitas.
+    if (modalidade is None and vaga.fonte == "linkedin" and regras.cidades and cidade
+            and normalizar(cidade) not in ("brasil", "brazil") and not _na_lista(cidade, regras.cidades)):
+        return _descartar(f"modalidade não informada e cidade fora das aceitas ({cidade})")
     local = _filtro_local(modalidade, cidade, smax, regras)
     if local:
         return _descartar(local)
