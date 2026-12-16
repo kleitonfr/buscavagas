@@ -255,3 +255,26 @@ def test_presencial_so_nas_cidades_de_presencial():
     assert filtro_previo(vaga(modalidade="hybrid", cidade="São Paulo"), r) is None  # híbrido segue `cidades`
     assert pontuar(vaga(), completo(modalidade="on-site", cidade="São José dos Campos"), r).decisao != "descartar"
     assert pontuar(vaga(), completo(modalidade="on-site", cidade="São Paulo"), r) == Resultado(0, "descartar", motivo)
+
+
+def test_cidade_base_ignora_area_e_regiao():
+    from agente.nota import cidade_base
+    for local in ("Greater Sao Paulo Area", "São Paulo e Região", "Região Metropolitana de São Paulo", "SAO PAULO"):
+        assert cidade_base(local) == "sao paulo", local
+
+
+def test_linkedin_sem_modalidade_fora_das_cidades_descarta():
+    r = replace(REGRAS, cidades=["São Paulo", "Campinas"])
+    li = dict(fonte="linkedin", id_fonte="9", url="https://www.linkedin.com/jobs/view/9", destino="desconhecido")
+    sem_mod = completo(modalidade=None)
+    fora = pontuar(vaga(cidade="Vitória", **li), sem_mod, r)
+    assert fora == Resultado(0, "descartar", "modalidade não informada e cidade fora das aceitas (Vitória)")
+    assert pontuar(vaga(cidade="Greater Sao Paulo Area", **li), sem_mod, r).decisao != "descartar"
+    assert pontuar(vaga(cidade=None, **li), sem_mod, r).decisao != "descartar"           # local "Brasil"
+    assert pontuar(vaga(cidade="Vitória", **li), completo(modalidade="remote"), r).decisao != "descartar"
+    assert pontuar(vaga(cidade="Vitória"), sem_mod, r).decisao != "descartar"            # Gupy: regra não se aplica
+
+
+def test_hibrido_na_grande_sao_paulo_passa():
+    r = replace(REGRAS, cidades=["São Paulo"])
+    assert filtro_previo(vaga(modalidade="hybrid", cidade="Greater Sao Paulo Area"), r) is None

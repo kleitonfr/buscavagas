@@ -1,4 +1,4 @@
-# Estado do projeto (atualizado em 03/12/2026, de manhã)
+# Estado do projeto (atualizado em 16/12/2026)
 
 ## Onde estão as coisas
 - Spec: `docs/superpowers/specs/2026-11-20-agente-candidatura-design.md`. Plano da Fase 1:
@@ -134,6 +134,15 @@
 - Ajustes: perfil e currículo de dados dizem "curso profissionalizante" (não "especialização") da EBAC;
   tempo de experiência abaixo da metade do mínimo = `nao` (ex.: Amazon pedia 4+ anos, nota 69); PDF nomeado
   `Kleiton_Ferreira_Curriculo_<Empresa>.pdf`.
+
+## 06 a 16/12
+- Rotina só em dias úteis (cron `0 11,16 * * 1-5`, alterado pelo usuário em 06/12).
+- 16/12: vagas do LinkedIn com nota alta em cidades fora da lista passavam porque o anúncio não diz a modalidade
+  (o campo workType do Apify vem vazio). Regra nova em `pontuar`: LinkedIn sem modalidade (nem na análise) e
+  cidade fora de `cidades` → descartada. "Greater Sao Paulo Area"/"São Paulo e Região" agora contam como São Paulo
+  (`cidade_base`). 12 linhas abertas foram marcadas "Descartada" à mão (inclui as 2 da EY "Exclusiva PCD" de 30/11).
+- **Em aberto (perguntas ao usuário):** faixa salarial (link de pesquisa por vaga + colunas Salário mín/máx +
+  salário informado pela vaga; Glassdoor automático não cobre o Brasil) e busca de 72 h no LinkedIn às segundas.
 
 ## Pendências
 - Calibragem da nota: revista em 02/12 (ver acima).
