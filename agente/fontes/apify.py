@@ -63,12 +63,22 @@ def _motivo(erro: Exception) -> str:
     return f"{type(erro).__name__}: {str(erro)[:80]}"
 
 
+def url_busca(termo: str, local: str, horas: int) -> str:
+    """URL de busca do LinkedIn com janela em horas (o actor só aceita 24 h, 7 ou 30 dias em publishedAt)."""
+    return f"{linkedin.BASE}/jobs/search/?" + urllib.parse.urlencode(
+        {"keywords": termo, "location": local, "f_TPR": f"r{horas * 3600}", "sortBy": "DD"})
+
+
 def buscar(termos: list[str], local: str, vistas: set[str], *, token: str, max_itens: int, max_usd: float,
-           abrir: Callable = urllib.request.urlopen) -> tuple[list[Vaga], list[str]]:
-    """Uma execução do actor com todos os termos: vagas publicadas nas últimas 24 h."""
+           horas: int = 24, abrir: Callable = urllib.request.urlopen) -> tuple[list[Vaga], list[str]]:
+    """Uma execução do actor com todos os termos: vagas publicadas nas últimas `horas` horas."""
     parametros = urllib.parse.urlencode({"timeout": ESPERA_SEGUNDOS, "maxTotalChargeUsd": max_usd})
-    entrada = {"keyword": termos, "locations": [local], "publishedAt": "r86400",
-               "maxItems": max_itens, "saveOnlyUniqueItems": True}
+    if horas == 24:
+        entrada = {"keyword": termos, "locations": [local], "publishedAt": "r86400",
+                   "maxItems": max_itens, "saveOnlyUniqueItems": True}
+    else:  # janela fora das opções do actor: URLs de busca do próprio LinkedIn (testado em 17/12)
+        entrada = {"startUrls": [{"url": url_busca(t, local, horas)} for t in termos],
+                   "maxItems": max_itens, "saveOnlyUniqueItems": True}
     pedido = urllib.request.Request(
         f"{URL}?{parametros}", json.dumps(entrada).encode("utf-8"),
         {"Content-Type": "application/json", "Authorization": f"Bearer {token}"})
@@ -99,7 +109,9 @@ def escolher(regras: Regras, agora: datetime, ambiente: Mapping[str, str]) -> Ca
             return vagas, ["linkedin (apify: APIFY_TOKEN ausente)"] + falhas
         if agora.hour >= HORA_LIMITE:
             return [], []
+        # Segunda-feira: a rotina não roda no fim de semana, então olha 72 h para pegar sábado e domingo.
+        horas = 72 if agora.weekday() == 0 else 24
         return buscar(termos, regras.apify_local, vistas, token=token,
-                      max_itens=regras.apify_max_itens, max_usd=regras.apify_max_usd)
+                      max_itens=regras.apify_max_itens, max_usd=regras.apify_max_usd, horas=horas)
 
     return buscar_do_ciclo

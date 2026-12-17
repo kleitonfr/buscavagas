@@ -94,7 +94,11 @@ def test_escolher_usa_apify_so_de_manha(monkeypatch):
     regras = _regras(apify_max_itens=50, apify_max_usd=0.1, apify_local="Brazil")
     ambiente = {"APIFY_TOKEN": "t"}
     apify.escolher(regras, datetime(2026, 11, 30, 8, 5), ambiente)(["PHP"], "Brasil", set(), max_detalhes=40)
-    assert chamadas == [((["PHP"], "Brazil", set()), {"token": "t", "max_itens": 50, "max_usd": 0.1})]
+    # 30/11/2026 é segunda-feira: janela de 72 h; terça volta a 24 h.
+    assert chamadas == [((["PHP"], "Brazil", set()), {"token": "t", "max_itens": 50, "max_usd": 0.1, "horas": 72})]
+    apify.escolher(regras, datetime(2026, 12, 1, 8, 5), ambiente)(["PHP"], "Brasil", set(), max_detalhes=40)
+    assert chamadas[1][1]["horas"] == 24
+    chamadas.pop()
     tarde = apify.escolher(regras, datetime(2026, 11, 30, 13, 10), ambiente)
     assert tarde(["PHP"], "Brasil", set(), max_detalhes=40) == ([], []) and len(chamadas) == 1
 
@@ -125,3 +129,21 @@ def test_cli_preparar_usa_a_fonte_escolhida(monkeypatch, tmp_path):
     monkeypatch.setattr(ciclo, "ler_vistas", lambda *a, **k: 0)
     assert ciclo.main(["preparar", "--trabalho", str(tmp_path), "--config", str(FIX)]) == 0
     assert recebido == {"buscar_linkedin": marcador}
+
+
+def test_buscar_72h_usa_urls_de_busca_do_linkedin():
+    pedidos = []
+
+    def abrir(req, timeout):
+        pedidos.append(req)
+        return io.BytesIO(json.dumps([item()]).encode("utf-8"))
+
+    vagas, falhas = apify.buscar(["analista de dados", "PHP"], "Brazil", set(), token="t", max_itens=50,
+                                 max_usd=0.1, horas=72, abrir=abrir)
+    assert falhas == [] and len(vagas) == 1
+    entrada = json.loads(pedidos[0].data)
+    assert set(entrada) == {"startUrls", "maxItems", "saveOnlyUniqueItems"} and entrada["maxItems"] == 50
+    urls = [u["url"] for u in entrada["startUrls"]]
+    assert urls[0] == ("https://www.linkedin.com/jobs/search/?keywords=analista+de+dados&location=Brazil"
+                       "&f_TPR=r259200&sortBy=DD")
+    assert "keywords=PHP" in urls[1]
