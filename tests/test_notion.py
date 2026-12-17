@@ -119,7 +119,7 @@ def test_gravar_cria_linhas_no_data_source(tmp_path):
     _resultados(tmp_path, ["gupy:1", "gupy:2"])
     f = Falso({"id": "p1"}, {"id": "p2"})
     r = gravar(tmp_path, REGRAS, cliente(f))
-    assert r == {"resultados": 2, "criadas": 2, "ja_gravadas": 0, "faltam": 0, "erros": [], "avisos": []}
+    assert r == {"resultados": 2, "criadas": 2, "ja_gravadas": 0, "faltam": 0, "erros": [], "avisos": [], "antigas_descartadas": 0}
     assert f.corpo(0)["parent"] == {"type": "data_source_id", "data_source_id": "ds-1"}
     assert f.corpo(1)["properties"]["Chave"]["rich_text"][0]["text"]["content"] == "gupy:2"
     assert json.loads((tmp_path / "gravadas.json").read_text()) == ["gupy:1", "gupy:2"]
@@ -132,7 +132,7 @@ def test_gravar_de_novo_nao_duplica_e_continua_de_onde_parou(tmp_path):
     assert (r["criadas"], r["faltam"]) == (1, 2) and r["erros"] == ["gupy:2: HTTP 400 validation"]
     f = Falso({"id": "p2"}, {"id": "p3"})
     r = gravar(tmp_path, REGRAS, cliente(f))
-    assert r == {"resultados": 3, "criadas": 2, "ja_gravadas": 1, "faltam": 0, "erros": [], "avisos": []}
+    assert r == {"resultados": 3, "criadas": 2, "ja_gravadas": 1, "faltam": 0, "erros": [], "avisos": [], "antigas_descartadas": 0}
     assert [f.corpo(i)["properties"]["Chave"]["rich_text"][0]["text"]["content"] for i in (0, 1)] == ["gupy:2", "gupy:3"]
 
 
@@ -179,3 +179,23 @@ def test_gravar_sem_pdf_quando_upload_falha(tmp_path):
     r = gravar(tmp_path, REGRAS, cliente(f))
     assert r["criadas"] == 1 and "PDF não anexado" in r["avisos"][0]
     assert "children" not in f.corpo(1) and "Currículo" not in f.corpo(1)["properties"]
+
+
+def test_gravar_descarta_antigas_nao_enviadas(tmp_path):
+    (tmp_path / "resultados.json").write_text("[]", encoding="utf-8")
+    regras = replace(REGRAS, limpeza_dias=15)
+    f = Falso({"results": [{"id": "a1"}, {"id": "a2"}], "has_more": False}, {"id": "a1"}, {"id": "a2"})
+    r = gravar(tmp_path, regras, cliente(f), date(2026, 12, 17))
+    assert r["antigas_descartadas"] == 2
+    filtro = f.corpo(0)["filter"]["and"]
+    assert filtro[0] == {"property": "Encontrada", "date": {"before": "2026-12-02"}}
+    assert filtro[1] == {"property": "Enviada", "checkbox": {"equals": False}}
+    assert f.pedidos[1].full_url.endswith("/pages/a1") and f.pedidos[1].get_method() == "PATCH"
+    assert f.corpo(1)["properties"]["Status"] == {"select": {"name": "Descartada"}}
+
+
+def test_falha_na_limpeza_vira_aviso(tmp_path):
+    (tmp_path / "resultados.json").write_text("[]", encoding="utf-8")
+    f = Falso(erro_http(400, {"message": "ruim"}))
+    r = gravar(tmp_path, replace(REGRAS, limpeza_dias=15), cliente(f), date(2026, 12, 17))
+    assert r["antigas_descartadas"] == 0 and "limpeza" in r["avisos"][0]

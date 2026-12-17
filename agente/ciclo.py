@@ -182,7 +182,7 @@ def ler_vistas(trabalho: Path, regras: Regras, hoje: date, cliente: Cliente) -> 
     return linhas
 
 
-def gravar(trabalho: Path, regras: Regras, cliente: Cliente) -> dict:
+def gravar(trabalho: Path, regras: Regras, cliente: Cliente, hoje: date | None = None) -> dict:
     """Cria no Notion as linhas de resultados.json. Rodar de novo não duplica: pula as já gravadas."""
     trabalho = Path(trabalho)
     resultados = _ler_json(trabalho / "resultados.json", [])
@@ -205,8 +205,17 @@ def gravar(trabalho: Path, regras: Regras, cliente: Cliente) -> dict:
                 continue
             item["propriedades"]["Currículo"] = {"id": fid, "name": Path(item["pdf"]).name}
     criadas, erros = cliente.criar_linhas(regras.notion_data_source_id, resultados, ja, registrar)
+    # Limpeza: vagas abertas antigas e não enviadas viram "Descartada". Falha aqui não derruba o ciclo.
+    antigas = 0
+    if regras.limpeza_dias > 0 and hoje is not None and not erros:
+        try:
+            antigas = cliente.descartar_antigas(
+                regras.notion_data_source_id, hoje - timedelta(days=regras.limpeza_dias),
+                f"vaga antiga (encontrada há mais de {regras.limpeza_dias} dias, não enviada)")
+        except ErroNotion as e:
+            avisos.append(f"limpeza de vagas antigas falhou ({e})")
     return {"resultados": len(resultados), "criadas": criadas, "ja_gravadas": antes,
-            "faltam": len(resultados) - len(ja), "erros": erros, "avisos": avisos}
+            "faltam": len(resultados) - len(ja), "erros": erros, "avisos": avisos, "antigas_descartadas": antigas}
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -241,7 +250,7 @@ def main(argv: list[str] | None = None) -> int:
     elif args.comando == "gravar":
         regras = carregar_regras(config / "regras.yaml")
         try:
-            r = gravar(trabalho, regras, Cliente(os.environ.get("NOTION_TOKEN", "")))
+            r = gravar(trabalho, regras, Cliente(os.environ.get("NOTION_TOKEN", "")), hoje)
         except ErroNotion as e:
             print(f"ERRO notion (gravar): {e}")
             return 2

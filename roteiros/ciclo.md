@@ -35,7 +35,8 @@ completar o ciclo.
    novo; o que continuar inválido fica sem material (não é falha do ciclo). Se faltar limite de uso, pule o
    material: as linhas são gravadas sem ele.
 7. `python -m agente.ciclo gravar` — cria no Notion uma linha por item de `trabalho/resultados.json`. Leia a
-   saída: `faltam` deve ser 0 e `erros` vazio. Se vier `ERRO notion` ou `erros` não vazio, rode o comando
+   saída: `faltam` deve ser 0 e `erros` vazio. `antigas_descartadas` é a limpeza automática de vagas abertas
+   antigas e não enviadas (só informe o número; aviso de limpeza não é falha). Se vier `ERRO notion` ou `erros` não vazio, rode o comando
    **mais uma vez** (ele pula as linhas já criadas, não duplica); se falhar de novo, trate como falha.
    Não crie, altere nem apague linhas pelo conector.
 8. `python -m agente.ciclo resumo --enviar` — envia o resumo ao Telegram. Na resposta final, use as contagens
