@@ -142,7 +142,8 @@
   cidade fora de `cidades` → descartada. "Greater Sao Paulo Area"/"São Paulo e Região" agora contam como São Paulo
   (`cidade_base`). 12 linhas abertas foram marcadas "Descartada" à mão (inclui as 2 da EY "Exclusiva PCD" de 30/11).
 - Faixa salarial: o usuário **não** quer coluna salarial (decidido em 17/12).
-- **Em aberto:** busca de 72 h no LinkedIn às segundas (sem resposta).
+- Às segundas o Apify busca as últimas 72 h (URLs de busca do LinkedIn com `f_TPR=r259200`, pois o actor só aceita
+  24 h/7/30 dias em `publishedAt`); demais dias, 24 h. Testado em 17/12 (2 execuções de teste, ~US$ 0,05).
 
 ## 17/12
 - Ciclo 08:05: 28 analisadas, 24 pré-descartadas, 5 "Envie você", 1 fila, 46 descartadas; 4 materiais; regra de
