@@ -31,6 +31,10 @@ Leia antes:
    - O perfil **não tem nível** de habilidade. Não julgue cobertura por "básico/avançado"; só pelo que a
      habilidade é e pela evidência registrada.
    - `nao`: qualquer dúvida. `habilidade_id` = `null`.
+   - **Experiência profissional prévia** (tempo na área, função ou setor: "1–3 anos em engenharia de dados",
+     "experiência como analista de negócios", "experiência prévia em bancos"): marque `"experiencia": true` no
+     requisito. Se for obrigatório e a cobertura for `nao`, **a vaga é descartada**. Experiência genérica que o
+     perfil cobre ("experiência com SQL" = habilidade, não experiência profissional) não leva a marca.
    - **Tempo de experiência** ("1–3 anos em engenharia de dados", "3+ years as developer"): é requisito
      **obrigatório** e conta só experiência **profissional** na área pedida, pelos períodos de `experiencias` em
      `config/perfil.yaml` (estudo, curso e projeto pessoal não contam). Use o mínimo da faixa ("1–3 anos" = 1 ano)
@@ -76,7 +80,9 @@ Exatamente as chaves de `tests/fixtures/analise_valida.json`:
   "nivel": "junior",
   "requisitos": [
     {"texto": "SQL", "obrigatorio": true, "cobertura": "sim", "habilidade_id": "sql"},
-    {"texto": "Delta Lake", "obrigatorio": true, "cobertura": "nao", "habilidade_id": null}
+    {"texto": "Delta Lake", "obrigatorio": true, "cobertura": "nao", "habilidade_id": null},
+    {"texto": "1 ano de experiência em análise de dados", "obrigatorio": false, "cobertura": "nao",
+     "habilidade_id": null, "experiencia": true}
   ],
   "sinais_carreira": ["Auxílio Educação"],
   "modalidade": "remote",

@@ -163,6 +163,10 @@ def pontuar(vaga: Vaga, analise: Analise, regras: Regras) -> Resultado:
         return _descartar(f"nível {analise.nivel} rejeitado")
     if analise.frente == "fora":
         return _descartar("fora das frentes")
+    # Experiência profissional obrigatória que o perfil não tem (tempo na área, função ou setor): descarta.
+    sem_exp = [r.texto for r in analise.requisitos if r.experiencia and r.obrigatorio and r.cobertura == "nao"]
+    if sem_exp:
+        return _descartar("exige experiência que o perfil não tem: " + "; ".join(sem_exp)[:150])
     # LinkedIn: o anúncio mostra a cidade mas quase nunca a modalidade. Se nem a vaga nem a análise disserem que é
     # remota ou híbrida e a cidade estiver fora da lista, trata como presencial fora das cidades aceitas.
     if (modalidade is None and vaga.fonte == "linkedin" and regras.cidades and cidade

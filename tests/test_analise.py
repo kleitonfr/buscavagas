@@ -87,3 +87,10 @@ def test_afirmativa_padrao_e_valores():
     dados["afirmativa"] = "talvez"
     with pytest.raises(ErroAnalise):
         validar_analise(dados, PERFIL)
+
+
+def test_requisito_experiencia_opcional():
+    dados = _valida()
+    dados["requisitos"][2]["experiencia"] = True
+    a = validar_analise(dados, PERFIL)
+    assert a.requisitos[2].experiencia is True and a.requisitos[0].experiencia is False
