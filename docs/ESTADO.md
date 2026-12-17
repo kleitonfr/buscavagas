@@ -1,4 +1,4 @@
-# Estado do projeto (atualizado em 16/12/2026)
+# Estado do projeto (atualizado em 17/12/2026)
 
 ## Onde estão as coisas
 - Spec: `docs/superpowers/specs/2026-11-20-agente-candidatura-design.md`. Plano da Fase 1:
@@ -141,8 +141,17 @@
   (o campo workType do Apify vem vazio). Regra nova em `pontuar`: LinkedIn sem modalidade (nem na análise) e
   cidade fora de `cidades` → descartada. "Greater Sao Paulo Area"/"São Paulo e Região" agora contam como São Paulo
   (`cidade_base`). 12 linhas abertas foram marcadas "Descartada" à mão (inclui as 2 da EY "Exclusiva PCD" de 30/11).
-- **Em aberto (perguntas ao usuário):** faixa salarial (link de pesquisa por vaga + colunas Salário mín/máx +
-  salário informado pela vaga; Glassdoor automático não cobre o Brasil) e busca de 72 h no LinkedIn às segundas.
+- Faixa salarial: o usuário **não** quer coluna salarial (decidido em 17/12).
+- **Em aberto:** busca de 72 h no LinkedIn às segundas (sem resposta).
+
+## 17/12
+- Ciclo 08:05: 28 analisadas, 24 pré-descartadas, 5 "Envie você", 1 fila, 46 descartadas; 4 materiais; regra de
+  cidade descartou 5 (BH, Recife, Joinville, RN).
+- Coluna **Enviada** (caixa) no banco; a visão "✋ Envie você" esconde as marcadas.
+- **Filtro de experiência**: requisito com `"experiencia": true` (experiência profissional prévia: tempo, função ou
+  setor), obrigatório e com cobertura `nao` → vaga descartada ("exige experiência que o perfil não tem: …").
+- 20 vagas abertas encontradas antes de 02/12 e não enviadas → "Descartada" ("vaga antiga"), feito à mão.
+- Skills da Gupy disponíveis na sessão: analise-de-curriculo, radar-de-vagas, guia-de-triagem.
 
 ## Pendências
 - Calibragem da nota: revista em 02/12 (ver acima).

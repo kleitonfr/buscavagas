@@ -278,3 +278,16 @@ def test_linkedin_sem_modalidade_fora_das_cidades_descarta():
 def test_hibrido_na_grande_sao_paulo_passa():
     r = replace(REGRAS, cidades=["São Paulo"])
     assert filtro_previo(vaga(modalidade="hybrid", cidade="Greater Sao Paulo Area"), r) is None
+
+
+def test_experiencia_obrigatoria_nao_coberta_descarta():
+    exp = Requisito(texto="3 anos em engenharia de dados", obrigatorio=True, cobertura="nao",
+                    habilidade_id=None, experiencia=True)
+    a = completo()
+    a.requisitos = a.requisitos + [exp]
+    assert pontuar(vaga(), a, REGRAS) == Resultado(
+        0, "descartar", "exige experiência que o perfil não tem: 3 anos em engenharia de dados")
+    exp.obrigatorio = False  # desejável: só pesa na nota
+    assert pontuar(vaga(), a, REGRAS).decisao != "descartar"
+    exp.obrigatorio, exp.cobertura, exp.habilidade_id = True, "parcial", "php"  # tem parte: não descarta
+    assert pontuar(vaga(), a, REGRAS).decisao != "descartar"

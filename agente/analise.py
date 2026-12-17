@@ -26,6 +26,7 @@ class Requisito:
     cobertura: str
     habilidade_id: str | None
     central: bool = False  # requisito que define a vaga (ex.: a linguagem principal); só em obrigatório
+    experiencia: bool = False  # pede experiência profissional prévia (tempo, função ou setor)
 
 
 @dataclass
@@ -80,6 +81,7 @@ def validar_analise(dados: dict, perfil: Perfil) -> Analise:
             cobertura=cobertura,
             habilidade_id=hid,
             central=central,
+            experiencia=bool(r.get("experiencia", False)),
         ))
 
     modalidade = dados.get("modalidade")
