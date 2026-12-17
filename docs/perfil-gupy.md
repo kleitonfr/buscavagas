@@ -188,7 +188,7 @@ No fim da descrição da Experiência 1, troque "GitHub: github.com/kleitonfr" p
 - README do GitHub: incluir o curso da EBAC, o repositório `apache-spark-rdd`, a experiência de Agente
   Administrativo (relatório de 42 h automatizado) e uma linha sobre IA e automação (n8n, MCP, LangChain).
 - LinkedIn: inglês como "Limited working proficiency" (B1), igual à Gupy.
-- `config/perfil.yaml`: juntar "Barbearia App" e "Sistema de agendamento" num projeto só; na iniciação científica,
+- `config/perfil.yaml` e currículos (corrigidos em 17/12): "Barbearia App" e "Sistema de agendamento" viraram um projeto só; na iniciação científica,
   o artigo foi para o **ENANGRAD** (o SemeAd foi o TCC).
 
 ---

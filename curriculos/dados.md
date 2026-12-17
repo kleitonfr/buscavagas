@@ -45,7 +45,8 @@ Comunicação clara de números e resultados para áreas não técnicas · resol
 - Linux Fundamentos — FIAP, 40h (04/2022)
 
 ## Pesquisa
-- Bolsista de Iniciação Científica — CNPq (07/2019 – 06/2020); artigo apresentado no SemeAd, FEA-USP (11/2021)
+- Bolsista de Iniciação Científica — CNPq (07/2019 – 06/2020): questionário com mais de 150 participantes e análise dos dados; artigo aprovado no 31º ENANGRAD
+- TCC de Processos Gerenciais aprovado e apresentado no SemeAd, FEA-USP (11/2021)
 
 ## Idiomas
 Inglês (B1, intermediário)

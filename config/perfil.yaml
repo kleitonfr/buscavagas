@@ -209,17 +209,17 @@ experiencias:
   - titulo: Bolsista de Iniciação Científica
     onde: CNPq (IFSP)
     periodo: 07/2019 – 06/2020
-    descricao: "Pesquisa acadêmica durante Processos Gerenciais; artigos aprovados e apresentados em congressos científicos (ex.: SemeAd, FEA-USP, 11/2021)."
+    descricao: "Pesquisa com bolsa CNPq durante Processos Gerenciais: questionário com mais de 150 participantes, tratamento e análise dos dados; artigo aprovado no 31º ENANGRAD (ANGRAD)."
   - titulo: Estagiário em Administração
     onde: Prefeitura de Caraguatatuba
     periodo: 05/2019 – 05/2021
     descricao: "Análise de documentos, registro em Excel e alimentação de banco de dados."
 
 projetos:
-  - titulo: Barbearia App (agendamento multi-tenant)
-    onde: Projeto pessoal (em andamento)
-    periodo: 2026 – atual
-    descricao: "Laravel multi-tenant com UUID e soft delete, Actions, regra de celular brasileiro, horário de funcionamento e bloqueios de agenda, testes em Pest."
+  - titulo: Sistema de agendamento (Barbearia App)
+    onde: Projeto pessoal (em andamento, repositório barbearia)
+    periodo: 2025 – atual
+    descricao: "Laravel multi-tenant com UUID e soft delete; Services, DTO, Enums e Actions; horário de funcionamento, feriados e bloqueios de agenda; lembretes automáticos, WhatsApp, auditoria; relatórios gerenciais cobertos por testes em Pest."
   - titulo: Estratégia Digital
     onde: Secretaria de Tecnologia, Prefeitura de Caraguatatuba (produção)
     descricao: "Portal oficial da Secretaria de Tecnologia que apresenta a transformação digital do município."
@@ -231,10 +231,6 @@ projetos:
     onde: Prefeitura de Caraguatatuba (produção)
     periodo: 2025 – atual
     descricao: "~22 migrations, 3 perfis de acesso, versionamento, auditoria, CronJob e 14 documentos técnicos."
-  - titulo: Sistema de agendamento
-    onde: Projeto pessoal
-    periodo: 2025 – 2026
-    descricao: "Laravel com Services, DTO e Enums; lembretes automáticos, WhatsApp, auditoria; relatórios cobertos por testes em Pest."
   - titulo: Nest Florestal
     onde: Projeto de extensão (IFSP)
     periodo: 2026
@@ -291,7 +287,8 @@ premios:
   - {titulo: "Prêmio InovaCidade – categoria Iniciativas (Portal LGPD360)", emissor: Instituto Smart City Business America, data: 06/2026}
 
 publicacoes:
-  - {titulo: "Relações entre cultura empreendedora e sociedade do cansaço: diagnóstico e sintomas em tempos de pandemia", evento: "SemeAd (FEA-USP)", data: 11/2021}
+  - {titulo: "Relações entre cultura empreendedora e sociedade do cansaço: diagnóstico e sintomas em tempos de pandemia", evento: "SemeAd (FEA-USP), TCC de Processos Gerenciais", data: 11/2021}
+  - {titulo: "Artigo da iniciação científica (CNPq)", evento: "31º ENANGRAD (ANGRAD)"}
 
 # Fatos para texto de apresentação e entrevistas (fonte: Roteiro de Entrevista no Notion, confirmados pelo usuário).
 destaques:

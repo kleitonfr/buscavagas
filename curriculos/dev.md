@@ -26,9 +26,8 @@ Comunicação clara com áreas não técnicas · resolução de problemas e aná
 
 ## Projetos
 - **Agentes de IA com LangChain e MCP** (estudo, 2026) — agente em Python que carrega ferramentas de um servidor MCP próprio; agente com LangChain e Claude.
-- **Barbearia App** (pessoal, em andamento) — Laravel multi-tenant com UUID, soft delete, Actions e testes em Pest; agenda com horário de funcionamento e bloqueios.
+- **Sistema de agendamento (Barbearia App)** (pessoal, em andamento) — Laravel multi-tenant com UUID e soft delete, camada de Services, DTOs, Enums e Actions; agenda com horário de funcionamento e bloqueios; testes automatizados com Pest.
 - **Portfólio pessoal** — Laravel, Tailwind e Vite, com Docker próprio e CI/CD via GitHub Actions.
-- **Sistema de agendamento** (pessoal) — Laravel com camada de Services, DTOs e Enums, e testes automatizados com Pest.
 
 ## Formação
 - Análise e Desenvolvimento de Sistemas (CST) — IFSP — cursando (previsão 07/2027)
