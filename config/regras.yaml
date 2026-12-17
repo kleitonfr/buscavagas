@@ -96,3 +96,8 @@ afirmativas:
 material:
   nota_minima: 75
   max_por_ciclo: 8
+
+# Limpeza a cada ciclo: vagas abertas não marcadas como "Enviada" e encontradas há mais de `dias` dias
+# passam para "Descartada" ("vaga antiga"). As linhas ficam no banco (memória de vistas). 0 desliga.
+limpeza:
+  dias: 15

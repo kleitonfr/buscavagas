@@ -151,6 +151,8 @@
 - **Filtro de experiência**: requisito com `"experiencia": true` (experiência profissional prévia: tempo, função ou
   setor), obrigatório e com cobertura `nao` → vaga descartada ("exige experiência que o perfil não tem: …").
 - 20 vagas abertas encontradas antes de 02/12 e não enviadas → "Descartada" ("vaga antiga"), feito à mão.
+- **Limpeza automática** (`limpeza.dias: 15`): o `gravar` passa "Descartada" as vagas abertas não enviadas com mais
+  de 15 dias; falha vira aviso.
 - Skills da Gupy disponíveis na sessão: analise-de-curriculo, radar-de-vagas, guia-de-triagem.
 
 ## Pendências

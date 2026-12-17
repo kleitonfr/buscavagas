@@ -148,6 +148,25 @@ class Cliente:
             raise ErroNotion(f"upload com status {enviado.get('status')!r}")
         return r["id"]
 
+    def descartar_antigas(self, data_source_id: str, antes_de: date, motivo: str) -> int:
+        """Marca "Descartada" as linhas abertas, não enviadas, com Encontrada < antes_de. Devolve quantas."""
+        filtro = {"and": [
+            {"property": "Encontrada", "date": {"before": antes_de.isoformat()}},
+            {"property": "Enviada", "checkbox": {"equals": False}},
+            {"or": [{"property": "Status", "select": {"equals": s}} for s in ("Envie você", "Fila automática")]}]}
+        ids, corpo = [], {"page_size": 100, "filter": filtro}
+        while True:
+            r = self.chamar("POST", f"/data_sources/{data_source_id}/query", corpo)
+            ids += [p["id"] for p in r.get("results", [])]
+            if not r.get("has_more"):
+                break
+            corpo = {**corpo, "start_cursor": r["next_cursor"]}
+        for n, pid in enumerate(ids):
+            if n:
+                self._dormir(PAUSA_ENTRE_CRIACOES)
+            self.chamar("PATCH", f"/pages/{pid}", {"properties": para_api({"Status": "Descartada", "Motivo": motivo})})
+        return len(ids)
+
     def criar_linha(self, data_source_id: str, props: dict, filhos: list[dict] | None = None) -> str:
         corpo = {"parent": {"type": "data_source_id", "data_source_id": data_source_id},
                  "properties": para_api(props)}

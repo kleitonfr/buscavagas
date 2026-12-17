@@ -94,6 +94,9 @@ class Regras:
     # Material por vaga (etapa 3): só "Envie você" com nota >= material_nota_minima, até material_max por ciclo.
     material_nota_minima: int = 75
     material_max: int = 0
+    # Vagas abertas ("Envie você"/"Fila automática") não enviadas, encontradas há mais de N dias, viram
+    # "Descartada" a cada ciclo (0 desliga).
+    limpeza_dias: int = 0
 
 
 def _ler_yaml(caminho: Path) -> dict:
@@ -195,6 +198,7 @@ def carregar_regras(caminho: Path) -> Regras:
         afirmativa_nao_exclusiva=[normalizar(t) for t in (afirmativas.get("nao_exclusiva") or [])],
         material_nota_minima=int(material.get("nota_minima", 75)),
         material_max=int(material.get("max_por_ciclo", 0)),
+        limpeza_dias=int((d.get("limpeza") or {}).get("dias", 0)),
     )
 
 
