@@ -149,11 +149,11 @@ habilidades:
   - id: formacao_superior
     nome: Ensino superior completo
     sinonimos: [superior completo, graduação completa, tecnólogo]
-    evidencia: "Tecnologia em Processos Gerenciais (CST, IFSP), concluído em 07/2021 — área de gestão, não de TI"
+    evidencia: "Tecnologia em Processos Gerenciais (IFSP), concluído em 07/2021 — área de gestão, não de TI"
   - id: graduacao_ti
     nome: Graduação em TI em andamento
     sinonimos: [cursando ADS, Análise e Desenvolvimento de Sistemas, superior em andamento, cursando tecnologia]
-    evidencia: "Análise e Desenvolvimento de Sistemas (CST, IFSP), cursando, conclusão prevista em 07/2027"
+    evidencia: "Análise e Desenvolvimento de Sistemas (IFSP), cursando, conclusão prevista em 07/2027"
 
   # --- Soft skills ---
   - id: comunicacao
@@ -249,7 +249,7 @@ projetos:
     descricao: "Laravel, Dockerfile multi-stage e pipeline no GitHub Actions com deploy no GitHub Pages."
 
 formacao:
-  - titulo: Análise e Desenvolvimento de Sistemas (CST)
+  - titulo: Análise e Desenvolvimento de Sistemas
     onde: IFSP
     periodo: 03/2022 – 07/2027 (previsto)
     descricao: "Cursando."
@@ -257,7 +257,7 @@ formacao:
     onde: EBAC
     periodo: 02/2025 – 02/2027 (previsto)
     descricao: "Cursando: Python, Pandas, estatística, regressão, PySpark."
-  - titulo: Tecnologia em Processos Gerenciais (CST)
+  - titulo: Tecnologia em Processos Gerenciais
     onde: IFSP
     periodo: 02/2019 – 07/2021
     descricao: "Concluído: estatística, matemática financeira."

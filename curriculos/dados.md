@@ -2,7 +2,7 @@
 **Análise de Dados · Desenvolvimento Full Stack** — Caraguatatuba – SP · (12) 99796-8787 · kleiton.sfr@gmail.com · linkedin.com/in/kleiton-ferreira · github.com/kleitonfr · kleitonfr.github.io/portfolio
 
 ## Resumo
-Analista com experiência em dados e automação de relatórios em Excel, e desenvolvedor de sistemas institucionais com PHP/Laravel e SQL na Prefeitura de Caraguatatuba. Cursando Análise de Dados (curso profissionalizante, EBAC: Python, SQL, visualização). Graduando em Análise e Desenvolvimento de Sistemas (IFSP, previsão 07/2027).
+Analista com experiência em dados e automação de relatórios em Excel, e desenvolvedor de sistemas institucionais com PHP/Laravel e SQL na Prefeitura de Caraguatatuba. Cursando Análise de Dados (curso profissionalizante, EBAC: Python, SQL, visualização). Tecnólogo em Processos Gerenciais (IFSP, concluído) e graduando em Análise e Desenvolvimento de Sistemas (IFSP, previsão 07/2027).
 
 ## Competências
 - **Dados:** SQL, MySQL, PostgreSQL, Excel avançado (Tabelas Dinâmicas, macros, dashboards), Python (Pandas, Plotly, Dash), análise exploratória, tratamento e qualidade de dados, estatística
@@ -31,9 +31,9 @@ Comunicação clara de números e resultados para áreas não técnicas · resol
 - **Sistema de Mapeamento LGPD (ROPA/RIPD)** (produção) — PHP 8.2, Laravel 12, MySQL; perfis de acesso, versionamento e auditoria.
 
 ## Formação
-- Análise e Desenvolvimento de Sistemas (CST) — IFSP — cursando (previsão 07/2027)
+- Análise e Desenvolvimento de Sistemas — IFSP — cursando (previsão 07/2027)
 - Análise de Dados (profissionalizante) — EBAC — cursando (previsão 02/2027)
-- Tecnologia em Processos Gerenciais (CST) — IFSP — concluído (2021)
+- Tecnologia em Processos Gerenciais — IFSP — concluído (07/2021)
 
 ## Certificações e cursos
 - Agentic AI Certified Foundations Associate — Oracle (10/2026)
