@@ -53,7 +53,6 @@ agendamento são o mesmo repositório; a STII não usa Scrum/Kanban.
 > 3 perfis de acesso com permissões por unidade.
 > • Automação: conversor de arquivos bancários .RET (padrão CNAB, largura fixa, 450 posições) para Excel, com
 > tratamento de múltiplos layouts e conversão de encoding ISO-8859-1 para UTF-8.
-> • Documentação técnica: 14 documentos com regras de negócio, tabelas e estruturas de dados.
 > Também: redesign do portal Estratégia Digital, front-end do Diário Oficial e Design System no Figma (design tokens,
 > WCAG 2.1 AA). Uso de IA no desenvolvimento (Claude com MCP). Versionamento com Git e GitHub: github.com/kleitonfr
 

@@ -51,7 +51,7 @@ habilidades:
   - id: boas_praticas
     nome: Boas práticas de código
     sinonimos: [Clean Code, SOLID, Services, DTO, Enums, code review, documentação técnica]
-    evidencia: "Camada de Services, DTO e Enums no sistema de agendamento; 14 documentos técnicos do Mapeamento LGPD"
+    evidencia: "Camada de Services, DTO e Enums no sistema de agendamento"
   - id: testes_automatizados
     nome: Testes automatizados
     sinonimos: [Pest, PHPUnit, Jest, testes unitários, factories]
@@ -133,9 +133,9 @@ habilidades:
     sinonimos: [terminal, shell, shell script, Ubuntu, Debian]
     evidencia: "Linux Fundamentos (FIAP, 40h); shell script que executa Python em Ubuntu/Debian e Windows (repo calculadora_shellscript)"
   - id: cloud
-    nome: Cloud
-    sinonimos: [AWS, Azure, GCP, OCI]
-    evidencia: "Imersão Cloud na Prática (The Cloud Bootcamp, 15h, 2023)"
+    nome: Cloud e infraestrutura como código
+    sinonimos: [AWS, Azure, GCP, OCI, Terraform, infraestrutura como código, IaC]
+    evidencia: "Imersão Cloud na Prática (The Cloud Bootcamp, 15h, 2023); conhecimento de AWS e Terraform por estudo, ainda sem prática em projeto"
   - id: suporte_tecnico
     nome: Suporte técnico
     sinonimos: [Service Desk, Helpdesk, N1, N2, ticketing, SLA, troubleshooting, ERP]
@@ -230,7 +230,7 @@ projetos:
   - titulo: Sistema de Mapeamento LGPD (ROPA/RIPD)
     onde: Prefeitura de Caraguatatuba (produção)
     periodo: 2025 – atual
-    descricao: "~22 migrations, 3 perfis de acesso, versionamento, auditoria, CronJob e 14 documentos técnicos."
+    descricao: "~22 migrations, 3 perfis de acesso, versionamento, auditoria e CronJob."
   - titulo: Nest Florestal
     onde: Projeto de extensão (IFSP)
     periodo: 2026
