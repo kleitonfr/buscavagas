@@ -112,8 +112,8 @@ habilidades:
     evidencia: "CronJob diário no Mapeamento LGPD; script PHP que converte retorno bancário CNAB/.RET em .xlsx; macros em Excel"
   - id: agentes_ia
     nome: IA, LLMs e agentes
-    sinonimos: [MCP, Model Context Protocol, FastMCP, LangChain, LangGraph, IA agêntica, LLM, Claude]
-    evidencia: "MCP no fluxo de trabalho (Claude com Figma, Notion e arquivos); agentes de estudo com servidor MCP próprio; certificação Oracle Agentic AI (2026)"
+    sinonimos: [MCP, Model Context Protocol, FastMCP, LangChain, LangGraph, IA agêntica, LLM, Claude, Claude Code, AI coding agent]
+    evidencia: "Claude Code no dia a dia; MCP no fluxo de trabalho (Claude com Figma, Notion e arquivos); agentes de estudo com servidor MCP próprio; certificação Oracle Agentic AI (2026)"
 
   # --- Infra e ferramentas ---
   - id: git
