@@ -54,8 +54,8 @@ habilidades:
     evidencia: "Camada de Services, DTO e Enums no sistema de agendamento; 14 documentos técnicos do Mapeamento LGPD"
   - id: testes_automatizados
     nome: Testes automatizados
-    sinonimos: [Pest, PHPUnit, Jest, testes unitários, factories]
-    evidencia: "Pest no sistema de agendamento (relatórios gerenciais cobertos por testes); Jest no Nest Florestal"
+    sinonimos: [Pest, PHPUnit, Jest, pytest, testes unitários, factories]
+    evidencia: "Pest no sistema de agendamento (relatórios gerenciais cobertos por testes); Jest no Nest Florestal; pytest no projeto IAeDesenvolvimento (testes das conversões, agregações e saídas do painel)"
   - id: lgpd
     nome: LGPD (desenvolvimento de sistemas)
     sinonimos: [ROPA, RIPD, privacidade de dados, proteção de dados, mascaramento de dados]
@@ -68,8 +68,8 @@ habilidades:
   # --- Banco de dados ---
   - id: sql
     nome: SQL
-    sinonimos: [banco de dados relacional, modelagem relacional, migrations, consultas, SQLite]
-    evidencia: "STII: SQL direto, modelagem e migrations (LGPD360, ~22 migrations no Mapeamento LGPD)"
+    sinonimos: [banco de dados relacional, modelagem relacional, migrations, consultas, SQLite, DuckDB, funções de janela, window functions, CTE, WITH, LAG, RANK]
+    evidencia: "STII: SQL direto, modelagem e migrations (LGPD360, ~22 migrations no Mapeamento LGPD); AnaliseCitiBike: consultas no BigQuery com CTE, funções de janela (LAG, RANK, SUM OVER), datas e APPROX_QUANTILES; DuckDB no IAeDesenvolvimento"
   - id: mysql
     nome: MySQL
     sinonimos: [MariaDB]
@@ -82,20 +82,28 @@ habilidades:
   # --- Dados ---
   - id: python
     nome: Python
-    sinonimos: [Pandas, Plotly, Dash, Jupyter, asyncio]
-    evidencia: "Curso de Análise de Dados (EBAC, em andamento), projeto de e-commerce do curso e agentes de IA em Python (estudo)"
+    sinonimos: [Pandas, NumPy, SciPy, Matplotlib, seaborn, Plotly, Dash, Jupyter, asyncio, parquet]
+    evidencia: "Curso de Análise de Dados (EBAC, em andamento): projeto final IAeDesenvolvimento (limpeza e análise com pandas, NumPy, SciPy, Matplotlib e seaborn), AnaliseCitiBike (notebook com BigQuery) e projeto de e-commerce; agentes de IA em Python (estudo)"
   - id: excel
     nome: Excel avançado
-    sinonimos: [Tabelas Dinâmicas, macros, PROCV, planilhas, filtros avançados, dashboard em Excel]
+    sinonimos: [Tabelas Dinâmicas, macros, PROCV, planilhas, filtros avançados, dashboard em Excel, Google Planilhas, Google Sheets]
     evidencia: "Agente Administrativo (07/2022 – 02/2024): automação de relatório mensal com macros e dashboard; Excel Avançado (Fundação Bradesco, 30h, 02/2023)"
   - id: analise_dados
     nome: Análise de dados
-    sinonimos: [análise exploratória, EDA, KPIs, indicadores, dashboards, visualização, tratamento de dados, qualidade de dados]
-    evidencia: "Dashboard de e-commerce (projeto do curso EBAC); base unificada e dashboard de indicadores na Secretaria de Serviço Público"
+    sinonimos: [análise exploratória, EDA, KPIs, indicadores, dashboards, visualização, tratamento de dados, limpeza de dados, qualidade de dados, validação de dados, relatório de insights, storytelling com dados]
+    evidencia: "IAeDesenvolvimento (projeto final EBAC/Semantix: Stack Overflow Survey 2023–2025 e Google Trends, 7 hipóteses, relatório de insights e painel); AnaliseCitiBike (53,1 mi de viagens, validação de nulos, duplicidades e durações); dashboard de e-commerce; base unificada e dashboard de indicadores na Secretaria de Serviço Público"
+  - id: bigquery
+    nome: Google BigQuery
+    sinonimos: [BigQuery, Google Cloud, GCP, SQL em escala, dataset público]
+    evidencia: "AnaliseCitiBike: SQL no BigQuery a partir de notebook Python (google-cloud-bigquery), com limite de custo por consulta (projeto do curso EBAC, 12/2026)"
+  - id: looker_studio
+    nome: Looker Studio
+    sinonimos: [Looker Studio, Google Data Studio, painel interativo, dashboard]
+    evidencia: "Painel interativo no Looker Studio do projeto IAeDesenvolvimento (12/2026)"
   - id: estatistica
     nome: Estatística
-    sinonimos: [correlação, regressão, matemática financeira]
-    evidencia: "Processos Gerenciais (IFSP, concluído) e curso EBAC: estatística e regressão; correlação de Pearson no projeto de e-commerce"
+    sinonimos: [correlação, regressão, matemática financeira, teste de hipóteses, qui-quadrado, Spearman, V de Cramér, mediana, percentis]
+    evidencia: "Processos Gerenciais (IFSP, concluído) e curso EBAC: estatística e regressão; correlação de Pearson no projeto de e-commerce; IAeDesenvolvimento: 7 hipóteses testadas com qui-quadrado, V de Cramér e correlação de Spearman (SciPy)"
   - id: spark
     nome: Apache Spark
     sinonimos: [PySpark, RDD]
@@ -134,8 +142,8 @@ habilidades:
     evidencia: "Linux Fundamentos (FIAP, 40h); shell script que executa Python em Ubuntu/Debian e Windows (repo calculadora_shellscript)"
   - id: cloud
     nome: Cloud
-    sinonimos: [AWS, Azure, GCP, OCI]
-    evidencia: "Imersão Cloud na Prática (The Cloud Bootcamp, 15h, 2023)"
+    sinonimos: [AWS, Azure, GCP, OCI, Google Cloud]
+    evidencia: "Imersão Cloud na Prática (The Cloud Bootcamp, 15h, 2023); Google Cloud com BigQuery no AnaliseCitiBike (12/2026)"
   - id: suporte_tecnico
     nome: Suporte técnico
     sinonimos: [Service Desk, Helpdesk, N1, N2, ticketing, SLA, troubleshooting, ERP]
@@ -216,6 +224,14 @@ experiencias:
     descricao: "Análise de documentos, registro em Excel e alimentação de banco de dados."
 
 projetos:
+  - titulo: "A IA melhora os resultados, mas desenvolve quem programa? (IAeDesenvolvimento)"
+    onde: Projeto final do curso de Analista de Dados (EBAC/Semantix)
+    periodo: 12/2026
+    descricao: "Stack Overflow Developer Survey 2023–2025 e Google Trends: limpeza em Python, SQL com DuckDB, 7 hipóteses testadas (qui-quadrado, V de Cramér, Spearman), testes com pytest, painel no Looker Studio e relatório de insights. github.com/kleitonfr/IAeDesenvolvimento"
+  - titulo: Viagens de bicicleta em Nova York (AnaliseCitiBike)
+    onde: Projeto do curso de Analista de Dados (EBAC)
+    periodo: 12/2026
+    descricao: "53,1 milhões de viagens do Citi Bike com SQL no Google BigQuery a partir de notebook Python: CTE, funções de janela (LAG, RANK, SUM OVER), APPROX_QUANTILES e validação de nulos, duplicidades e durações. github.com/kleitonfr/AnaliseCitiBike"
   - titulo: Barbearia App (agendamento multi-tenant)
     onde: Projeto pessoal (em andamento)
     periodo: 2026 – atual
@@ -291,6 +307,7 @@ premios:
   - {titulo: "Prêmio InovaCidade – categoria Iniciativas (Portal LGPD360)", emissor: Instituto Smart City Business America, data: 06/2026}
 
 publicacoes:
+  - {titulo: "Se a IA escreve o código, então o que significa programar?", evento: "Artigo no LinkedIn (deu origem ao projeto IAeDesenvolvimento)", data: 2026}
   - {titulo: "Relações entre cultura empreendedora e sociedade do cansaço: diagnóstico e sintomas em tempos de pandemia", evento: "SemeAd (FEA-USP)", data: 11/2021}
 
 # Fatos para texto de apresentação e entrevistas (fonte: Roteiro de Entrevista no Notion, confirmados pelo usuário).

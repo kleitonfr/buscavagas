@@ -1,4 +1,4 @@
-# Estado do projeto (atualizado em 17/12/2026)
+# Estado do projeto (atualizado em 30/12/2026)
 
 ## Onde estão as coisas
 - Spec: `docs/superpowers/specs/2026-11-20-agente-candidatura-design.md`. Plano da Fase 1:
@@ -155,6 +155,16 @@
 - **Limpeza automática** (`limpeza.dias: 15`): o `gravar` passa "Descartada" as vagas abertas não enviadas com mais
   de 15 dias; falha vira aviso.
 - Skills da Gupy disponíveis na sessão: analise-de-curriculo, radar-de-vagas, guia-de-triagem.
+
+## 28 a 30/12
+- Dicionário de termos das vagas (450 vagas do LinkedIn, 16–28/12, via datasets do Apify): artifact
+  https://claude.ai/artifact/GqgKNN89geCgCcsVMnvYXn. Simulação de recrutador: perfil não aparece nos 25 primeiros
+  de 6 buscas amplas (cargo em inglês, título em inglês, Open to Work desligado); ~US$ 1,10.
+- 30/12: novos repositórios no GitHub entraram no perfil e no currículo de dados: **IAeDesenvolvimento** (projeto
+  final EBAC/Semantix: pandas, SciPy, DuckDB, testes de hipóteses, pytest, Looker Studio) e **AnaliseCitiBike**
+  (SQL no BigQuery, funções de janela). Novas habilidades `bigquery` e `looker_studio`; SQL, Python, estatística,
+  análise de dados, testes e cloud com evidências novas; artigo no LinkedIn em `publicacoes` (data exata não
+  informada).
 
 ## Pendências
 - Calibragem da nota: revista em 02/12 (ver acima).

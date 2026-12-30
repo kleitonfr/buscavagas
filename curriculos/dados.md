@@ -5,7 +5,7 @@
 Analista com experiência em dados e automação de relatórios em Excel, e desenvolvedor de sistemas institucionais com PHP/Laravel e SQL na Prefeitura de Caraguatatuba. Cursando Análise de Dados (curso profissionalizante, EBAC: Python, SQL, visualização). Graduando em Análise e Desenvolvimento de Sistemas (IFSP, previsão 07/2027).
 
 ## Competências
-- **Dados:** SQL, MySQL, PostgreSQL, Excel avançado (Tabelas Dinâmicas, macros, dashboards), Python (Pandas, Plotly, Dash), análise exploratória, tratamento e qualidade de dados, estatística
+- **Dados:** SQL (CTE, funções de janela), Google BigQuery, DuckDB, MySQL, PostgreSQL, Python (Pandas, NumPy, SciPy, Matplotlib, seaborn, Plotly, Dash), Looker Studio, Excel avançado (Tabelas Dinâmicas, macros, dashboards), análise exploratória, limpeza e validação de dados, estatística e testes de hipóteses (qui-quadrado, Spearman)
 - **Automação e IA:** n8n, rotinas agendadas (CronJob), scripts em PHP e Python, Claude e MCP no fluxo de trabalho, agentes com LangChain e LangGraph (projetos de estudo)
 - **Sistemas e integração:** PHP, Laravel, APIs REST, OAuth 2.0 + PKCE (gov.br), LGPD (desenvolvimento de sistemas)
 - **Ferramentas:** Git e GitHub, Docker, CI/CD com GitHub Actions, Linux
@@ -26,6 +26,8 @@ Comunicação clara de números e resultados para áreas não técnicas · resol
 - Solução própria em Excel avançado (unificação de planilhas, Tabelas Dinâmicas, macros e dashboard) que reduziu relatórios mensais a minutos.
 
 ## Projetos
+- **A IA melhora os resultados, mas desenvolve quem programa?** (projeto final, EBAC/Semantix, 12/2026) — Stack Overflow Survey 2023–2025 e Google Trends; Python, SQL com DuckDB, 7 hipóteses testadas (qui-quadrado, V de Cramér, Spearman), pytest e painel no Looker Studio.
+- **Viagens de bicicleta em Nova York** (EBAC, 12/2026) — SQL no Google BigQuery sobre 53,1 milhões de viagens: CTE, funções de janela, percentis e validação dos dados.
 - **Estudos de Apache Spark / PySpark** (repositório apache-spark-rdd) — RDDs, limpeza, integração com joins, feature engineering e análise de dados do YouTube.
 - **Dashboard de análise de e-commerce** (curso de Análise de Dados, EBAC) — Python, Pandas, Plotly e Dash; análise exploratória e visualizações interativas.
 - **Sistema de Mapeamento LGPD (ROPA/RIPD)** (produção) — PHP 8.2, Laravel 12, MySQL; perfis de acesso, versionamento e auditoria.
