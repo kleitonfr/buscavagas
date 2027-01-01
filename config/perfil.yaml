@@ -51,7 +51,7 @@ habilidades:
   - id: boas_praticas
     nome: Boas práticas de código
     sinonimos: [Clean Code, SOLID, Services, DTO, Enums, code review, documentação técnica]
-    evidencia: "Camada de Services, DTO e Enums no sistema de agendamento; 14 documentos técnicos do Mapeamento LGPD"
+    evidencia: "Camada de Services, DTO e Enums no sistema de agendamento"
   - id: testes_automatizados
     nome: Testes automatizados
     sinonimos: [Pest, PHPUnit, Jest, pytest, testes unitários, factories]
@@ -120,8 +120,8 @@ habilidades:
     evidencia: "CronJob diário no Mapeamento LGPD; script PHP que converte retorno bancário CNAB/.RET em .xlsx; macros em Excel"
   - id: agentes_ia
     nome: IA, LLMs e agentes
-    sinonimos: [MCP, Model Context Protocol, FastMCP, LangChain, LangGraph, IA agêntica, LLM, Claude]
-    evidencia: "MCP no fluxo de trabalho (Claude com Figma, Notion e arquivos); agentes de estudo com servidor MCP próprio; certificação Oracle Agentic AI (2026)"
+    sinonimos: [MCP, Model Context Protocol, FastMCP, LangChain, LangGraph, IA agêntica, LLM, Claude, Claude Code, AI coding agent]
+    evidencia: "Claude Code no dia a dia; MCP no fluxo de trabalho (Claude com Figma, Notion e arquivos); agentes de estudo com servidor MCP próprio; certificação Oracle Agentic AI (2026)"
 
   # --- Infra e ferramentas ---
   - id: git
@@ -141,9 +141,9 @@ habilidades:
     sinonimos: [terminal, shell, shell script, Ubuntu, Debian]
     evidencia: "Linux Fundamentos (FIAP, 40h); shell script que executa Python em Ubuntu/Debian e Windows (repo calculadora_shellscript)"
   - id: cloud
-    nome: Cloud
-    sinonimos: [AWS, Azure, GCP, OCI, Google Cloud]
-    evidencia: "Imersão Cloud na Prática (The Cloud Bootcamp, 15h, 2023); Google Cloud com BigQuery no AnaliseCitiBike (12/2026)"
+    nome: Cloud e infraestrutura como código
+    sinonimos: [AWS, Azure, GCP, OCI, Google Cloud, Terraform, infraestrutura como código, IaC]
+    evidencia: "Imersão Cloud na Prática (The Cloud Bootcamp, 15h, 2023); Google Cloud com BigQuery no AnaliseCitiBike (12/2026); conhecimento de AWS e Terraform por estudo, ainda sem prática em projeto"
   - id: suporte_tecnico
     nome: Suporte técnico
     sinonimos: [Service Desk, Helpdesk, N1, N2, ticketing, SLA, troubleshooting, ERP]
@@ -157,11 +157,11 @@ habilidades:
   - id: formacao_superior
     nome: Ensino superior completo
     sinonimos: [superior completo, graduação completa, tecnólogo]
-    evidencia: "Tecnologia em Processos Gerenciais (CST, IFSP), concluído em 07/2021 — área de gestão, não de TI"
+    evidencia: "Tecnologia em Processos Gerenciais (IFSP), concluído em 07/2021 — área de gestão, não de TI"
   - id: graduacao_ti
     nome: Graduação em TI em andamento
     sinonimos: [cursando ADS, Análise e Desenvolvimento de Sistemas, superior em andamento, cursando tecnologia]
-    evidencia: "Análise e Desenvolvimento de Sistemas (CST, IFSP), cursando, conclusão prevista em 07/2027"
+    evidencia: "Análise e Desenvolvimento de Sistemas (IFSP), cursando, conclusão prevista em 07/2027"
 
   # --- Soft skills ---
   - id: comunicacao
@@ -217,7 +217,7 @@ experiencias:
   - titulo: Bolsista de Iniciação Científica
     onde: CNPq (IFSP)
     periodo: 07/2019 – 06/2020
-    descricao: "Pesquisa acadêmica durante Processos Gerenciais; artigos aprovados e apresentados em congressos científicos (ex.: SemeAd, FEA-USP, 11/2021)."
+    descricao: "Pesquisa com bolsa CNPq durante Processos Gerenciais: questionário com mais de 150 participantes, tratamento e análise dos dados; artigo aprovado no 31º ENANGRAD (ANGRAD)."
   - titulo: Estagiário em Administração
     onde: Prefeitura de Caraguatatuba
     periodo: 05/2019 – 05/2021
@@ -232,10 +232,10 @@ projetos:
     onde: Projeto do curso de Analista de Dados (EBAC)
     periodo: 12/2026
     descricao: "53,1 milhões de viagens do Citi Bike com SQL no Google BigQuery a partir de notebook Python: CTE, funções de janela (LAG, RANK, SUM OVER), APPROX_QUANTILES e validação de nulos, duplicidades e durações. github.com/kleitonfr/AnaliseCitiBike"
-  - titulo: Barbearia App (agendamento multi-tenant)
-    onde: Projeto pessoal (em andamento)
-    periodo: 2026 – atual
-    descricao: "Laravel multi-tenant com UUID e soft delete, Actions, regra de celular brasileiro, horário de funcionamento e bloqueios de agenda, testes em Pest."
+  - titulo: Sistema de agendamento (Barbearia App)
+    onde: Projeto pessoal (em andamento, repositório barbearia)
+    periodo: 2025 – atual
+    descricao: "Laravel multi-tenant com UUID e soft delete; Services, DTO, Enums e Actions; horário de funcionamento, feriados e bloqueios de agenda; lembretes automáticos, WhatsApp, auditoria; relatórios gerenciais cobertos por testes em Pest."
   - titulo: Estratégia Digital
     onde: Secretaria de Tecnologia, Prefeitura de Caraguatatuba (produção)
     descricao: "Portal oficial da Secretaria de Tecnologia que apresenta a transformação digital do município."
@@ -246,11 +246,7 @@ projetos:
   - titulo: Sistema de Mapeamento LGPD (ROPA/RIPD)
     onde: Prefeitura de Caraguatatuba (produção)
     periodo: 2025 – atual
-    descricao: "~22 migrations, 3 perfis de acesso, versionamento, auditoria, CronJob e 14 documentos técnicos."
-  - titulo: Sistema de agendamento
-    onde: Projeto pessoal
-    periodo: 2025 – 2026
-    descricao: "Laravel com Services, DTO e Enums; lembretes automáticos, WhatsApp, auditoria; relatórios cobertos por testes em Pest."
+    descricao: "~22 migrations, 3 perfis de acesso, versionamento, auditoria e CronJob."
   - titulo: Nest Florestal
     onde: Projeto de extensão (IFSP)
     periodo: 2026
@@ -269,7 +265,7 @@ projetos:
     descricao: "Laravel, Dockerfile multi-stage e pipeline no GitHub Actions com deploy no GitHub Pages."
 
 formacao:
-  - titulo: Análise e Desenvolvimento de Sistemas (CST)
+  - titulo: Análise e Desenvolvimento de Sistemas
     onde: IFSP
     periodo: 03/2022 – 07/2027 (previsto)
     descricao: "Cursando."
@@ -277,7 +273,7 @@ formacao:
     onde: EBAC
     periodo: 02/2025 – 02/2027 (previsto)
     descricao: "Cursando: Python, Pandas, estatística, regressão, PySpark."
-  - titulo: Tecnologia em Processos Gerenciais (CST)
+  - titulo: Tecnologia em Processos Gerenciais
     onde: IFSP
     periodo: 02/2019 – 07/2021
     descricao: "Concluído: estatística, matemática financeira."
@@ -308,7 +304,8 @@ premios:
 
 publicacoes:
   - {titulo: "Se a IA escreve o código, então o que significa programar?", evento: "Artigo no LinkedIn (deu origem ao projeto IAeDesenvolvimento)", data: 2026}
-  - {titulo: "Relações entre cultura empreendedora e sociedade do cansaço: diagnóstico e sintomas em tempos de pandemia", evento: "SemeAd (FEA-USP)", data: 11/2021}
+  - {titulo: "Relações entre cultura empreendedora e sociedade do cansaço: diagnóstico e sintomas em tempos de pandemia", evento: "SemeAd (FEA-USP), TCC de Processos Gerenciais", data: 11/2021}
+  - {titulo: "Artigo da iniciação científica (CNPq)", evento: "31º ENANGRAD (ANGRAD)"}
 
 # Fatos para texto de apresentação e entrevistas (fonte: Roteiro de Entrevista no Notion, confirmados pelo usuário).
 destaques:
