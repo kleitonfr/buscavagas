@@ -86,8 +86,8 @@ habilidades:
     evidencia: "Curso de Análise de Dados (EBAC, em andamento): projeto final IAeDesenvolvimento (limpeza e análise com pandas, NumPy, SciPy, Matplotlib e seaborn), AnaliseCitiBike (notebook com BigQuery) e projeto de e-commerce; agentes de IA em Python (estudo)"
   - id: excel
     nome: Excel avançado
-    sinonimos: [Tabelas Dinâmicas, macros, PROCV, planilhas, filtros avançados, dashboard em Excel, Google Planilhas, Google Sheets]
-    evidencia: "Agente Administrativo (07/2022 – 02/2024): automação de relatório mensal com macros e dashboard; Excel Avançado (Fundação Bradesco, 30h, 02/2023)"
+    sinonimos: [Tabelas Dinâmicas, Power Query, macros, PROCV, planilhas, filtros avançados, dashboard em Excel, Google Planilhas, Google Sheets]
+    evidencia: "Agente Administrativo (07/2022 – 02/2024): automação de relatório mensal com macros e dashboard; Power Query na importação e no tratamento dos dados (projeto de 2023, descrito no LinkedIn); Excel Avançado (Fundação Bradesco, 30h, 02/2023)"
   - id: analise_dados
     nome: Análise de dados
     sinonimos: [análise exploratória, EDA, KPIs, indicadores, dashboards, visualização, tratamento de dados, limpeza de dados, qualidade de dados, validação de dados, relatório de insights, storytelling com dados]
