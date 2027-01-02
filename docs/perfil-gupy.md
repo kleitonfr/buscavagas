@@ -1,206 +1,269 @@
-# Perfil Gupy: diagnóstico e textos revisados (17/12/2026)
+# Perfil Gupy: mudanças a fazer (02/01/2027)
 
-Base: prints do perfil Gupy enviados em 17/12 (formação, experiências, idioma e conquistas 1 a 11), textos das
-experiências colados pelo usuário, `config/perfil.yaml`, currículos, README do GitHub e padrões de vagas júnior na
-Gupy. Habilidades vistas no print de 17/12 (28 de 30). Dados pessoais o usuário dispensou.
-Respostas do usuário: o relatório levava 42 h e deixou de precisar ser montado; Barbearia App e Sistema de
-agendamento são o mesmo repositório; a STII não usa Scrum/Kanban.
+Atualização da análise de 17/12/2026. Base: prints do perfil Gupy de 17/12, leitura do LinkedIn de 01/01/2027,
+`config/perfil.yaml`, repositórios do GitHub e dicionário de termos das vagas (16 a 28/12/2026). O perfil Gupy não foi
+lido de novo: se você já aplicou algo desde 17/12, pule o item.
 
----
+## 1. O que fazer, em ordem
 
-## 1. Diagnóstico do perfil atual
+- [ ] Trocar os textos das experiências 1 a 5 (seção 2)
+- [ ] Incluir o estágio em Administração, que não estava no perfil: são 2 anos de experiência (seção 2)
+- [ ] Pôr "Prefeitura de Caraguatatuba" no nome da empresa nas experiências 1 a 3 e no estágio
+- [ ] Habilidades: tirar 11, adicionar 13 e clicar em Salvar (seção 3)
+- [ ] Cadastrar os projetos em Conquistas, começando pelos de dados (seção 4)
+- [ ] Certificados e reconhecimentos: incluir os que faltam e trocar descrições que só têm link (seção 5)
+- [ ] EBAC: tirar de "Curso técnico" na Formação e cadastrar como certificado (seção 5)
+- [ ] Atualizar o "Apresente-se" a cada candidatura (seção 6)
 
-| Seção | Situação | Prioridade |
-|---|---|---|
-| Formação: ADS, Processos Gerenciais, Técnico em Administração | Correto | — |
-| Formação: EBAC como "Curso técnico" | O curso é **profissionalizante (livre)**, não técnico. Um recrutador pode questionar | Alta |
-| Exp. 1 (Full Stack) | Texto forte. Faltam palavras-chave que você já usa no trabalho (Laravel 12, Livewire, Tailwind) e o nome da Prefeitura | Média |
-| Exp. 2 (Service Desk) | Bom. O 2º parágrafo repete o 1º | Baixa |
-| Exp. 3 (Agente Administrativo) | Falta o **resultado (42 h)**, que é o melhor número do seu perfil para vagas de dados. Empresa com erro de digitação ("Serviços Público") | **Alta** |
-| Exp. 4 (Rensz) | Falta o resultado (modelo de estoque adotado por outras lojas) | Baixa |
-| Exp. 5 (Iniciação Científica) | Bom | — |
-| **Estágio em Administração (05/2019 – 05/2021)** | **Não está no perfil**. São 2 anos de experiência a menos para a IA da Gupy | **Alta** |
-| Empresa nas exp. 1 a 3 | Só o nome da secretaria; não diz que é a **Prefeitura de Caraguatatuba** | Média |
-| Idioma | Inglês intermediário: correto | — |
-| Conquistas: descrições | Várias têm **só o link** (Udemy, DIO, Drive). Link não traz palavra-chave; a IA lê o texto | **Alta** |
-| Conquistas: Linux e Excel | Descrição copiada da página do curso ("A pessoa conhecerá…") | Média |
-| Conquistas que faltam | **Prêmio InovaCidade 2026**, Oracle Agentic AI, n8n, EBAC IA, Anthropic AI Fluency, Hackathon IFSP 2026 | **Alta** |
+### Novidades em relação a 17/12
 
----
+- **Power BI** entra nas habilidades: há um dashboard seu para comprovar.
+- Cinco projetos novos: crimes em Londres, pipeline da COVID-19, IA e programação, Citi Bike e BuscaVagas.
+- Experiência 3 com Power Query, indicadores e as 42 horas.
+- Textos novos para a iniciação científica e o estágio.
+- Certificados com palavras-chave das vagas e com onde cada conhecimento foi aplicado.
+- Sistema de agendamento corrigido: o texto antigo citava relatórios, lembretes e DTOs, que não estão no repositório
+  público, e o link não correspondia a nenhum repositório seu.
 
-## 2. Textos revisados para colar
+## 2. Experiências
 
-### Formação: EBAC (escolha uma opção)
-
-- **Opção A (recomendada):** remova da Formação e cadastre em Conquistas → Certificado (texto na seção 3).
-- **Opção B:** mantenha na Formação, mas com o nome do curso **"Análise de Dados (curso profissionalizante livre)"**.
-
-### Experiência 1
+### Experiência 1: Desenvolvedor Full Stack (08/2025 – atual)
 
 **Empresa:** Prefeitura de Caraguatatuba – Secretaria de Tecnologia da Informação e Inovação
-**Cargo:** Desenvolvedor Full Stack · 08/2025 – atual
 
-> Desenvolvimento full stack (back-end e front-end) de sistemas institucionais em PHP 8 / Laravel 12, JavaScript,
-> Livewire e Tailwind CSS, com bancos MySQL e PostgreSQL, da modelagem do banco ao deploy em produção. Rotina com
-> modelagem de dados, migrations versionadas, consultas SQL e manutenção direta no banco. Levantamento de requisitos
-> com as áreas demandantes.
-> • Portal LGPD360 (Prêmio InovaCidade 2026, Instituto Smart City Business America): consulta simultânea a 4 sistemas
-> municipais (saúde, Central 156, ERP e RH) por três conexões de banco (MySQL principal, MySQL externo e PostgreSQL
-> do data warehouse municipal), painel de indicadores de adequação das 22 secretarias, mascaramento de CPF e login
-> gov.br (OAuth 2.0 + PKCE).
-> • Sistema de Mapeamento LGPD (ROPA/RIPD), em produção: 22 migrations, transações com rollback, soft delete, trilha de
-> auditoria em 5 níveis com contexto em JSON, rotina agendada diária de reavaliação de registros, relatórios em PDF e
-> 3 perfis de acesso com permissões por unidade.
-> • Automação: conversor de arquivos bancários .RET (padrão CNAB, largura fixa, 450 posições) para Excel, com
-> tratamento de múltiplos layouts e conversão de encoding ISO-8859-1 para UTF-8.
-> Também: redesign do portal Estratégia Digital, front-end do Diário Oficial e Design System no Figma (design tokens,
-> WCAG 2.1 AA). Uso de IA no desenvolvimento (Claude com MCP). Versionamento com Git e GitHub: github.com/kleitonfr
+```text
+Desenvolvimento full stack (back-end e front-end) de sistemas institucionais em PHP 8 / Laravel 12, JavaScript, Livewire e Tailwind CSS, com bancos MySQL e PostgreSQL, da modelagem do banco ao deploy em produção. Rotina com modelagem de dados, migrations versionadas, consultas SQL, manutenção e sustentação dos sistemas. Levantamento de requisitos e regras de negócio com as áreas demandantes.
 
-### Experiência 2
+• Portal LGPD360 (Prêmio InovaCidade 2026, Instituto Smart City Business America): integração de sistemas com consulta simultânea a 4 bases municipais (saúde, Central 156, ERP e RH) por três conexões de banco, painel de indicadores de adequação das 22 secretarias, mascaramento de CPF e login gov.br (OAuth 2.0 + PKCE).
+• Sistema de Mapeamento LGPD (ROPA/RIPD), em produção: transações com rollback, soft delete, trilha de auditoria, rotina agendada diária de reavaliação de registros, relatórios em PDF e 3 perfis de acesso.
+• Automação de processos: conversor de arquivos bancários .RET (padrão CNAB, largura fixa) para Excel, com tratamento de múltiplos layouts e de encoding.
+
+Também: redesign do portal Estratégia Digital, front-end do Diário Oficial com acessibilidade e Design System no Figma. Uso de IA no desenvolvimento (Claude com MCP). Versionamento com Git e GitHub.
+
+Portfólio: kleitonfr.github.io/portfolio · GitHub: github.com/kleitonfr
+```
+
+### Experiência 2: Analista de Service Desk (02/2024 – 08/2025)
 
 **Empresa:** Prefeitura de Caraguatatuba – Secretaria de Tecnologia da Informação e Inovação
-**Cargo:** Analista de Service Desk · 02/2024 – 08/2025
 
-> Suporte técnico N1/N2 a usuários de todas as secretarias municipais. Identificação, registro e classificação de
-> incidentes em sistemas corporativos, estações de trabalho, impressoras, servidor de e-mail e rede local, com
-> atendimento dentro do SLA. Investigação de falhas recorrentes até a causa raiz, acompanhando o problema depois do
-> atendimento em vez de encerrar o chamado no primeiro reparo, e documentação das soluções aplicadas. Comunicação com
-> usuários não técnicos. Reconhecido três vezes como o colaborador que mais atendeu chamados no mês.
+```text
+Suporte técnico N1/N2 a usuários de todas as secretarias municipais. Identificação, registro e classificação de incidentes em sistemas corporativos, estações de trabalho, impressoras, servidor de e-mail e rede local, com atendimento dentro do SLA. Investigação de falhas recorrentes até a causa raiz, acompanhando o problema depois do atendimento em vez de encerrar o chamado no primeiro reparo, e documentação das soluções aplicadas. Comunicação com usuários não técnicos. Reconhecido três vezes como o colaborador que mais atendeu chamados no mês.
+```
 
-### Experiência 3
+### Experiência 3: Agente Administrativo (07/2022 – 02/2024)
 
-**Empresa:** Prefeitura de Caraguatatuba – Secretaria de Serviços Públicos
-**Cargo:** Agente Administrativo · 07/2022 – 02/2024
+**Empresa:** Prefeitura de Caraguatatuba – Secretaria de Serviço Público. Confira o nome oficial: o print da Gupy tinha
+"Serviços Público", e o LinkedIn usa "Serviço Público".
 
-> Registro dos serviços executados pela secretaria e geração de relatórios mensais de indicadores para a liderança.
-> Por iniciativa própria, automatizei o relatório em Excel avançado: unifiquei planilhas de vários anos em uma base
-> única, tratei inconsistências, valores nulos e duplicidades, e criei tabelas dinâmicas e um dashboard navegável por
-> ano e categoria. Resultado: o relatório mensal, que levava cerca de 42 horas para ser montado, deixou de precisar de
-> montagem manual; a liderança passou a consultar os indicadores direto no dashboard.
+```text
+Registro dos serviços executados pela secretaria e apoio à liderança na gestão de indicadores (KPIs).
 
-### Experiência 4 (Rensz Calçados, Assistente de loja, 10/2021 – 06/2022)
+Por iniciativa própria, automatizei em Excel avançado um relatório mensal que era montado copiando e colando entre planilhas:
 
-> Cadastro e controle de notas fiscais (DANFE) em sistema ERP, recebimento e conferência de mercadorias, atendimento
-> ao cliente e apoio às rotinas de vendas, caixa e estoque. Propus um modelo de organização do estoque que foi adotado
-> por outras lojas da rede.
+• Unifiquei planilhas de vários anos em uma base de dados única, com importação e tratamento de dados no Power Query.
+• Corrigi inconsistências, valores nulos e duplicidades, melhorando a qualidade dos dados.
+• Fiz a análise exploratória com Tabelas Dinâmicas, cruzando categoria de serviço e período.
+• Criei um dashboard navegável por ano e categoria.
 
-### Experiência 5 (CNPq / IFSP, Iniciação Científica, 07/2019 – 06/2020)
+Resultado: a geração do relatório mensal caiu de cerca de 42 horas para minutos, e a liderança passou a consultar os indicadores direto no dashboard.
+```
 
-Manter o texto atual.
+### Experiência 4: Assistente de loja, Rensz Calçados (10/2021 – 06/2022)
 
-### Experiência nova: estágio
+```text
+Atendimento ao cliente e apoio às áreas de vendas, caixa e estoque, com maior atuação no estoque: recebimento, conferência e armazenamento de mercadorias, e cadastro e controle de notas fiscais (DANFE) em sistema ERP.
 
-**Empresa:** Prefeitura de Caraguatatuba · **Cargo:** Estagiário em Administração · 05/2019 – 05/2021
+Resultado: propus um modelo de organização do estoque que foi adotado por outras lojas da rede.
+```
 
-> Análise de documentos administrativos, registro e organização de dados em planilhas Excel e alimentação de banco de
-> dados.
+### Experiência 5: Iniciação Científica, CNPq / IFSP (07/2019 – 06/2020)
 
----
+```text
+Pesquisa com bolsa do CNPq, durante a graduação em Processos Gerenciais no IFSP, sobre o valor propagandístico das fake news.
 
-## 3. Conquistas e certificados
+• Coleta de dados com questionário respondido por mais de 150 participantes.
+• Tratamento de dados, análise de dados e interpretação dos resultados.
+• Pesquisa bibliográfica, pensamento crítico e escrita científica.
 
-A Gupy não tem campo de data nas conquistas: ponha emissor, carga horária e data na descrição e deixe o link no
-final. Siga a ordem abaixo, da mais recente para a mais antiga.
+Resultado: artigo aprovado e apresentado no 31º ENANGRAD, o encontro nacional dos cursos de Administração (ANGRAD).
+```
+
+### Experiência nova: Estagiário em Administração (05/2019 – 05/2021)
+
+**Empresa:** Prefeitura de Caraguatatuba
+
+```text
+Análise diária de documentos administrativos, registro e acompanhamento de informações em planilhas de Excel e alimentação de banco de dados, com organização e atenção a detalhes. Atendimento ao público, cadastro e acompanhamento da agenda diária de pacientes e busca ativa por telefone.
+```
+
+## 3. Habilidades: as 30 que eu deixaria
+
+As 28 do print de 17/12 eram todas técnicas. Esta lista põe dados em primeiro lugar e inclui as comportamentais.
+
+**Tirar (11):** SLA · Gerenciamento de Serviços de TI · Suporte Técnico · MVC · SOLID · Arquitetura de Software · MCP ·
+LGPD · Gestão de Documentação Técnica · Programação Orientada a Objetos · Clean Code
+
+Vários desses termos continuam nos textos das experiências. Se a vaga for de suporte, volte com Suporte Técnico.
+
+**Adicionar (13):** Power BI · Estatística · ETL · Indicadores de Desempenho (KPI) · TypeScript · Integração de
+Sistemas · Automação de Processos · Testes Automatizados · Comunicação · Resolução de Problemas · Trabalho em Equipe ·
+Proatividade · Pensamento Analítico
+
+**Lista final (30):**
+
+- **Dados (11):** Análise de Dados · SQL · Python · Power BI · Excel · Dashboards · Estatística · Pandas · ETL ·
+  Modelagem de Dados · Indicadores de Desempenho (KPI)
+- **Desenvolvimento (14):** PHP · Laravel · JavaScript · TypeScript · API REST · Integração de Sistemas · MySQL ·
+  PostgreSQL · Automação de Processos · Inteligência Artificial · Levantamento de Requisitos · Git · Docker · Testes
+  Automatizados
+- **Comportamentais (5):** Comunicação · Resolução de Problemas · Trabalho em Equipe · Proatividade · Pensamento
+  Analítico
+
+Se o autocompletar oferecer "Excel Avançado", use no lugar de "Excel". Reservas, caso algum nome não exista na lista da
+Gupy: Google BigQuery, Visualização de Dados, Apache Spark, CI/CD, Node.js, HTML e CSS. Não incluir Scrum, Kanban nem
+React enquanto não houver prática.
+
+## 4. Projetos, para cadastrar em Conquistas
+
+Os projetos só chegam à Gupy se você os cadastrar em Conquistas (tipo Reconhecimento, ou outro que caiba melhor).
+Estão do mais recente para o mais antigo. Se for cadastrar poucos, escolha os marcados com ★.
+
+### ★ Projeto: Crimes em Londres com Power BI (01/2027)
+
+```text
+Dashboard em Power BI com quatro páginas sobre os crimes registrados em Londres de 2008 a 2016. Análise de dados com indicadores (KPIs), tendências por categoria, sazonalidade, comparação entre bairros e score de prioridade. Achado: em 2016 o total voltou ao nível de 2008, e os crimes violentos passaram de 25% para 35% do total. github.com/kleitonfr/AnaliseLondonCrimes
+```
+
+### ★ Projeto: Pipeline de dados da COVID-19 (12/2026)
+
+```text
+Pipeline de dados (ETL) em Python: extração com SQL no Google BigQuery, tratamento com Pandas, 23 validações automáticas de qualidade dos dados e carga em CSV e Parquet. github.com/kleitonfr/AnaliseLondonCrimes
+```
+
+### ★ Projeto: A IA melhora os resultados, mas desenvolve quem programa? (EBAC, 12/2026)
+
+```text
+Projeto final do curso de Análise de Dados. Mais de 200 mil respostas do Stack Overflow Survey (2023 a 2025) e dados do Google Trends, com Python, Pandas, NumPy e SQL (DuckDB). Sete hipóteses testadas com estatística (qui-quadrado, V de Cramér e Spearman), testes automatizados com pytest e dashboard no Looker Studio. github.com/kleitonfr/IAeDesenvolvimento
+```
+
+### ★ Projeto: Viagens de bicicleta em Nova York (EBAC, 12/2026)
+
+```text
+Análise exploratória de 53,1 milhões de viagens do Citi Bike com SQL no Google BigQuery e Python: CTEs, funções de janela (LAG, RANK, SUM OVER), percentis e validação de nulos, duplicidades e durações. github.com/kleitonfr/AnaliseCitiBike
+```
+
+### Projeto: Portfólio com Docker e CI/CD (12/2026)
+
+```text
+Site em Laravel, Livewire, Tailwind CSS e Vite, com Dockerfile multi-stage e pipeline de CI/CD no GitHub Actions com deploy no GitHub Pages. kleitonfr.github.io/portfolio
+```
+
+### Projeto: BuscaVagas, agente de IA (11/2026 – atual)
+
+Sem link de propósito: o repositório mostra seu salário mínimo e suas anotações de entrevista.
+
+```text
+Agente em Python que busca vagas, avalia cada uma com um LLM (Claude) e regras de negócio em código, e organiza o resultado em um painel. Automação de processos e integração de sistemas por API REST (Gupy, Apify, Notion e Telegram), com testes automatizados em pytest.
+```
+
+### Projeto: Estudos de Apache Spark / PySpark (12/2026)
+
+```text
+Cinco notebooks em Python com RDDs, leitura e escrita em CSV e Parquet, limpeza com DataFrames, integração com joins, feature engineering, Spark SQL e análise de dados do YouTube. github.com/kleitonfr/apache-spark-rdd
+```
+
+### Projeto: Sistema de agendamento para barbearias (pessoal, em andamento)
+
+```text
+Sistema multi-tenant em PHP 8.3 e Laravel 13, com UUID e soft delete. Regras de negócio em Actions: horário de funcionamento, feriados e bloqueios de agenda. Desenvolvido com TDD e testes automatizados em Pest. github.com/kleitonfr/JAPA_BARBEARIA
+```
+
+### Projeto: Agentes de IA com LangChain e MCP (estudo, 10/2026)
+
+```text
+Dois agentes em Python com LangChain e Claude: um escolhe entre ferramentas conforme a pergunta, e o outro carrega as ferramentas de um servidor MCP próprio. github.com/kleitonfr/first-agent-with-mcp
+```
+
+### ★ Projeto: Dashboard de análise de e-commerce (EBAC, 08/2026)
+
+```text
+Análise exploratória em Python com Pandas, correlação de Pearson e dashboard interativo com Plotly e Dash, com seis visualizações. github.com/kleitonfr/dashboard_ecommerce_analysis
+```
+
+### Projeto: Nest Florestal (extensão IFSP)
+
+```text
+API REST de fiscalização ambiental, feita em equipe com Node.js, TypeScript, NestJS, Prisma e MySQL. Atuei na autenticação com JWT, nas rotas de administrador, nos autos de infração e na rotina de backup. github.com/kleitonfr/nest-florestal
+```
+
+## 5. Certificados e reconhecimentos
+
+A Gupy não tem campo de data nas conquistas: ponha emissor, carga horária e data na descrição e deixe o link do
+certificado no final. Ordem: do mais recente para o mais antigo.
 
 | Tipo | Título | Descrição |
 |---|---|---|
+| Certificado | Análise de Dados (em andamento) | EBAC, curso profissionalizante (02/2025 – 02/2027). Análise de dados com Python, Pandas, SQL, estatística, regressão, visualização de dados e PySpark (Apache Spark). Apliquei em projetos com Google BigQuery, análise exploratória de dados, tratamento de dados, testes de hipótese e dashboards no Looker Studio e no Plotly/Dash. |
+| Certificado | Agentic AI Certified Foundations Associate | Oracle (10/2026). Fundamentos de IA agêntica (Agentic AI): agentes de IA, LLMs e uso de ferramentas. Apliquei em projetos em Python com LangChain, servidor MCP (Model Context Protocol), prompt engineering e integração de sistemas por API REST. |
+| Certificado | n8n – Essentials: Your First Workflows | n8n (09/2026). Automação de processos e integração de sistemas com workflows no n8n, ferramenta low-code. Complementa minha prática com automação em Python, PHP e Excel e com APIs REST. |
+| Certificado | Inteligência Artificial | EBAC (09/2026). Inteligência artificial, IA generativa e LLMs. Apliquei na análise de dados sobre o uso de IA por programadores, com Python, SQL e estatística, e em um agente de IA que automatiza a busca de vagas. |
+| Certificado | AI Fluency: Framework & Foundations | Anthropic (08/2026). Uso responsável e eficaz de IA generativa no trabalho, com pensamento crítico na avaliação das respostas. Uso o Claude no desenvolvimento de software, com prompt engineering, MCP e validação por testes e documentação técnica. |
+| Reconhecimento | Hackathon IFSP 2026 – Vaga Fácil | IFSP (07/2026). Plataforma de busca de vagas escolares criada em 30 horas, em equipe de quatro pessoas, com Laravel, Livewire e MySQL. |
 | Reconhecimento | Prêmio InovaCidade 2026 – Portal LGPD360 | Instituto Smart City Business America, categoria Iniciativas (06/2026). Portal que desenvolvi da arquitetura ao deploy na Prefeitura de Caraguatatuba: PHP/Laravel, MySQL, PostgreSQL, login gov.br (OAuth 2.0 + PKCE). |
-| Certificado | Agentic AI Certified Foundations Associate | Oracle (10/2026). Fundamentos de IA agêntica: agentes, LLMs e uso de ferramentas. [link] |
-| Certificado | n8n – Essentials: Your First Workflows | n8n (09/2026). Automação de processos com workflows no n8n. [link] |
-| Certificado | Inteligência Artificial | EBAC (09/2026). [link] |
-| Certificado | AI Fluency: Framework & Foundations | Anthropic (08/2026). Uso responsável e eficaz de IA generativa no trabalho. [link] |
-| Reconhecimento | Hackathon IFSP 2026 – Vaga Fácil | IFSP (07/2026). Plataforma de busca de vagas escolares desenvolvida em equipe. |
-| Certificado | Análise de Dados (em andamento) | EBAC, curso profissionalizante (02/2025 – 02/2027). Python, Pandas, SQL, estatística, regressão, visualização de dados e PySpark. Só se escolher a opção A da seção 2. |
-| Certificado | Construindo uma Aplicação MVC com Laravel para Consulta de CEP | DIO (08/2025). Laravel, arquitetura MVC e consumo de API REST externa. [link] |
-| Certificado | Laravel: Construindo uma API do Zero | DIO (08/2025). Construção de API REST com Laravel. [link] |
-| Certificado | Formação JavaScript Developer | DIO, 39 h (01/2024). JavaScript, lógica e front-end. [link] |
-| Certificado | Versionamento de Código com Git e GitHub | DIO (01/2024). Git, commits, branches e GitHub. [link] |
-| Certificado | Algoritmo e Lógica de Programação | Udemy (11/2023). [link] |
-| Certificado | Imersão Cloud na Prática | The Cloud Bootcamp, 15 h (11/2023). Fundamentos de computação em nuvem. [link] |
-| Certificado | Excel Avançado | Fundação Bradesco, 30 h (02/2023). Tabelas dinâmicas, filtro avançado, subtotais, cenários, importação e exportação de dados. |
-| Certificado | Linux Fundamentos | FIAP, 40 h (04/2022). Terminal, comandos, arquivos e permissões no Linux. |
-| Reconhecimento | TOP 1 – Analista de Service Desk | Reconhecido três vezes como o colaborador que mais atendeu chamados no mês (Prefeitura de Caraguatatuba). [links] |
+| Certificado | Construindo uma Aplicação MVC com Laravel para Consulta de CEP | DIO (08/2025). Desenvolvimento web back-end em PHP e Laravel, arquitetura MVC, consumo de API REST externa (ViaCEP), validação de dados e banco de dados com migrations e Eloquent ORM. Uso PHP e Laravel em sistemas em produção. |
+| Certificado | Laravel: Construindo uma API do Zero | DIO (08/2025). Construção de API REST em PHP e Laravel: back-end e integração de sistemas. Aplico Laravel no trabalho, com MySQL, PostgreSQL e autenticação OAuth 2.0, e participei do desenvolvimento de uma API REST em NestJS e TypeScript, com JWT. |
+| Reconhecimento | TOP 1 – Analista de Service Desk | Prefeitura de Caraguatatuba (entre 02/2024 e 08/2025). Reconhecido três vezes como o colaborador que mais atendeu chamados no mês. |
+| Certificado | Formação JavaScript Developer | DIO, 39 h (01/2024). JavaScript, lógica de programação e desenvolvimento front-end. Aplico com HTML, CSS, Bootstrap e Livewire em interfaces responsivas e acessíveis, e com Node.js e TypeScript em projetos de back-end. |
+| Certificado | Versionamento de Código com Git e GitHub | DIO (01/2024). Controle de versão com Git e GitHub: repositórios, commits e branches. Uso no desenvolvimento de sistemas, em projetos em equipe e em CI/CD com GitHub Actions. |
+| Certificado | Algoritmo e Lógica de Programação | Udemy (11/2023). Algoritmos, lógica de programação e resolução de problemas, base que aplico em Python, PHP, JavaScript e SQL. |
+| Certificado | Imersão Cloud na Prática | The Cloud Bootcamp, 15 h (11/2023). Fundamentos de cloud computing (computação em nuvem). Em projetos, usei Google Cloud com BigQuery para analisar Big Data com SQL, e Cloudflare Workers em uma API REST. |
+| Certificado | Sábado Tech: Iniciando a Área de Dados | GDG São Paulo (10/2023). Evento de introdução à área de dados e à carreira em análise de dados. Parte do meu aprendizado contínuo, seguido pelo curso de Análise de Dados da EBAC. |
+| Certificado | Excel Avançado | Fundação Bradesco, 30 h (02/2023). Microsoft Excel avançado: tabelas dinâmicas, filtro avançado, subtotais, cenários, importação e exportação de dados. Apliquei com Power Query e dashboard de indicadores (KPIs) na automação de um relatório mensal, que caiu de cerca de 42 horas para minutos. |
+| Certificado | Linux Fundamentos | FIAP, 40 h (04/2022). Sistema operacional Linux: terminal, linha de comando, arquivos e permissões. Apliquei em shell script no Ubuntu para automatizar a execução de um programa em Python e em contêineres Docker. |
 | Reconhecimento | Apresentação de trabalho – SemeAd (FEA-USP) | Meu TCC em Processos Gerenciais foi aprovado pela banca do Seminário em Administração (SemeAd, FEA-USP, 11/2021) e apresentado. |
-| Reconhecimento | Apresentação de artigo – 31º ENANGRAD | Artigo da iniciação científica (CNPq) aprovado e apresentado no Encontro Nacional dos Cursos de Graduação em Administração (ANGRAD). |
+| Certificado | Excel Intermediário | Fundação Bradesco (05/2021). Microsoft Excel: planilhas e organização de dados. Base para o Excel avançado, as tabelas dinâmicas e o dashboard que criei depois como agente administrativo. |
+| Reconhecimento | Apresentação de artigo – 31º ENANGRAD | Artigo da iniciação científica (CNPq), sobre o valor propagandístico das fake news, aprovado e apresentado no encontro nacional dos cursos de Administração (ANGRAD). |
 
-Corrija o título "EXCEL AVANÇADO" (está todo em maiúsculas). As descrições dos certificados da Oracle, n8n, EBAC e
-Anthropic dizem só o que os cursos cobrem; ajuste se algo não bater.
+Cada certificado traz primeiro o tema do curso e depois onde você usou aquilo. Assim as palavras-chave das vagas entram
+sem atribuir ao curso algo que ele não ensinou. Se algum tema não bater com o curso, ajuste.
 
----
+**EBAC na Formação:** estava como "Curso técnico", mas o curso é profissionalizante (livre), e um recrutador pode
+questionar. Se preferir manter na Formação, use o nome "Análise de Dados (curso profissionalizante livre)" e não
+cadastre o certificado.
 
-## 4. Habilidades: de 28 para 30
+## 6. "Apresente-se" (até 1.500 caracteres)
 
-As 28 atuais (print de 17/12) são todas técnicas: **nenhuma comportamental**, e o manual da Gupy pede as duas. Várias
-puxam o perfil para suporte (SLA, Gerenciamento de Serviços de TI, Suporte Técnico) ou repetem a mesma ideia (MVC,
-SOLID, Arquitetura de Software, Clean Code). Esses termos continuam nos textos das experiências, então a IA ainda os lê.
+### Para vagas de dados
 
-**Manter (19):** SQL · MySQL · PostgreSQL · Modelagem de Dados · Python · Pandas · Excel · Análise de Dados ·
-Dashboards · PHP · Laravel · JavaScript · API REST · Programação Orientada a Objetos · Git · Docker · Clean Code ·
-Inteligência Artificial · Levantamento de Requisitos
+```text
+Transformar registros soltos em informação que ajuda a decidir é o que me levou para a área de dados. Na Prefeitura de Caraguatatuba, por iniciativa própria, automatizei em Excel, com Power Query e Tabelas Dinâmicas, um relatório mensal que levava cerca de 42 horas e passou a sair em minutos. A liderança passou a consultar os indicadores direto no dashboard.
 
-**Tirar (9):** SLA · Gerenciamento de Serviços de TI · Suporte Técnico · MVC · SOLID · Arquitetura de Software ·
-MCP · LGPD · Gestão de Documentação Técnica
+Hoje sou desenvolvedor full stack na mesma prefeitura, com rotina de SQL (MySQL e PostgreSQL), modelagem de dados e integração de sistemas. Um dos portais que desenvolvi, o LGPD360, recebeu o Prêmio InovaCidade 2026.
 
-**Adicionar (11):**
-- Técnicas: Estatística · TypeScript · Node.js · HTML e CSS · Testes Automatizados · Automação de Processos
-- Comportamentais: Comunicação · Resolução de Problemas · Pensamento Analítico · Trabalho em Equipe · Proatividade
+Curso Análise de Dados (EBAC) e Análise e Desenvolvimento de Sistemas (IFSP, conclusão em 07/2027). Nos projetos mais recentes, analisei 53 milhões de viagens com SQL no BigQuery, testei hipóteses estatísticas em Python com mais de 200 mil respostas e montei um dashboard em Power BI.
 
-Se o autocompletar oferecer "Excel Avançado", troque "Excel" por ele. Reservas, caso algum nome não exista na
-lista da Gupy: NestJS, CI/CD, Linux, Apache Spark, Visualização de Dados. Não incluir Scrum/Kanban, Power BI nem
-React enquanto não houver prática.
+Projetos: github.com/kleitonfr
+```
 
----
+### Para vagas de desenvolvimento
 
-## 4.1 Projetos do GitHub e do LinkedIn que hoje não aparecem na Gupy
+```text
+Sou desenvolvedor full stack na Prefeitura de Caraguatatuba, onde construo sistemas em produção com PHP/Laravel e SQL (MySQL e PostgreSQL), do levantamento de requisitos ao deploy. O Portal LGPD360, que integra quatro sistemas municipais e usa login gov.br, recebeu o Prêmio InovaCidade 2026.
 
-A Gupy não tem seção de projetos. TypeScript, NestJS, testes, CI/CD e PySpark só aparecem nos seus projetos, então
-hoje a IA da Gupy não vê nada disso. Cadastre-os em **Conquistas** (tipo Reconhecimento, ou outro tipo disponível
-que caiba melhor), com "Projeto" no título:
+Antes, atuei no service desk, onde aprendi a investigar causa raiz e a falar com usuários não técnicos, e automatizei em Excel um relatório mensal que levava cerca de 42 horas para montar.
 
-| Título | Descrição |
-|---|---|
-| Projeto: Nest Florestal (extensão IFSP, 2026) | API REST de fiscalização ambiental em NestJS e TypeScript, com Prisma, MySQL, autenticação JWT/Passport, guards por perfil e testes com Jest. github.com/kleitonfr/nest-florestal |
-| Projeto: Dashboard de análise de e-commerce (EBAC) | Análise exploratória em Python (Pandas), correlação de Pearson e dashboard interativo com Plotly e Dash, com seis visualizações. github.com/kleitonfr/dashboard_ecommerce_analysis |
-| Projeto: Estudos de Apache Spark (PySpark) | Notebooks com RDDs, leitura e escrita, limpeza, integração com joins, feature engineering e análise de dados do YouTube. github.com/kleitonfr/apache-spark-rdd |
-| Projeto: Sistema de agendamento (pessoal) | Laravel multi-tenant com UUID e soft delete, camada de Services, DTOs e Enums, lembretes automáticos, relatórios gerenciais (faturamento, ticket médio, recorrência) e testes automatizados com Pest. github.com/kleitonfr/barbearia |
-| Projeto: Portfólio com Docker e CI/CD | Laravel, Tailwind e Vite, Dockerfile multi-stage e pipeline no GitHub Actions com deploy no GitHub Pages. kleitonfr.github.io/portfolio |
-| Projeto: Agentes de IA com LangChain e MCP (estudo, 2026) | Agente em Python que carrega ferramentas de um servidor MCP próprio e agente com LangChain e Claude. |
+Curso Análise e Desenvolvimento de Sistemas (IFSP, conclusão em 07/2027) e Análise de Dados (EBAC). Também desenvolvo em Python, TypeScript e NestJS em projetos, e uso IA no dia a dia com validação por testes e documentação.
 
-No fim da descrição da Experiência 1, troque "GitHub: github.com/kleitonfr" por
-"Portfólio: kleitonfr.github.io/portfolio · GitHub: github.com/kleitonfr".
+Portfólio: kleitonfr.github.io/portfolio · GitHub: github.com/kleitonfr
+```
 
----
+## 7. Diferenças com o LinkedIn
 
-## 4.2 Base para o "Apresente-se" (até 1500 caracteres; adaptar a cada vaga)
-
-> Sou desenvolvedor full stack na Prefeitura de Caraguatatuba, onde construo sistemas em produção com PHP/Laravel e
-> SQL (MySQL e PostgreSQL), como o Portal LGPD360, premiado no InovaCidade 2026. Antes, automatizei em Excel um
-> relatório mensal que levava cerca de 42 horas para montar e atuei no service desk, onde aprendi a investigar causa
-> raiz e a falar com usuários não técnicos. Curso Análise e Desenvolvimento de Sistemas (IFSP, 07/2027) e Análise de
-> Dados (EBAC), com projetos em Python, Pandas, Plotly e PySpark. Projetos: github.com/kleitonfr
-
----
-
-## 5. Diferenças com GitHub e LinkedIn
-
-- Usar o mesmo título nos três: **Desenvolvedor Full Stack · PHP · Laravel · SQL · Python · Análise de Dados**.
-- README do GitHub: incluir o curso da EBAC, o repositório `apache-spark-rdd`, a experiência de Agente
-  Administrativo (relatório de 42 h automatizado) e uma linha sobre IA e automação (n8n, MCP, LangChain).
-- LinkedIn: inglês como "Limited working proficiency" (B1), igual à Gupy.
-- `config/perfil.yaml` e currículos (corrigidos em 17/12): "Barbearia App" e "Sistema de agendamento" viraram um projeto só; na iniciação científica,
-  o artigo foi para o **ENANGRAD** (o SemeAd foi o TCC).
-
----
-
-## 6. Checklist
-
-- [ ] EBAC: opção A ou B
-- [ ] "Prefeitura de Caraguatatuba" no nome da empresa (exp. 1 a 3) e "Serviços Públicos" corrigido
-- [ ] Textos novos das experiências 1 a 4
-- [ ] Estágio em Administração incluído
-- [ ] Conquistas: descrições com texto, títulos novos, "Excel Avançado" corrigido
-- [ ] Habilidades: tirar 9, adicionar 11 (seção 4) e clicar em Salvar
-- [ ] Projetos cadastrados em Conquistas (seção 4.1)
+- **Inglês:** a Gupy diz intermediário e o LinkedIn diz "Professional working proficiency". Use o mesmo nível nos dois;
+  para o intermediário (B1), a opção do LinkedIn é "Limited working proficiency".
+- **Título:** o LinkedIn já começa com "Analista de Dados | Desenvolvedor Full Stack". Ao se apresentar na Gupy, siga a
+  mesma ordem nas vagas de dados.
 
 Melhorar o perfil aumenta a visibilidade, mas não garante aprovação.
 [Manual de Empregabilidade Gupy](https://conteudos.gupy.io/hubfs/Ebook_Manual_completo_para_conquistar_a_vaga_dos_sonhos_2.pdf) ·
