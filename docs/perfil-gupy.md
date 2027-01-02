@@ -22,6 +22,7 @@ lido de novo: se você já aplicou algo desde 17/12, pule o item.
 - Experiência 3 com Power Query, indicadores e as 42 horas.
 - Textos novos para a iniciação científica e o estágio.
 - Certificados com palavras-chave das vagas e com onde cada conhecimento foi aplicado.
+- Reconhecimentos com as competências comportamentais que cada um comprova.
 - Sistema de agendamento corrigido: o projeto é o `JAPA_BARBEARIA`. O texto antigo citava relatórios, lembretes, DTOs e
   bloqueios de agenda, que não estão prontos no código.
 
@@ -209,11 +210,11 @@ certificado no final. Ordem: do mais recente para o mais antigo.
 | Certificado | n8n – Essentials: Your First Workflows | n8n (09/2026). Automação de processos e integração de sistemas com workflows no n8n, ferramenta low-code. Complementa minha prática com automação em Python, PHP e Excel e com APIs REST. |
 | Certificado | Inteligência Artificial | EBAC (09/2026). Inteligência artificial, IA generativa e LLMs. Apliquei na análise de dados sobre o uso de IA por programadores, com Python, SQL e estatística, e em um agente de IA que automatiza a busca de vagas. |
 | Certificado | AI Fluency: Framework & Foundations | Anthropic (08/2026). Uso responsável e eficaz de IA generativa no trabalho, com pensamento crítico na avaliação das respostas. Uso o Claude no desenvolvimento de software, com prompt engineering, MCP e validação por testes e documentação técnica. |
-| Reconhecimento | Hackathon IFSP 2026 – Vaga Fácil | IFSP (07/2026). Plataforma de busca de vagas escolares criada em 30 horas, em equipe de quatro pessoas, com Laravel, Livewire e MySQL. |
-| Reconhecimento | Prêmio InovaCidade 2026 – Portal LGPD360 | Instituto Smart City Business America, categoria Iniciativas (06/2026). Portal que desenvolvi da arquitetura ao deploy na Prefeitura de Caraguatatuba: PHP/Laravel, MySQL, PostgreSQL, login gov.br (OAuth 2.0 + PKCE). |
+| Reconhecimento | Hackathon IFSP 2026 – Vaga Fácil | IFSP (07/2026). Plataforma de busca de vagas escolares criada em 30 horas, com Laravel, Livewire e MySQL. Trabalho em equipe com quatro pessoas, gestão do tempo, adaptabilidade e resolução de problemas sob prazo curto. |
+| Reconhecimento | Prêmio InovaCidade 2026 – Portal LGPD360 | Instituto Smart City Business America, categoria Iniciativas (06/2026). Portal que desenvolvi da arquitetura ao deploy na Prefeitura de Caraguatatuba, com PHP/Laravel, MySQL, PostgreSQL e login gov.br (OAuth 2.0 + PKCE). Exigiu autonomia, levantamento de requisitos, comunicação com áreas não técnicas e foco no cidadão. |
 | Certificado | Construindo uma Aplicação MVC com Laravel para Consulta de CEP | DIO (08/2025). Desenvolvimento web back-end em PHP e Laravel, arquitetura MVC, consumo de API REST externa (ViaCEP), validação de dados e banco de dados com migrations e Eloquent ORM. Uso PHP e Laravel em sistemas em produção. |
 | Certificado | Laravel: Construindo uma API do Zero | DIO (08/2025). Construção de API REST em PHP e Laravel: back-end e integração de sistemas. Aplico Laravel no trabalho, com MySQL, PostgreSQL e autenticação OAuth 2.0, e participei do desenvolvimento de uma API REST em NestJS e TypeScript, com JWT. |
-| Reconhecimento | TOP 1 – Analista de Service Desk | Prefeitura de Caraguatatuba (entre 02/2024 e 08/2025). Reconhecido três vezes como o colaborador que mais atendeu chamados no mês. |
+| Reconhecimento | TOP 1 – Analista de Service Desk | Prefeitura de Caraguatatuba (entre 02/2024 e 08/2025). Reconhecido três vezes como o colaborador que mais atendeu chamados no mês. Resultado de resolução de problemas com foco na causa raiz, organização e priorização de demandas, e comunicação clara com usuários não técnicos. |
 | Certificado | Formação JavaScript Developer | DIO, 39 h (01/2024). JavaScript, lógica de programação e desenvolvimento front-end. Aplico com HTML, CSS, Bootstrap e Livewire em interfaces responsivas e acessíveis, e com Node.js e TypeScript em projetos de back-end. |
 | Certificado | Versionamento de Código com Git e GitHub | DIO (01/2024). Controle de versão com Git e GitHub: repositórios, commits e branches. Uso no desenvolvimento de sistemas, em projetos em equipe e em CI/CD com GitHub Actions. |
 | Certificado | Algoritmo e Lógica de Programação | Udemy (11/2023). Algoritmos, lógica de programação e resolução de problemas, base que aplico em Python, PHP, JavaScript e SQL. |
@@ -221,9 +222,9 @@ certificado no final. Ordem: do mais recente para o mais antigo.
 | Certificado | Sábado Tech: Iniciando a Área de Dados | GDG São Paulo (10/2023). Evento de introdução à área de dados e à carreira em análise de dados. Parte do meu aprendizado contínuo, seguido pelo curso de Análise de Dados da EBAC. |
 | Certificado | Excel Avançado | Fundação Bradesco, 30 h (02/2023). Microsoft Excel avançado: tabelas dinâmicas, filtro avançado, subtotais, cenários, importação e exportação de dados. Apliquei com Power Query e dashboard de indicadores (KPIs) na automação de um relatório mensal, que caiu de cerca de 42 horas para minutos. |
 | Certificado | Linux Fundamentos | FIAP, 40 h (04/2022). Sistema operacional Linux: terminal, linha de comando, arquivos e permissões. Apliquei em shell script no Ubuntu para automatizar a execução de um programa em Python e em contêineres Docker. |
-| Reconhecimento | Apresentação de trabalho – SemeAd (FEA-USP) | Meu TCC em Processos Gerenciais foi aprovado pela banca do Seminário em Administração (SemeAd, FEA-USP, 11/2021) e apresentado. |
+| Reconhecimento | Apresentação de trabalho – SemeAd (FEA-USP) | SemeAd, Seminários em Administração da FEA-USP (11/2021). Meu TCC em Processos Gerenciais, sobre cultura empreendedora e sociedade do cansaço na pandemia, foi aprovado pela banca e apresentado no evento. Exigiu comunicação oral e escrita, pensamento crítico, organização e capacidade de explicar um tema complexo com clareza. |
 | Certificado | Excel Intermediário | Fundação Bradesco (05/2021). Microsoft Excel: planilhas e organização de dados. Base para o Excel avançado, as tabelas dinâmicas e o dashboard que criei depois como agente administrativo. |
-| Reconhecimento | Apresentação de artigo – 31º ENANGRAD | Artigo da iniciação científica (CNPq), sobre o valor propagandístico das fake news, aprovado e apresentado no encontro nacional dos cursos de Administração (ANGRAD). |
+| Reconhecimento | Apresentação de artigo – 31º ENANGRAD | Encontro nacional dos cursos de Administração (ANGRAD). Artigo da iniciação científica (CNPq), sobre o valor propagandístico das fake news, aprovado e apresentado. Desenvolvi pensamento analítico na análise de dados de um questionário com mais de 150 participantes, comunicação na apresentação dos resultados e colaboração com o orientador ao longo da pesquisa. |
 
 Cada certificado traz primeiro o tema do curso e depois onde você usou aquilo. Assim as palavras-chave das vagas entram
 sem atribuir ao curso algo que ele não ensinou. Se algum tema não bater com o curso, ajuste.
