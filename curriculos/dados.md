@@ -23,7 +23,7 @@ Comunicação clara de números e resultados para áreas não técnicas · resol
 - Suporte N1/N2 e gestão de chamados. Reconhecido 3 vezes como colaborador com mais chamados atendidos no mês.
 
 **Agente Administrativo — Secretaria de Serviço Público, Prefeitura de Caraguatatuba** · 07/2022 – 02/2024
-- Solução própria em Excel avançado (unificação de planilhas, Tabelas Dinâmicas, macros e dashboard) que reduziu relatórios mensais a minutos.
+- Solução própria em Excel avançado (unificação de planilhas, Tabelas Dinâmicas, macros e dashboard) que reduziu o relatório mensal de cerca de 42 horas para minutos.
 
 ## Projetos
 - **A IA melhora os resultados, mas desenvolve quem programa?** (projeto final, EBAC/Semantix, 12/2026) — Stack Overflow Survey 2023–2025 e Google Trends; Python, SQL com DuckDB, 7 hipóteses testadas (qui-quadrado, V de Cramér, Spearman), pytest e painel no Looker Studio.
