@@ -69,7 +69,7 @@ habilidades:
   - id: sql
     nome: SQL
     sinonimos: [banco de dados relacional, modelagem relacional, migrations, consultas, SQLite, DuckDB, funções de janela, window functions, CTE, WITH, LAG, RANK]
-    evidencia: "STII: SQL direto, modelagem e migrations (LGPD360, ~22 migrations no Mapeamento LGPD); AnaliseCitiBike: consultas no BigQuery com CTE, funções de janela (LAG, RANK, SUM OVER), datas e APPROX_QUANTILES; DuckDB no IAeDesenvolvimento"
+    evidencia: "STII: SQL direto, modelagem e migrations (LGPD360, ~22 migrations no Mapeamento LGPD); AnaliseCitiBike: consultas no BigQuery com CTE, funções de janela (LAG, RANK, SUM OVER), datas e APPROX_QUANTILES; AnaliseLondonCrimes: 9 tabelas analíticas no BigQuery (dimensões, fatos, NTILE, PERCENT_RANK); DuckDB no IAeDesenvolvimento"
   - id: mysql
     nome: MySQL
     sinonimos: [MariaDB]
@@ -83,7 +83,7 @@ habilidades:
   - id: python
     nome: Python
     sinonimos: [Pandas, NumPy, SciPy, Matplotlib, seaborn, Plotly, Dash, Jupyter, asyncio, parquet]
-    evidencia: "Curso de Análise de Dados (EBAC, em andamento): projeto final IAeDesenvolvimento (limpeza e análise com pandas, NumPy, SciPy, Matplotlib e seaborn), AnaliseCitiBike (notebook com BigQuery) e projeto de e-commerce; agentes de IA em Python (estudo)"
+    evidencia: "Curso de Análise de Dados (EBAC, em andamento): projeto final IAeDesenvolvimento (limpeza e análise com pandas, NumPy, SciPy, Matplotlib e seaborn), AnaliseCitiBike (notebook com BigQuery), AnaliseLondonCrimes e AnaliseCovid (scripts com BigQuery) e projeto de e-commerce; agentes de IA em Python (estudo)"
   - id: excel
     nome: Excel avançado
     sinonimos: [Tabelas Dinâmicas, Power Query, macros, PROCV, planilhas, filtros avançados, dashboard em Excel, Google Planilhas, Google Sheets]
@@ -91,11 +91,19 @@ habilidades:
   - id: analise_dados
     nome: Análise de dados
     sinonimos: [análise exploratória, EDA, KPIs, indicadores, dashboards, visualização, tratamento de dados, limpeza de dados, qualidade de dados, validação de dados, relatório de insights, storytelling com dados]
-    evidencia: "IAeDesenvolvimento (projeto final EBAC/Semantix: Stack Overflow Survey 2023–2025 e Google Trends, 7 hipóteses, relatório de insights e painel); AnaliseCitiBike (53,1 mi de viagens, validação de nulos, duplicidades e durações); dashboard de e-commerce; base unificada e dashboard de indicadores na Secretaria de Serviço Público"
+    evidencia: "IAeDesenvolvimento (projeto final EBAC/Semantix: Stack Overflow Survey 2023–2025 e Google Trends, 7 hipóteses, relatório de insights e painel); AnaliseCitiBike (53,1 mi de viagens, validação de nulos, duplicidades e durações); AnaliseLondonCrimes (6,4 mi de crimes, validação dos dados, KPIs e score de prioridade); dashboard de e-commerce; base unificada e dashboard de indicadores na Secretaria de Serviço Público"
   - id: bigquery
     nome: Google BigQuery
     sinonimos: [BigQuery, Google Cloud, GCP, SQL em escala, dataset público]
-    evidencia: "AnaliseCitiBike: SQL no BigQuery a partir de notebook Python (google-cloud-bigquery), com limite de custo por consulta (projeto do curso EBAC, 12/2026)"
+    evidencia: "AnaliseCitiBike: SQL no BigQuery a partir de notebook Python (google-cloud-bigquery), com limite de custo por consulta (projeto do curso EBAC, 12/2026); AnaliseLondonCrimes: modelo analítico no BigQuery ligado ao Power BI; AnaliseCovid: extração com queries parametrizadas"
+  - id: power_bi
+    nome: Power BI
+    sinonimos: [Power BI Desktop, DAX, medidas DAX, Business Intelligence, BI, dashboard, modelagem dimensional]
+    evidencia: "AnaliseLondonCrimes (projeto do curso EBAC, 01/2027): dashboard de 4 páginas com medidas DAX, modelo com dimensões e fatos e conector do BigQuery"
+  - id: etl
+    nome: Pipelines de dados (ETL)
+    sinonimos: [ETL, pipeline de dados, data pipeline, ingestão de dados, extração, transformação e carga]
+    evidencia: "AnaliseCovid (projeto do curso EBAC, 12/2026): pipeline em Python do BigQuery para CSV e Parquet, com limpeza e 23 validações automáticas; projeto de estudo, sem orquestrador"
   - id: looker_studio
     nome: Looker Studio
     sinonimos: [Looker Studio, Google Data Studio, painel interativo, dashboard]
@@ -143,7 +151,7 @@ habilidades:
   - id: cloud
     nome: Cloud e infraestrutura como código
     sinonimos: [AWS, Azure, GCP, OCI, Google Cloud, Terraform, infraestrutura como código, IaC]
-    evidencia: "Imersão Cloud na Prática (The Cloud Bootcamp, 15h, 2023); Google Cloud com BigQuery no AnaliseCitiBike (12/2026); conhecimento de AWS e Terraform por estudo, ainda sem prática em projeto"
+    evidencia: "Imersão Cloud na Prática (The Cloud Bootcamp, 15h, 2023); Google Cloud com BigQuery no AnaliseCitiBike, AnaliseCovid e AnaliseLondonCrimes (12/2026 – 01/2027); conhecimento de AWS e Terraform por estudo, ainda sem prática em projeto"
   - id: suporte_tecnico
     nome: Suporte técnico
     sinonimos: [Service Desk, Helpdesk, N1, N2, ticketing, SLA, troubleshooting, ERP]
@@ -224,6 +232,14 @@ experiencias:
     descricao: "Análise de documentos, registro em Excel e alimentação de banco de dados."
 
 projetos:
+  - titulo: Crimes em Londres (AnaliseLondonCrimes)
+    onde: Projeto do curso de Analista de Dados (EBAC)
+    periodo: 01/2027
+    descricao: "6,4 milhões de crimes de 2008 a 2016: validação e modelagem em SQL no Google BigQuery a partir de Python (tabela de 13,5 milhões de linhas, 9 tabelas analíticas) e dashboard de 4 páginas em Power BI com medidas DAX e score de prioridade por bairro. github.com/kleitonfr/AnaliseLondonCrimes"
+  - titulo: Pipeline de dados da COVID-19 (AnaliseCovid)
+    onde: Projeto do curso de Analista de Dados (EBAC)
+    periodo: 12/2026
+    descricao: "Pipeline em Python: extração do Google BigQuery com limite de custo, limpeza com pandas, 23 validações automáticas e carga em CSV e Parquet. github.com/kleitonfr/AnaliseCovid"
   - titulo: "A IA melhora os resultados, mas desenvolve quem programa? (IAeDesenvolvimento)"
     onde: Projeto final do curso de Analista de Dados (EBAC/Semantix)
     periodo: 12/2026

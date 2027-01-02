@@ -17,7 +17,7 @@ lido de novo: se você já aplicou algo desde 17/12, pule o item.
 
 ### Novidades em relação a 17/12
 
-- **Power BI** entra nas habilidades: há um dashboard seu para comprovar.
+- **Power BI** entra nas habilidades: o projeto de Londres comprova, com dashboard e medidas DAX.
 - Cinco projetos novos: crimes em Londres, pipeline da COVID-19, IA e programação, Citi Bike e BuscaVagas.
 - Experiência 3 com Power Query, indicadores e as 42 horas.
 - Textos novos para a iniciação científica e o estágio.
@@ -121,7 +121,7 @@ Proatividade · Pensamento Analítico
   Analítico
 
 Se o autocompletar oferecer "Excel Avançado", use no lugar de "Excel". Reservas, caso algum nome não exista na lista da
-Gupy: Google BigQuery, Visualização de Dados, Apache Spark, CI/CD, Node.js, HTML e CSS. Não incluir Scrum, Kanban nem
+Gupy: DAX, Google BigQuery, Visualização de Dados, Apache Spark, CI/CD, Node.js, HTML e CSS. Não incluir Scrum, Kanban nem
 React enquanto não houver prática.
 
 ## 4. Projetos, para cadastrar em Conquistas
@@ -132,13 +132,13 @@ Estão do mais recente para o mais antigo. Se for cadastrar poucos, escolha os m
 ### ★ Projeto: Crimes em Londres com Power BI (01/2027)
 
 ```text
-Dashboard em Power BI com quatro páginas sobre os crimes registrados em Londres de 2008 a 2016. Análise de dados com indicadores (KPIs), tendências por categoria, sazonalidade, comparação entre bairros e score de prioridade. Achado: em 2016 o total voltou ao nível de 2008, e os crimes violentos passaram de 25% para 35% do total. github.com/kleitonfr/AnaliseLondonCrimes
+Análise de dados de 6,4 milhões de crimes registrados em Londres de 2008 a 2016. Em Python e SQL no Google BigQuery, validei a base (13,5 milhões de linhas) e criei um modelo com tabelas de dimensões e fatos. No Power BI, montei um dashboard de quatro páginas com medidas DAX, indicadores (KPIs), sazonalidade, comparação entre bairros e score de prioridade. Achado: de 2011 a 2016, a violência contra a pessoa subiu 58%, e os crimes violentos passaram de 25% para 35% do total. github.com/kleitonfr/AnaliseLondonCrimes
 ```
 
 ### ★ Projeto: Pipeline de dados da COVID-19 (12/2026)
 
 ```text
-Pipeline de dados (ETL) em Python: extração com SQL no Google BigQuery, tratamento com Pandas, 23 validações automáticas de qualidade dos dados e carga em CSV e Parquet. github.com/kleitonfr/AnaliseLondonCrimes
+Pipeline de dados (ETL) em Python: extração com SQL no Google BigQuery e limite de custo por consulta, limpeza e padronização com Pandas, 23 validações automáticas de qualidade dos dados, que interrompem a execução se algo falhar, e carga em CSV e Parquet. github.com/kleitonfr/AnaliseCovid
 ```
 
 ### ★ Projeto: A IA melhora os resultados, mas desenvolve quem programa? (EBAC, 12/2026)
@@ -204,7 +204,7 @@ certificado no final. Ordem: do mais recente para o mais antigo.
 
 | Tipo | Título | Descrição |
 |---|---|---|
-| Certificado | Análise de Dados (em andamento) | EBAC, curso profissionalizante (02/2025 – 02/2027). Análise de dados com Python, Pandas, SQL, estatística, regressão, visualização de dados e PySpark (Apache Spark). Apliquei em projetos com Google BigQuery, análise exploratória de dados, tratamento de dados, testes de hipótese e dashboards no Looker Studio e no Plotly/Dash. |
+| Certificado | Análise de Dados (em andamento) | EBAC, curso profissionalizante (02/2025 – 02/2027). Análise de dados com Python, Pandas, SQL, estatística, regressão, visualização de dados e PySpark (Apache Spark). Apliquei em projetos com Google BigQuery, análise exploratória de dados, tratamento de dados, testes de hipótese e dashboards no Power BI, no Looker Studio e no Plotly/Dash. |
 | Certificado | Agentic AI Certified Foundations Associate | Oracle (10/2026). Fundamentos de IA agêntica (Agentic AI): agentes de IA, LLMs e uso de ferramentas. Apliquei em projetos em Python com LangChain, servidor MCP (Model Context Protocol), prompt engineering e integração de sistemas por API REST. |
 | Certificado | n8n – Essentials: Your First Workflows | n8n (09/2026). Automação de processos e integração de sistemas com workflows no n8n, ferramenta low-code. Complementa minha prática com automação em Python, PHP e Excel e com APIs REST. |
 | Certificado | Inteligência Artificial | EBAC (09/2026). Inteligência artificial, IA generativa e LLMs. Apliquei na análise de dados sobre o uso de IA por programadores, com Python, SQL e estatística, e em um agente de IA que automatiza a busca de vagas. |
@@ -241,7 +241,7 @@ Transformar registros soltos em informação que ajuda a decidir é o que me lev
 
 Hoje sou desenvolvedor full stack na mesma prefeitura, com rotina de SQL (MySQL e PostgreSQL), modelagem de dados e integração de sistemas. Um dos portais que desenvolvi, o LGPD360, recebeu o Prêmio InovaCidade 2026.
 
-Curso Análise de Dados (EBAC) e Análise e Desenvolvimento de Sistemas (IFSP, conclusão em 07/2027). Nos projetos mais recentes, analisei 53 milhões de viagens com SQL no BigQuery, testei hipóteses estatísticas em Python com mais de 200 mil respostas e montei um dashboard em Power BI.
+Curso Análise de Dados (EBAC) e Análise e Desenvolvimento de Sistemas (IFSP, conclusão em 07/2027). Nos projetos mais recentes, analisei 53 milhões de viagens com SQL no BigQuery, testei hipóteses estatísticas em Python com mais de 200 mil respostas e montei um dashboard em Power BI sobre 6,4 milhões de crimes em Londres.
 
 Projetos: github.com/kleitonfr
 ```
