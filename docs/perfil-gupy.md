@@ -22,8 +22,8 @@ lido de novo: se você já aplicou algo desde 17/12, pule o item.
 - Experiência 3 com Power Query, indicadores e as 42 horas.
 - Textos novos para a iniciação científica e o estágio.
 - Certificados com palavras-chave das vagas e com onde cada conhecimento foi aplicado.
-- Sistema de agendamento corrigido: o texto antigo citava relatórios, lembretes e DTOs, que não estão no repositório
-  público, e o link não correspondia a nenhum repositório seu.
+- Sistema de agendamento corrigido: o projeto é o `JAPA_BARBEARIA`. O texto antigo citava relatórios, lembretes, DTOs e
+  bloqueios de agenda, que não estão prontos no código.
 
 ## 2. Experiências
 
@@ -176,7 +176,7 @@ Cinco notebooks em Python com RDDs, leitura e escrita em CSV e Parquet, limpeza 
 ### Projeto: Sistema de agendamento para barbearias (pessoal, em andamento)
 
 ```text
-Sistema multi-tenant em PHP 8.3 e Laravel 13, com UUID e soft delete. Regras de negócio em Actions: horário de funcionamento, feriados e bloqueios de agenda. Desenvolvido com TDD e testes automatizados em Pest. github.com/kleitonfr/JAPA_BARBEARIA
+Base de um sistema de agendamento multi-tenant em PHP 8.3 e Laravel 13, com UUID e soft delete. Regras de negócio de clientes, serviços, horário de funcionamento, feriados e férias. Desenvolvido com TDD e testes automatizados em Pest. github.com/kleitonfr/JAPA_BARBEARIA
 ```
 
 ### Projeto: Agentes de IA com LangChain e MCP (estudo, 10/2026)

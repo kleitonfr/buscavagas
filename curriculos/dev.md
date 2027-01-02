@@ -8,7 +8,7 @@ Desenvolvedor Full Stack que entrega sistemas de ponta a ponta em PHP e Laravel,
 - **Back-end:** PHP 8, Laravel 12 (Eloquent, Blade), Node.js, NestJS e TypeScript (Prisma), APIs REST (JSON), OAuth 2.0 + PKCE (gov.br), JWT, LGPD (desenvolvimento de sistemas)
 - **Front-end:** JavaScript, Livewire, Tailwind CSS, Vite, Figma e Design System (WCAG 2.1 AA)
 - **Banco de dados:** SQL, MySQL, PostgreSQL, SQLite; migrations e modelagem relacional
-- **Qualidade e entrega:** Clean Code, SOLID, Services/DTO/Enums, testes automatizados com Pest e Jest, code review, Git e GitHub, Docker, CI/CD com GitHub Actions, Linux
+- **Qualidade e entrega:** Clean Code, SOLID, Services e DTOs, testes automatizados com PHPUnit, Pest e Jest, code review, Git e GitHub, Docker, CI/CD com GitHub Actions, Linux
 - **Automação e IA:** n8n, rotinas agendadas (CronJob), Claude e MCP no fluxo de desenvolvimento, agentes com LangChain (projetos de estudo), Python
 
 ## Competências comportamentais
@@ -26,7 +26,7 @@ Comunicação clara com áreas não técnicas · resolução de problemas e aná
 
 ## Projetos
 - **Agentes de IA com LangChain e MCP** (estudo, 2026) — agente em Python que carrega ferramentas de um servidor MCP próprio; agente com LangChain e Claude.
-- **Sistema de agendamento (Barbearia App)** (pessoal, em andamento) — Laravel multi-tenant com UUID e soft delete, camada de Services, DTOs, Enums e Actions; agenda com horário de funcionamento e bloqueios; testes automatizados com Pest.
+- **Sistema de agendamento (Barbearia App)** (pessoal, em andamento) — Laravel 13 multi-tenant com UUID, soft delete e Actions; regras de clientes, serviços, horário de funcionamento, feriados e férias; desenvolvido com TDD em Pest.
 - **Portfólio pessoal** — Laravel, Tailwind e Vite, com Docker próprio e CI/CD via GitHub Actions.
 
 ## Formação

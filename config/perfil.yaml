@@ -50,12 +50,12 @@ habilidades:
     evidencia: "LGPD360: login gov.br com OAuth 2.0 + PKCE; Nest Florestal: autenticação JWT"
   - id: boas_praticas
     nome: Boas práticas de código
-    sinonimos: [Clean Code, SOLID, Services, DTO, Enums, code review, documentação técnica]
-    evidencia: "Camada de Services, DTO e Enums no sistema de agendamento"
+    sinonimos: [Clean Code, SOLID, Services, DTO, code review, documentação técnica]
+    evidencia: "Camada de Services no LGPD360 e no portal de solicitações (repo sistema-de-solicitacao); DTO no GCM Code; Actions no Barbearia App"
   - id: testes_automatizados
     nome: Testes automatizados
     sinonimos: [Pest, PHPUnit, Jest, pytest, testes unitários, factories]
-    evidencia: "Pest no sistema de agendamento (relatórios gerenciais cobertos por testes); Jest no Nest Florestal; pytest no projeto IAeDesenvolvimento (testes das conversões, agregações e saídas do painel)"
+    evidencia: "PHPUnit no portal de solicitações (repo sistema-de-solicitacao: protocolo, anexos, 156, e-SIC e ouvidoria); Pest no Barbearia App, com TDD; Jest no Nest Florestal; pytest no projeto IAeDesenvolvimento (testes das conversões, agregações e saídas do painel)"
   - id: lgpd
     nome: LGPD (desenvolvimento de sistemas)
     sinonimos: [ROPA, RIPD, privacidade de dados, proteção de dados, mascaramento de dados]
@@ -249,9 +249,9 @@ projetos:
     periodo: 12/2026
     descricao: "53,1 milhões de viagens do Citi Bike com SQL no Google BigQuery a partir de notebook Python: CTE, funções de janela (LAG, RANK, SUM OVER), APPROX_QUANTILES e validação de nulos, duplicidades e durações. github.com/kleitonfr/AnaliseCitiBike"
   - titulo: Sistema de agendamento (Barbearia App)
-    onde: Projeto pessoal (em andamento, repositório barbearia)
-    periodo: 2025 – atual
-    descricao: "Laravel multi-tenant com UUID e soft delete; Services, DTO, Enums e Actions; horário de funcionamento, feriados e bloqueios de agenda; lembretes automáticos, WhatsApp, auditoria; relatórios gerenciais cobertos por testes em Pest."
+    onde: Projeto pessoal de estudo (em andamento, repositório JAPA_BARBEARIA)
+    periodo: 11/2026 – atual
+    descricao: "Base de um sistema de agendamento em Laravel 13, multi-tenant, com UUID e soft delete; TDD com Pest; Actions; clientes, serviços, horário de funcionamento, feriados e férias. Bloqueios de agenda e agendamentos ainda não implementados. github.com/kleitonfr/JAPA_BARBEARIA"
   - titulo: Estratégia Digital
     onde: Secretaria de Tecnologia, Prefeitura de Caraguatatuba (produção)
     descricao: "Portal oficial da Secretaria de Tecnologia que apresenta a transformação digital do município."
